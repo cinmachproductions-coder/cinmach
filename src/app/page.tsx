@@ -14,7 +14,7 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-top fade-up">
             <span className="tagline">{site.tagline}</span>
-            <span className="badge live"><i className="dot" />{site.bookingBadge}</span>
+            <span className="badge live">{site.bookingBadge}</span>
           </div>
           <h1 className="d-2xl">
             <span className="line"><span>Where ideas, strategy </span></span>
@@ -28,7 +28,7 @@ export default function Home() {
                 <Link className="btn btn-primary btn-xl glow magnetic" href="/contact">Start a project <Icon name="arrow" /></Link>
                 <Link className="btn btn-secondary btn-xl magnetic" href="/work">See our work</Link>
               </div>
-              <div className="hero-rec"><i /><span className="timecode">Bahrain · 4 disciplines · 12 services</span></div>
+              <div className="hero-rec"><span className="timecode">Bahrain · 4 disciplines · 12 services</span></div>
             </div>
             <div className="fade-up"><Aperture /></div>
           </div>
