@@ -31,7 +31,7 @@ export function Header() {
       <header className="nav" id="nav">
         <div className="wrap">
           <Link className="nav-logo" href="/" aria-label="Cinmach Productions — home">
-            <Image src="/img/cinmach-lockup-light.png" alt="Cinmach Productions" width={1000} height={224} priority sizes="143px" />
+            <Image src="/img/cinmach-lockup-light.png" alt="Cinmach Productions" width={1438} height={332} priority sizes="143px" />
           </Link>
           <ul className="nav-links">
             {nav.map((n) => (
