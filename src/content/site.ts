@@ -43,8 +43,30 @@ export const nav = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+/**
+ * Team page. Placeholder names and roles: replace with real people.
+ * Add a photo by setting `photo` to a path in /public, e.g. "/img/team/jane.jpg" (portrait, 4:5).
+ */
+export type Member = { name: string; role: string; bio?: string; photo?: string };
+export const leadership: Member[] = [
+  { name: "Founder Name", role: "Founder & Creative Director", bio: "Short bio placeholder. One or two lines on background, focus and what they bring to every project." },
+  { name: "Co-founder Name", role: "Co-founder & Head of Strategy", bio: "Short bio placeholder. One or two lines on background, focus and what they bring to every project." },
+  { name: "Partner Name", role: "Head of Production", bio: "Short bio placeholder. One or two lines on background, focus and what they bring to every project." },
+];
+export const team: Member[] = [
+  { name: "Team Member", role: "Director of Photography" },
+  { name: "Team Member", role: "Video Editor" },
+  { name: "Team Member", role: "Graphic Designer" },
+  { name: "Team Member", role: "Social Media Manager" },
+  { name: "Team Member", role: "Performance Marketer" },
+  { name: "Team Member", role: "Content Strategist" },
+  { name: "Team Member", role: "Photographer" },
+  { name: "Team Member", role: "Account Manager" },
+];
 
 export type Client = { slug: string; name: string; tall?: boolean; w: number; h: number };
 export const clients: Client[] = [

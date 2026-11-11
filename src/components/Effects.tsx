@@ -25,13 +25,17 @@ export function Effects() {
     // Reveal on scroll (only for elements below the fold, so nothing above it flashes)
     if (!reduce && "IntersectionObserver" in window) {
       const vh = window.innerHeight;
+      main.querySelectorAll<HTMLElement>(".stat, .svc-group, .svc-row, .wl, .faq-item, .cw").forEach((el) => el.classList.add("rv"));
       const els = Array.from(main.querySelectorAll<HTMLElement>(".rv"));
+      const timers: number[] = [];
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
             if (e.isIntersecting) {
-              e.target.classList.remove("pre");
-              io.unobserve(e.target);
+              const el = e.target as HTMLElement;
+              el.classList.remove("pre");
+              io.unobserve(el);
+              timers.push(window.setTimeout(() => (el.style.transitionDelay = ""), 1400));
             }
           });
         },
@@ -39,10 +43,14 @@ export function Effects() {
       );
       els.forEach((el) => {
         if (el.getBoundingClientRect().top > vh * 0.95) {
+          const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("rv")) : [];
+          const i = sibs.indexOf(el);
+          if (i > 0) el.style.transitionDelay = `${Math.min(i % 4, 3) * 80}ms`;
           el.classList.add("pre");
           io.observe(el);
         }
       });
+      cleanups.push(() => timers.forEach(clearTimeout));
       const safety = window.setTimeout(() => els.forEach((el) => el.classList.remove("pre")), 6000);
       cleanups.push(() => {
         io.disconnect();
