@@ -9,7 +9,7 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" aria-label="Cinmach Productions — home">
-              <Image src="/img/cinmach-lockup-light.png" alt="Cinmach Productions" width={1438} height={332} sizes="179px" />
+              <Image src="/img/cinmach-logo.png" alt="Cinmach Productions" width={1438} height={332} sizes="179px" />
             </Link>
             <p>{site.description}</p>
           </div>

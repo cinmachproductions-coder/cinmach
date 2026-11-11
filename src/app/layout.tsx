@@ -48,7 +48,7 @@ const jsonLd = {
   "@type": "ProfessionalService",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/img/cinmach-lockup-light.png`,
+  logo: `${site.url}/img/cinmach-logo.png`,
   description: site.description,
   email: site.email,
   telephone: site.phone,
