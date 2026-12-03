@@ -54,35 +54,11 @@ export function Crumbs({ items }: { items: { href?: string; label: string }[] })
   );
 }
 
-/** Design-system Cover composition, cropped to its art half. */
+/** Placeholder for the hero cover art — swap in a vector or image later. */
 export function Aperture() {
   return (
-    <div className="aperture" aria-hidden="true">
-      <svg viewBox="480 0 480 300" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <clipPath id="apBlocks">
-            <rect x="480" y="64" width="160" height="236" />
-            <rect x="640" y="0" width="208" height="232" />
-            <rect x="848" y="112" width="112" height="188" />
-          </clipPath>
-        </defs>
-        <rect className="blk" fill="#515151" x="528" y="0" width="112" height="64" />
-        <rect className="blk" fill="#640107" x="480" y="64" width="160" height="236" />
-        <rect className="blk" fill="#c80406" x="640" y="0" width="208" height="232" />
-        <rect className="blk" fill="#000" x="848" y="0" width="112" height="112" />
-        <rect className="blk" fill="#85020a" x="848" y="112" width="112" height="188" />
-        <g clipPath="url(#apBlocks)">
-          <g className="blades">
-            <path className="blade" d="M744.0 98.0 A 150 150 0 0 1 933.8 80.9" />
-            <path className="blade" d="M789.0 124.0 A 150 150 0 0 1 898.7 279.8" />
-            <path className="blade" d="M789.0 176.0 A 150 150 0 0 1 708.9 348.9" />
-            <path className="blade" d="M744.0 202.0 A 150 150 0 0 1 554.2 219.1" />
-            <path className="blade" d="M699.0 176.0 A 150 150 0 0 1 589.3 20.2" />
-            <path className="blade" d="M699.0 124.0 A 150 150 0 0 1 779.1 -48.9" />
-          </g>
-        </g>
-        <circle className="hole" cx="744" cy="150" r="52" />
-      </svg>
+    <div className="aperture aperture-placeholder" aria-hidden="true">
+      <span>Placeholder for vector / image</span>
     </div>
   );
 }
@@ -179,7 +155,7 @@ export function Process() {
     <div className="process">
       <div className="process-head rv">
         <span className="eyebrow">Our process</span>
-        <h2 className="d-sm">Four steps from brief to growth.</h2>
+        <h2 className="d-sm">Three steps from brief to growth.</h2>
         <p className="lead">The work gets better when the thinking is clear. Our process turns an ambitious brief into a focused creative system.</p>
         <div className="values">
           <span className="badge outline">Clear briefs</span>
@@ -191,7 +167,7 @@ export function Process() {
         {steps.map((s, i) => (
           <article className="card feature dark step" style={{ ["--i" as string]: i }} key={s.n}>
             <div className="top">
-              <span className="n">{s.n} / 04</span>
+              <span className="n">{s.n} / 03</span>
               <span className="badge caps">{s.tag}</span>
             </div>
             <h3 className="h3">{s.title}</h3>

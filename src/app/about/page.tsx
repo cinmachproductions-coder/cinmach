@@ -3,7 +3,7 @@ import { ClientWall, Cta, PageHead, PointOfView, Process, Stats, Testimonial } f
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Cinmach Productions combines strategy, storytelling and cinematic production to turn businesses into recognisable brands.",
+  description: "Cinmach Productions combines strategy, creative and cinematic production to turn businesses into recognisable brands.",
   alternates: { canonical: "/about" },
 };
 
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <PageHead
         eyebrow="About Cinmach"
         title={<>Visual storytelling for a <em>brighter</em> tomorrow.</>}
-        lead="Cinmach combines strategy, storytelling and cinematic production to turn businesses into recognisable brands."
+        lead="Cinmach combines strategy, creative and cinematic production to turn businesses into recognisable brands."
         crumbs={[{ label: "About" }]}
       />
       <section className="section tight-top"><div className="wrap"><Stats /></div></section>

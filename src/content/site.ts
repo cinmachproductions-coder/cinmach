@@ -6,7 +6,7 @@
 export const site = {
   name: "Cinmach Productions",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://cinmachproductions.com",
-  tagline: "Strategy . Storytelling . Production . Growth",
+  tagline: "Strategy . Creative . Growth",
   description:
     "A growth-led creative marketing and cinematic production agency for brands that refuse to blend into the background.",
   email: "info@cinmachproductions.com",
@@ -211,10 +211,9 @@ export const services: ServiceGroup[] = [
 ];
 
 export const steps = [
-  { n: "01", title: "Understand the brand", text: "We learn what makes your audience connect with you — and what currently gets in the way.", tag: "Discovery" },
-  { n: "02", title: "Plan the creative", text: "We build a creative roadmap that gives every piece of work a clear direction and a clear job.", tag: "Strategy" },
-  { n: "03", title: "Execute the production", text: "We produce high-conversion content — designed, shot, edited and delivered with intent.", tag: "Production" },
-  { n: "04", title: "Deliver & elevate", text: "We hand over polished assets, track results, and keep the momentum moving after launch.", tag: "Growth" },
+  { n: "01", title: "Understand & plan", text: "We learn what makes your audience connect with you, then build a creative roadmap that gives every piece of work a clear direction and a clear job.", tag: "Strategy" },
+  { n: "02", title: "Execute the production", text: "We produce high-conversion content — designed, shot, edited and delivered with intent.", tag: "Creative" },
+  { n: "03", title: "Deliver & elevate", text: "We hand over polished assets, track results, and keep the momentum moving after launch.", tag: "Growth" },
 ];
 
 export const faq = [
@@ -224,7 +223,7 @@ export const faq = [
   },
   {
     q: "Do you only produce content?",
-    a: "No. We cover the whole journey: strategy, storytelling, production and growth. We can run a campaign end to end, or plug into your marketing team for the part you need.",
+    a: "No. We cover the whole journey: strategy, creative and growth. We can run a campaign end to end, or plug into your marketing team for the part you need.",
   },
   {
     q: "How does a project start?",
