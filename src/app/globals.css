@@ -161,6 +161,7 @@ button{font:inherit;color:inherit}
 .aperture .hole{fill:#fff;transform-origin:744px 150px;animation:iris 1.4s var(--ease-cine) .4s both}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes iris{from{transform:scale(0)}to{transform:none}}
+.aperture-placeholder{display:flex;align-items:center;justify-content:center;background:var(--line-hairline);border:1px dashed var(--line-strong);color:var(--ink-muted);font-size:14px;text-align:center;padding:var(--space-4)}
 
 /* ---------- Stat (cp-stat) ---------- */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--space-6)}
