@@ -52,7 +52,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Cinmach Productions. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Cinmach Productions. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span>
           <span className="tagline">{site.tagline}</span>
         </div>
       </div>
