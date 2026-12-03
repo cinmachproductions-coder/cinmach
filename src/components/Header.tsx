@@ -78,7 +78,6 @@ export function Header() {
         </Link>
         <div className="mm-foot">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
           <span className="tagline" style={{ marginTop: 12, fontSize: 11 }}>
             {site.tagline}
           </span>

@@ -255,11 +255,6 @@ export function ContactTable() {
         <CopyButton text={site.email} />
       </div>
       <div className="ct-row">
-        <span className="k">WhatsApp</span>
-        <a className="v" href={site.whatsapp} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>{site.phone}</a>
-        <CopyButton text={site.phone} />
-      </div>
-      <div className="ct-row">
         <span className="k">Office</span>
         <span className="v">{site.addressLine}</span>
         <span />

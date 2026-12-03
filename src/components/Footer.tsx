@@ -39,9 +39,6 @@ export function Footer() {
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
-              <li>
-                <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
-              </li>
               {site.instagram && (
                 <li>
                   <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

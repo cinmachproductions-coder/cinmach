@@ -51,7 +51,6 @@ const jsonLd = {
   logo: `${site.url}/img/cinmach-logo.png`,
   description: site.description,
   email: site.email,
-  telephone: site.phone,
   address: {
     "@type": "PostalAddress",
     addressLocality: site.address.locality,

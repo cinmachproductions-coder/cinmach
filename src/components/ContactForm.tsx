@@ -76,8 +76,8 @@ export function ContactForm() {
         <span className="eyebrow">Brief received</span>
         <h3 className="h3">Thanks, {firstName}. We’ll reply within one business day.</h3>
         <p className="muted" style={{ margin: 0 }}>
-          A copy of what you sent is below. For anything urgent, message us on WhatsApp at{" "}
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><b>{site.phone}</b></a>.
+          A copy of what you sent is below. For anything urgent, email us at{" "}
+          <a href={`mailto:${site.email}`}><b>{site.email}</b></a>.
         </p>
         <pre>{brief}</pre>
       </div>
