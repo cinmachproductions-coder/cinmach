@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Cinmach Productions — Strategy . Storytelling . Production . Growth";
+export const alt = "Cinmach Productions — Strategy . Creative . Growth";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -9,7 +9,7 @@ export default function OgImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", fontFamily: "sans-serif" }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72 }}>
-          <div style={{ fontSize: 22, letterSpacing: 5, color: "#6b6b6b" }}>STRATEGY . STORYTELLING . PRODUCTION . GROWTH</div>
+          <div style={{ fontSize: 22, letterSpacing: 5, color: "#6b6b6b" }}>STRATEGY . CREATIVE . GROWTH</div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 700, lineHeight: 1.02, letterSpacing: -3, color: "#000" }}>
             <span>Where ideas, strategy</span>
             <span>and execution create</span>

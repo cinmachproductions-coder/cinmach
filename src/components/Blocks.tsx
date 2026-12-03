@@ -296,7 +296,7 @@ export function Cta({ alt }: { alt?: boolean }) {
 }
 
 export function Ribbon() {
-  const words = ["Strategy", "Storytelling", "Production", "Growth"];
+  const words = ["Strategy", "Creative", "Growth"];
   return (
     <div className="ribbon" aria-hidden="true">
       <div className="ribbon-track" data-ribbon>
