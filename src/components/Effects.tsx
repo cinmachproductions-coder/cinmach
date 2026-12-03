@@ -88,7 +88,6 @@ export function Effects() {
     }
 
     // Scroll-driven effects
-    let lastY = window.scrollY;
     let ticking = false;
     const statement = main.querySelector<HTMLElement>("[data-fill]");
     const words = statement ? Array.from(statement.querySelectorAll<HTMLElement>(".w")) : [];
@@ -100,9 +99,7 @@ export function Effects() {
       const vh = window.innerHeight;
       if (nav) {
         nav.classList.toggle("scrolled", y > 24);
-        if (!document.documentElement.classList.contains("menu-open")) nav.classList.toggle("hide", y > lastY && y > 400);
       }
-      lastY = y;
       if (progress.current) progress.current.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
       if (statement) {
         const r = statement.getBoundingClientRect();
