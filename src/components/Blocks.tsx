@@ -54,11 +54,10 @@ export function Crumbs({ items }: { items: { href?: string; label: string }[] })
   );
 }
 
-/** Placeholder for the hero cover art — swap in a vector or image later. */
 export function Aperture() {
   return (
-    <div className="aperture aperture-placeholder" aria-hidden="true">
-      <span>Placeholder for vector / image</span>
+    <div className="aperture" aria-hidden="true">
+      <video className="aperture-video" src="/video/hero-reel.mp4" autoPlay muted loop playsInline preload="auto" />
     </div>
   );
 }

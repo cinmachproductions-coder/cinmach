@@ -20,6 +20,7 @@ export function Effects() {
     const nav = document.getElementById("nav");
     const main = document.getElementById("main");
     if (!main) return;
+    if (reduce) main.querySelectorAll("video[autoplay]").forEach((v) => (v as HTMLVideoElement).pause());
     const cleanups: (() => void)[] = [];
 
     // Reveal on scroll (only for elements below the fold, so nothing above it flashes)
