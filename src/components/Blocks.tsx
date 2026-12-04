@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { claims, clients, services, site, steps } from "@/content/site";
+import { claims, clients, industries, services, site, steps } from "@/content/site";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 
@@ -54,44 +54,37 @@ export function Crumbs({ items }: { items: { href?: string; label: string }[] })
   );
 }
 
-export function Aperture() {
+export { Reel as Aperture } from "./Reel";
+
+export function Photo({ src, alt, label, focus = "50% 50%" }: { src: string; alt: string; label: string; focus?: string }) {
   return (
-    <div className="aperture" aria-hidden="true">
-      <video className="aperture-video" src="/video/hero-reel.mp4" autoPlay muted loop playsInline preload="auto" />
-    </div>
+    <figure className="photo-band rv">
+      <div className="photo-frame">
+        <Image src={src} alt={alt} fill sizes="100vw" style={{ objectPosition: focus }} />
+      </div>
+      <figcaption className="wrap"><span className="timecode">{label}</span></figcaption>
+    </figure>
   );
 }
 
-function LogoSet({ hidden }: { hidden?: boolean }) {
-  return (
-    <>
-      {clients.map((c) => (
-        <div className="logo-item" key={c.slug} aria-hidden={hidden || undefined}>
-          <Image
-            src={`/img/clients/${c.slug}.png`}
-            alt={hidden ? "" : c.name}
-            width={c.w}
-            height={c.h}
-            className={c.tall ? "tall" : undefined}
-            sizes="132px"
-            loading="lazy"
-          />
-        </div>
-      ))}
-    </>
-  );
-}
-
+/** Still client strip: eight logos in a hairline grid (a moving marquee reads as template and is hard to read) */
 export function ClientMarquee({ label }: { label: string }) {
   if (!claims.showClientLogos) return null;
+  const shown = clients.slice(0, 8);
   return (
     <section className="clients-strip" aria-label="Clients">
-      <span className="tagline">{label}</span>
-      <div className="marquee">
-        <div className="marquee-track">
-          <LogoSet />
-          <LogoSet hidden />
+      <div className="wrap">
+        <div className="cs-head">
+          <span className="tagline">{label}</span>
+          <span className="timecode">Selected clients / {shown.length} of {clients.length}</span>
         </div>
+        <ul className="cs-grid">
+          {shown.map((c) => (
+            <li className="rv" key={c.slug}>
+              <Image src={`/img/clients/${c.slug}.png`} alt={c.name} width={c.w} height={c.h} className={c.tall ? "tall" : undefined} sizes="132px" loading="lazy" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -122,28 +115,17 @@ export function ClientWall() {
   );
 }
 
-export function ServicesGroups() {
+/** Home services: an editorial index, one row per group, instead of a card grid */
+export function ServicesIndex() {
   return (
-    <div className="cards">
-      {services.map((g, gi) => (
-        <article className={`card lift svc-group rv${gi === 1 ? " dark" : ""}`} key={g.g}>
-          <header>
-            <span className="card-rule" />
-            <span className="eyebrow">{g.k}</span>
-            <h3 className="h3">{g.g}</h3>
-            <p>{g.intro}</p>
-          </header>
-          <ul className="svc-list">
-            {g.items.map((it) => (
-              <li key={it.name}>
-                <span className="svc-ico">
-                  <Icon name={it.icon} />
-                </span>
-                {it.name}
-              </li>
-            ))}
-          </ul>
-        </article>
+    <div className="svc-index">
+      {services.map((g, i) => (
+        <Link className="si rv" href="/services" key={g.g}>
+          <span className="n">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{g.g}</h3>
+          <ul>{g.items.map((it) => <li key={it.name}>{it.name}</li>)}</ul>
+          <span className="go" aria-hidden="true"><Icon name="arrow" /></span>
+        </Link>
       ))}
     </div>
   );
@@ -153,25 +135,20 @@ export function Process() {
   return (
     <div className="process">
       <div className="process-head rv">
-        <span className="eyebrow">Our process</span>
-        <h2 className="d-sm">Three steps from brief to growth.</h2>
-        <p className="lead">The work gets better when the thinking is clear. Our process turns an ambitious brief into a focused creative system.</p>
-        <div className="values">
-          <span className="badge outline">Clear briefs</span>
-          <span className="badge outline">Fast decisions</span>
-          <span className="badge outline">Good tension</span>
+        <div>
+          <span className="eyebrow">Our process</span>
+          <h2 className="d-lg">One plot. Three acts.</h2>
         </div>
+        <p className="lead">You don’t need twelve agencies. You need three jobs done well: strategy, creative and growth.</p>
       </div>
+      <div className="process-track" aria-hidden="true"><span /></div>
       <div className="steps">
         {steps.map((s, i) => (
-          <article className="card feature dark step" style={{ ["--i" as string]: i }} key={s.n}>
-            <div className="top">
-              <span className="n">{s.n} / 03</span>
-              <span className="badge caps">{s.tag}</span>
-            </div>
+          <article className={`step rv${["", " dark", " red"][i]}`} key={s.n}>
+            <span className="n">{s.n}</span>
+            <span className="badge caps">{s.tag}</span>
             <h3 className="h3">{s.title}</h3>
             <p>{s.text}</p>
-            <span className="rule" style={{ marginTop: "auto" }} />
           </article>
         ))}
       </div>
@@ -238,8 +215,8 @@ export function Stats() {
         </div>
       )}
       <div className="stat rv">
-        <b>4</b>
-        <span>Steps from first brief to measurable growth</span>
+        <b>3</b>
+        <span>Acts from first brief to measurable growth</span>
       </div>
     </div>
   );
@@ -289,6 +266,25 @@ export function Cta({ alt }: { alt?: boolean }) {
   );
 }
 
+/** Mid-page conversion row: one line of copy and the primary action */
+export function InlineCta({ text }: { text: string }) {
+  return (
+    <div className="inline-cta rv">
+      <p className="h4">{text}</p>
+      <Link className="btn btn-primary magnetic" href="/contact">Start a project <Icon name="arrow" /></Link>
+    </div>
+  );
+}
+
+export function Industries() {
+  return (
+    <div className="industries rv">
+      <span className="eyebrow">Industries we serve</span>
+      <ul>{industries.map((x) => <li key={x}>{x}</li>)}</ul>
+    </div>
+  );
+}
+
 export function Ribbon() {
   const words = ["Strategy", "Creative", "Growth"];
   return (
@@ -304,5 +300,3 @@ export function Ribbon() {
     </div>
   );
 }
-
-export { WorkRow } from "./WorkRow";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ClientWall, Cta, PageHead, PointOfView, Process, Stats, Testimonial } from "@/components/Blocks";
+import { ClientWall, Cta, PageHead, Photo, PointOfView, Process, Stats, Testimonial } from "@/components/Blocks";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,6 +18,7 @@ export default function AboutPage() {
       />
       <section className="section tight-top"><div className="wrap"><Stats /></div></section>
       <PointOfView alt />
+      <Photo src="/img/photo-studio.jpg" alt="Art direction table with printed references, swatches and a camera" label="The studio / Art direction" focus="50% 55%" />
       <section className="section"><div className="wrap"><Process /></div></section>
       <ClientWall />
       <Testimonial />

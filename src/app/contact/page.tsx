@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { PageHead } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell us about your brand and the result you need. Cinmach Productions replies within one business day.",
+  description: "Tell us about your brand and the result you need. Cinmach Productions replies within 24 hours (Sunday to Thursday).",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHead
         eyebrow="Get in touch"
         title={<>Let’s create <em>what’s next.</em></>}
-        lead="Tell us about the brand and the result you need. We reply within one business day with next steps."
+        lead="Tell us about the brand and the result you need. We reply within 24 hours (Sunday to Thursday) with next steps."
         crumbs={[{ label: "Contact" }]}
       />
       <section className="section tight-top">

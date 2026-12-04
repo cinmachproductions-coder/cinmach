@@ -2,6 +2,7 @@ import type { IconName } from "@/content/site";
 
 const paths: Record<IconName, string> = {
   arrow: "M5 12h14M13 6l6 6-6 6",
+  home: "M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5",
   ne: "M7 17L17 7M8 7h9v9",
   plus: "M12 5v14M5 12h14",
   chart: "M4 20h16M7 16v-4M11 16V9M15 16v-6M19 16V5",

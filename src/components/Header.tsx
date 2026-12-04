@@ -34,6 +34,13 @@ export function Header() {
             <Image src="/img/cinmach-logo-v2.png" alt="Cinmach Productions" width={758} height={178} priority sizes="143px" />
           </Link>
           <ul className="nav-links">
+            {pathname !== "/" && (
+              <li>
+                <Link className="nav-home" href="/" aria-label="Home">
+                  <Icon name="home" />
+                </Link>
+              </li>
+            )}
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
@@ -60,13 +67,13 @@ export function Header() {
       <div className="mobile-menu" id="mobileMenu" aria-hidden={!open} inert={!open}>
         <ul>
           <li>
-            <Link className="big" href="/" onClick={() => setOpen(false)}>
+            <Link className="big" href="/" onClick={() => setOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
               Home<small>01</small>
             </Link>
           </li>
           {nav.map((n, i) => (
             <li key={n.href}>
-              <Link className="big" href={n.href} onClick={() => setOpen(false)}>
+              <Link className="big" href={n.href} onClick={() => setOpen(false)} aria-current={isCurrent(n.href) ? "page" : undefined}>
                 {n.label}
                 <small>0{i + 2}</small>
               </Link>

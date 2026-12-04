@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState, type FormEvent } from "react";
 import { budgets, contactServices, site, timelines } from "@/content/site";
+import { track } from "./Analytics";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 
@@ -63,8 +64,10 @@ export function ContactForm() {
         body: JSON.stringify({ ...Object.fromEntries(d.entries()), svc: d.getAll("svc") }),
       });
       setStatus(res.ok ? "sent" : "fallback");
+      track(res.ok ? "contact_form_submit" : "contact_form_fallback", { budget: d.get("budget") || "none", services: d.getAll("svc").join(", ") });
     } catch {
       setStatus("fallback");
+      track("contact_form_fallback");
     }
   };
 
@@ -74,7 +77,13 @@ export function ContactForm() {
     return (
       <div className="sent" role="status">
         <span className="eyebrow">Brief received</span>
-        <h3 className="h3">Thanks, {firstName}. We’ll reply within one business day.</h3>
+        <h3 className="h3">Thanks, {firstName}. A person replies within 24 hours.</h3>
+        <ol className="next-steps">
+          <li><b>Our project lead replies</b>, Sunday to Thursday. If we’re not the right fit, we’ll tell you.</li>
+          <li><b>A short call</b>, about 20 minutes: the goal, who it’s for, the dates, a budget range.</li>
+          <li><b>A one-page scope</b>: goal, deliverables, timeline, review rounds, what you provide.</li>
+          <li><b>Then a quote.</b> Say yes, adjust it, or not now. No chasing.</li>
+        </ol>
         <p className="muted" style={{ margin: 0 }}>
           A copy of what you sent is below. For anything urgent, email us at{" "}
           <a href={`mailto:${site.email}`}><b>{site.email}</b></a>.
@@ -91,7 +100,7 @@ export function ContactForm() {
       <div className="sent" role="status">
         <span className="eyebrow">Brief ready</span>
         <h3 className="h3">Thanks, {firstName}. Your brief is ready to send.</h3>
-        <p className="muted" style={{ margin: 0 }}>Send it by email or WhatsApp and we’ll reply within one business day.</p>
+        <p className="muted" style={{ margin: 0 }}>Send it by email or WhatsApp and we’ll reply within 24 hours (Sunday to Thursday).</p>
         <pre>{brief}</pre>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a className="btn btn-primary btn-sm" href={mailto}>Send by email</a>
@@ -166,7 +175,7 @@ export function ContactForm() {
         <button className="btn btn-primary btn-xl glow magnetic" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send my brief"} <Icon name="arrow" />
         </button>
-        <p className="form-note">We reply within one business day.</p>
+        <p className="form-note">We reply within 24 hours (Sunday to Thursday).</p>
       </div>
     </form>
   );

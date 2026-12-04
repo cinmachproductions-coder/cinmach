@@ -16,7 +16,7 @@ export const site = {
   address: { locality: "Alhidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
   addressLine: "Alhidd, Kingdom of Bahrain",
   bookingBadge: "Now booking 2026 projects",
-  instagram: "", // e.g. "https://www.instagram.com/cinmachproductions" once the handle is confirmed
+  instagram: "https://www.instagram.com/cinmachproductions.inc/",
 };
 
 /**
@@ -102,19 +102,37 @@ export type CaseStudy = {
   services: string[];
   deliverables: string[];
   bands?: { t: string; s: string }[];
+  /** Challenge, approach, outcome: the business story behind the work */
+  story: { challenge: string; approach: string; outcome: string };
+  /** Verified numbers only (e.g. { v: "2.1M", l: "Views in 30 days" }). Section hides when empty. */
+  results?: { v: string; l: string }[];
+  /** Images at /img/work/{slug}-1.jpg … -{shots}.jpg, taken from the company profile */
+  shots: number;
+  landscape?: boolean;
 };
 
 export const cases: CaseStudy[] = [
   {
-    slug: "givenchy",
-    name: "Givenchy",
-    cat: "Beauty / Fragrance",
-    filter: "beauty",
-    short: "A cinematic fragrance campaign crafted to capture Givenchy’s distinctive character.",
-    desc: "A cinematic fragrance campaign crafted to capture Givenchy’s distinctive character through refined visuals, bold compositions, and sensory storytelling.",
-    client: "L'Interdit Elixir",
-    services: ["Product photography", "Graphic design", "Creative direction", "Photo retouching"],
-    deliverables: ["Fragrance photography", "Product visuals", "Promotional graphics", "Social media designs"],
+    slug: "benefit",
+    name: "Benefit",
+    cat: "Fintech / Financial services",
+    filter: "fintech",
+    short: "Event coverage of Benefit’s exhibition presence — an event worth remembering.",
+    desc: "Event photography and visual documentation of Benefit’s exhibition presence — an event worth remembering, from the full stand to the finer details.",
+    client: "Benefit",
+    services: ["Event photography", "Visual documentation", "Post-production"],
+    deliverables: ["Event photographs", "Edited event images", "Event highlights"],
+    story: {
+      challenge: "An exhibition stand lives for a few days. Benefit needed its presence captured properly, so the work kept paying off long after the event closed.",
+      approach: "We documented the full stand and the finer design details, then edited one consistent set that shows Benefit’s physical presence alongside its digital identity.",
+      outcome: "A finished library of event photographs and highlights, ready to use across Benefit’s channels well after the doors closed.",
+    },
+    shots: 3,
+    landscape: true,
+    bands: [
+      { t: "Beyond the event.", s: "Showcasing Benefit’s physical presence and digital identity." },
+      { t: "The finer details.", s: "A closer look at the design and atmosphere of Benefit’s exhibition space." },
+    ],
   },
   {
     slug: "ez-burgers",
@@ -126,6 +144,12 @@ export const cases: CaseStudy[] = [
     client: "EZ Burgers",
     services: ["Food photography", "Graphic design", "Creative direction", "Photo editing"],
     deliverables: ["Product photography", "Social media designs", "Promotional graphics", "Product visuals"],
+    story: {
+      challenge: "In a crowded food market, a burger has to be wanted before it’s tasted. EZ Burgers needed visuals that sell the craving and look unmistakably theirs.",
+      approach: "We shot real ingredients for appetite and energy, then built a consistent design language for social and promotional graphics around the brand.",
+      outcome: "A ready-to-post content system: product photography, social designs and promotional graphics that read as one brand.",
+    },
+    shots: 6,
   },
   {
     slug: "birkenstock",
@@ -137,21 +161,12 @@ export const cases: CaseStudy[] = [
     client: "Birkenstock",
     services: ["Graphic design", "Creative direction", "Visual composition"],
     deliverables: ["Product visuals", "Promotional graphics", "Social media designs"],
-  },
-  {
-    slug: "benefit",
-    name: "Benefit",
-    cat: "Fintech / Financial services",
-    filter: "fintech",
-    short: "Event coverage of Benefit’s exhibition presence — an event worth remembering.",
-    desc: "Event photography and visual documentation of Benefit’s exhibition presence — an event worth remembering, from the full stand to the finer details.",
-    client: "Benefit",
-    services: ["Event photography", "Visual documentation", "Post-production"],
-    deliverables: ["Event photographs", "Edited event images", "Event highlights"],
-    bands: [
-      { t: "Beyond the event.", s: "Showcasing Benefit’s physical presence and digital identity." },
-      { t: "The finer details.", s: "A closer look at the design and atmosphere of Benefit’s exhibition space." },
-    ],
+    story: {
+      challenge: "Birkenstock’s design is timeless. The content around it has to feel the same, while staying fresh enough to stop a scrolling feed.",
+      approach: "Creative direction and careful visual composition put the product, its comfort and a more conscious way of living at the centre of every frame.",
+      outcome: "A series of product visuals, promotional graphics and social designs that carry Birkenstock’s values in a consistent look.",
+    },
+    shots: 3,
   },
 ];
 
@@ -164,7 +179,7 @@ export const workFilters = [
 ] as const;
 
 export type IconName =
-  | "arrow" | "ne" | "plus" | "chart" | "bell" | "laptop" | "trend" | "target" | "globe"
+  | "arrow" | "home" | "ne" | "plus" | "chart" | "bell" | "laptop" | "trend" | "target" | "globe"
   | "people" | "calendar" | "spark" | "camera" | "code" | "doc";
 
 export type ServiceGroup = {
@@ -211,10 +226,13 @@ export const services: ServiceGroup[] = [
 ];
 
 export const steps = [
-  { n: "01", title: "Understand & plan", text: "We learn what makes your audience connect with you, then build a creative roadmap that gives every piece of work a clear direction and a clear job.", tag: "Strategy" },
-  { n: "02", title: "Execute the production", text: "We produce high-conversion content — designed, shot, edited and delivered with intent.", tag: "Creative" },
-  { n: "03", title: "Deliver & elevate", text: "We hand over polished assets, track results, and keep the momentum moving after launch.", tag: "Growth" },
+  { n: "01", title: "Plan before you create.", text: "What has to happen for the business. What to say, where to say it, and what’s already working.", tag: "Strategy" },
+  { n: "02", title: "Make people stop and remember.", text: "The idea people remember, made with intent. Photo, film, creators, events and activations.", tag: "Creative" },
+  { n: "03", title: "Turn views into sales.", text: "Results tracked, leads first. A monthly report, a call, a short list of changes, and the next round sharper.", tag: "Growth" },
 ];
+
+/** Sectors we have real client work in (see clients and cases) */
+export const industries = ["Beauty & fragrance", "Food & hospitality", "Fashion & retail", "Financial services", "Telecom", "Education", "Energy & industry", "Hotels & leisure"];
 
 export const faq = [
   {
@@ -227,7 +245,7 @@ export const faq = [
   },
   {
     q: "How does a project start?",
-    a: "With a conversation about your brand, your audience and the result you need. From there we plan the creative and share a clear scope, timeline and list of deliverables before anything is shot.",
+    a: "Five steps. You send a message — a rough idea is enough. Our project lead replies within 24 hours, Sunday to Thursday. A 20-minute call covers four questions: the goal, who it’s for, the dates, and a budget range. You get a one-page written scope, then a clear quote. Nothing starts until you say yes.",
   },
   {
     q: "Can you handle events and exhibitions?",
@@ -235,7 +253,23 @@ export const faq = [
   },
   {
     q: "What do we receive at the end?",
-    a: "Polished, ready-to-publish assets in the formats each channel needs — and reporting on how they perform, so the next round is sharper.",
+    a: "Ready-to-publish assets in the formats each channel needs, plus a monthly one-page report. Leads go at the top: messages, calls, WhatsApp taps and cost per inquiry. Likes and follower counts go at the back.",
+  },
+  {
+    q: "How much does a project cost?",
+    a: "It depends on scope: a single product shoot and a full campaign are very different jobs. Share your goals, deliverables and timing in the brief and we’ll come back with a clear, itemised quote.",
+  },
+  {
+    q: "How long does a project take?",
+    a: "Smaller shoots can move in days; campaigns with strategy, production and rollout take a few weeks. We agree the timeline with you before work starts, and plan backwards from your launch date.",
+  },
+  {
+    q: "Do you work on monthly retainers?",
+    a: "Yes. Alongside one-off projects, we run ongoing content and growth retainers for brands that need a steady flow of assets and someone watching performance.",
+  },
+  {
+    q: "How do revisions work?",
+    a: "Rounds of feedback are agreed in the scope up front, so everyone knows what to expect. Clear briefs and early alignment mean revisions sharpen the work rather than restart it.",
   },
   {
     q: "Where are you based?",

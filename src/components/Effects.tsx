@@ -13,6 +13,7 @@ export function Effects() {
   const pathname = usePathname();
   const progress = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
+  const toTop = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,14 +21,13 @@ export function Effects() {
     const nav = document.getElementById("nav");
     const main = document.getElementById("main");
     if (!main) return;
-    if (reduce) main.querySelectorAll("video[autoplay]").forEach((v) => (v as HTMLVideoElement).pause());
     const cleanups: (() => void)[] = [];
 
     // Reveal on scroll (only for elements below the fold, so nothing above it flashes)
     if (!reduce && "IntersectionObserver" in window) {
       const vh = window.innerHeight;
-      main.querySelectorAll<HTMLElement>(".stat, .svc-group, .svc-row, .wl, .faq-item, .cw").forEach((el) => el.classList.add("rv"));
-      const els = Array.from(main.querySelectorAll<HTMLElement>(".rv"));
+      main.querySelectorAll<HTMLElement>(".stat, .svc-row, .faq-item, .cw").forEach((el) => el.classList.add("rv"));
+      const els = Array.from(main.querySelectorAll<HTMLElement>(".rv, .mask"));
       const timers: number[] = [];
       const io = new IntersectionObserver(
         (entries) => {
@@ -44,7 +44,7 @@ export function Effects() {
       );
       els.forEach((el) => {
         if (el.getBoundingClientRect().top > vh * 0.95) {
-          const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("rv")) : [];
+          const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("rv") || c.classList.contains("mask")) : [];
           const i = sibs.indexOf(el);
           if (i > 0) el.style.transitionDelay = `${Math.min(i % 4, 3) * 80}ms`;
           el.classList.add("pre");
@@ -101,6 +101,7 @@ export function Effects() {
       if (nav) {
         nav.classList.toggle("scrolled", y > 24);
       }
+      toTop.current?.classList.toggle("on", y > vh);
       if (progress.current) progress.current.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
       if (statement) {
         const r = statement.getBoundingClientRect();
@@ -202,6 +203,15 @@ export function Effects() {
   return (
     <>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
+      <button
+        type="button"
+        className="to-top"
+        ref={toTop}
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+      </button>
       <div className="cursor" ref={cursor} aria-hidden="true">
         <b>View</b>
       </div>

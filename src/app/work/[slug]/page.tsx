@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Gallery } from "@/components/Gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Crumbs, Cta } from "@/components/Blocks";
+import { Crumbs, Cta, InlineCta } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { cases } from "@/content/site";
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${c.name} — ${c.cat}`,
     description: c.desc,
     alternates: { canonical: `/work/${c.slug}` },
-    openGraph: { title: `${c.name} — Cinmach Productions`, description: c.desc, url: `/work/${c.slug}` },
+    openGraph: { title: `${c.name} — Cinmach Productions`, description: c.desc, url: `/work/${c.slug}`, images: [`/img/work/${c.slug}-1.jpg`] },
+    twitter: { card: "summary_large_image", images: [`/img/work/${c.slug}-1.jpg`] },
   };
 }
 
@@ -31,12 +33,16 @@ export default async function CasePage({ params }: Props) {
   if (idx < 0) notFound();
   const c = cases[idx];
   const next = cases[(idx + 1) % cases.length];
+  const prev = cases[(idx - 1 + cases.length) % cases.length];
 
   return (
     <div className="view">
       <section className="page-head" style={{ paddingBottom: 0 }}>
         <div className="wrap">
-          <Crumbs items={[{ href: "/work", label: "Work" }, { label: c.name }]} />
+          <div className="case-top">
+            <Crumbs items={[{ href: "/work", label: "Work" }, { label: c.name }]} />
+            <Link className="link-arrow back-work" href="/work"><span className="u">← Back to all work</span></Link>
+          </div>
           <span className="eyebrow fade-up">{c.cat}</span>
           <h1 className="d-xl"><span className="line"><span>{c.name}</span></span></h1>
           <div className="case-intro">
@@ -48,24 +54,34 @@ export default async function CasePage({ params }: Props) {
               <div className="meta-row"><dt>Deliverables</dt><dd>{c.deliverables.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
             </dl>
           </div>
-          <div className="scope">
-            <div className="card rv">
-              <span className="eyebrow">What we did</span>
-              <h2 className="h3">Services</h2>
-              <ol>{c.services.map((s) => <li key={s}>{s}</li>)}</ol>
-            </div>
-            <div className="card rv">
-              <span className="eyebrow">What we delivered</span>
-              <h2 className="h3">Deliverables</h2>
-              <ol>{c.deliverables.map((s) => <li key={s}>{s}</li>)}</ol>
-            </div>
+          <div className="story">
+            {(["challenge", "approach", "outcome"] as const).map((k, i) => (
+              <div className="story-col rv" key={k}>
+                <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className="h3">{k[0].toUpperCase() + k.slice(1)}</h2>
+                <p>{c.story[k]}</p>
+              </div>
+            ))}
           </div>
+          {!!c.results?.length && (
+            <div className="stats case-results">
+              {c.results.map((r) => (
+                <div className="stat rv" key={r.l}><b>{r.v}</b><span>{r.l}</span></div>
+              ))}
+            </div>
+          )}
+          <Gallery slug={c.slug} name={c.name} alts={c.deliverables} count={c.shots} landscape={c.landscape} />
           {c.bands?.map((b) => (
             <div className="case-band rv" key={b.t}>
               <h2 className="d-md">{b.t}</h2>
               <p className="lead">{b.s}</p>
             </div>
           ))}
+          <InlineCta text={`Want work like ${c.name}’s? Let’s talk.`} />
+          <nav className="case-nav" aria-label="More projects">
+            <Link className="link-arrow" href={`/work/${prev.slug}`}><span className="u">← {prev.name}</span></Link>
+            <Link className="link-arrow" href="/work"><span className="u">All work</span></Link>
+          </nav>
           <Link className="next-case" href={`/work/${next.slug}`} data-cursor="Next">
             <span className="tagline">Next project</span>
             <b className="d-lg">{next.name}<Icon name="ne" /></b>

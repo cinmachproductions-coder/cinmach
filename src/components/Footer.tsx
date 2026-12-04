@@ -1,11 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cases, nav, site } from "@/content/site";
+import { CopyButton } from "./CopyButton";
+import { Icon } from "./Icon";
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <Link className="footer-big" href="/contact">
+          <span>Let’s make it <em>real.</em></span>
+          <span className="go" aria-hidden="true"><Icon name="arrow" /></span>
+        </Link>
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" aria-label="Cinmach Productions — home">
@@ -36,8 +42,9 @@ export function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li>
+              <li className="f-email">
                 <a href={`mailto:${site.email}`}>{site.email}</a>
+                <CopyButton text={site.email} />
               </li>
               {site.instagram && (
                 <li>
