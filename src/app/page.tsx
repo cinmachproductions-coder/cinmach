@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { Aperture, Industries, InlineCta, Photo, ClientMarquee, Cta, PointOfView, Process, Ribbon, SectionHead, ServicesIndex, Stats, Testimonial } from "@/components/Blocks";
+import { Aperture, Industries, Photo, ClientMarquee, Cta, PointOfView, Ribbon, SectionHead, ServicesIndex, Stats, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { Showcase } from "@/components/Showcase";
-import { site } from "@/content/site";
+import { site, workFilters } from "@/content/site";
+
+/** Industries with published work, for the line under the showreel */
+const sectors = workFilters.filter((f) => f.key !== "all").map((f) => f.label);
 
 const statement = "We were built on a simple conviction: businesses deserve content that brings in *customers — not merely content that collects compliments.";
 
@@ -22,7 +25,7 @@ export default function Home() {
             <span className="line"><span><em>real</em> brands.</span></span>
           </h1>
           <div className="hero-bottom fade-up">
-            <p className="lead">{site.description}</p>
+            <p className="lead">{site.heroLead}</p>
             <div className="hero-actions">
               <Link className="btn btn-primary btn-xl glow magnetic" href="/contact">Start a project <Icon name="arrow" /></Link>
               <Link className="btn btn-secondary btn-xl magnetic" href="/work">See our work</Link>
@@ -32,8 +35,8 @@ export default function Home() {
         <div className="hero-film fade-up">
           <Aperture />
           <div className="wrap hero-film-meta">
-            <span className="timecode">Showreel / 2026</span>
-            <span className="timecode">Bahrain · 3 acts · 12 services</span>
+            <span className="timecode">Showreel / 2026 · Muted</span>
+            <span className="timecode hero-sectors">{sectors.join(" · ")}</span>
           </div>
         </div>
       </section>
@@ -60,7 +63,6 @@ export default function Home() {
         <div className="wrap">
           <SectionHead eyebrow="Selected work / 2024 — 2026" title="Work designed for the real world." link={["/work", "View all work"]} />
           <Showcase />
-          <InlineCta text="Have a brief like these? Let’s make it real." />
           <Industries />
         </div>
       </section>
@@ -71,16 +73,15 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             eyebrow="What we do"
-            title="Twelve services. One standard."
-            lead="We help brands grow through strategy, creativity and technology — from vision to real-world results, across every stage of the brand’s journey."
+            title={<>Strategy, creative, growth. <em>One team.</em></>}
+            lead="Twelve services in three acts, run by one team from the first brief to the monthly report."
             link={["/services", "Explore services"]}
           />
           <ServicesIndex />
         </div>
       </section>
 
-      <section className="section bg-alt"><div className="wrap"><Process /></div></section>
-      <PointOfView />
+      <PointOfView alt />
       <Photo src="/img/photo-set.jpg" alt="Product film set with cinema camera, haze and studio lighting" label="On set / Product film" focus="50% 60%" />
       <Testimonial />
       <section className="section"><div className="wrap"><Stats /></div></section>

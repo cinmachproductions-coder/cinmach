@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cta, InlineCta, PageHead, Photo, Process } from "@/components/Blocks";
+import { Cta, GroupWork, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { services } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Strategy and growth, storytelling and production, technology and consulting — twelve services from Cinmach Productions in Bahrain.",
+  description: "Strategy, creative and growth: twelve services from Cinmach Productions in Bahrain, from the first brief to the monthly report.",
   alternates: { canonical: "/services" },
 };
 
@@ -16,17 +16,30 @@ export default function ServicesPage() {
       <PageHead
         eyebrow="Our services"
         title={<>What we <em>do.</em></>}
-        lead="We help brands grow through strategy, creativity and technology. Our services take you from vision to real-world results — across every stage of your brand’s journey."
+        lead="Twelve services in three acts: strategy to plan it, creative to make it, growth to turn it into customers. Use one act or all three."
         crumbs={[{ label: "Services" }]}
       />
       <section className="section tight-top">
         <div className="wrap">
+          <nav className="svc-jump" aria-label="Service groups">
+            {services.map((g, gi) => (
+              <a key={g.g} href={`#${groupId(g.g)}`}>
+                <span className="n">{String(gi + 1).padStart(2, "0")}</span>
+                {g.g}
+              </a>
+            ))}
+          </nav>
           {services.map((g, gi) => (
-            <div className="svc-chapter" key={g.g}>
+            <div className="svc-chapter" key={g.g} id={groupId(g.g)}>
               <header className="svc-ch-head rv">
                 <span className="n">{String(gi + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
                 <h2 className="d-md">{g.g}</h2>
+                <span className="tagline">{g.k}</span>
                 <p>{g.intro}</p>
+                <div className="svc-ch-meta">
+                  <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
+                  <GroupWork slugs={g.work} />
+                </div>
               </header>
               <div className="svc-ch-rows">
                 {g.items.map((it) => (

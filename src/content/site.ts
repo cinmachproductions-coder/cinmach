@@ -9,13 +9,16 @@ export const site = {
   tagline: "Strategy . Creative . Growth",
   description:
     "A growth-led creative marketing and cinematic production agency for brands that refuse to blend into the background.",
+  /** Home hero line: what we do, where, and the result. Kept specific on purpose. */
+  heroLead:
+    "A creative marketing and cinematic production agency in Bahrain. We plan, shoot and run the content that turns attention into customers.",
   email: "info@cinmachproductions.com",
   phone: "+973 3800 1600",
   phoneE164: "+97338001600",
   whatsapp: "https://wa.me/97338001600",
   address: { locality: "Alhidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
   addressLine: "Alhidd, Kingdom of Bahrain",
-  bookingBadge: "Now booking 2026 projects",
+  bookingBadge: "Taking on select projects in 2027",
   instagram: "https://www.instagram.com/cinmachproductions.inc/",
 };
 
@@ -136,13 +139,15 @@ export type CaseStudy = {
   shots: number;
   /** One alt text per shot, in order. Falls back to `deliverables` when not set. */
   shotAlts?: string[];
+  /** Optional visible caption per shot, in order. Only use wording you can stand behind. */
+  shotCaptions?: string[];
   landscape?: boolean;
   /**
-   * "editorial": landscape frames shown uncropped, one full-width lead then pairs.
-   * "justified": mixed portrait and landscape frames in rows of equal height, uncropped.
+   * "justified": portrait and landscape frames in rows of equal height, uncropped.
    *   Needs `rows` (shots per row) and `ratios` (width / height of each shot).
+   *   The first row is the project's lead visual.
    */
-  gallery?: "editorial" | "justified";
+  gallery?: "justified";
   rows?: number[];
   ratios?: number[];
   /** Closing line above the contact button. Falls back to "Want work like {name}’s? Let’s talk." */
@@ -211,7 +216,20 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     services: ["Property photography"],
     deliverables: ["Interior photography series"],
     shots: 7,
-    gallery: "editorial",
+    // Full-width frame, then a pair, alternating: a spacious, varied rhythm with no cropping.
+    gallery: "justified",
+    rows: [1, 2, 1, 2, 1],
+    ratios: [3 / 2, 3 / 2, 3 / 2, 3 / 2, 3 / 2, 3 / 2, 3 / 2],
+    // Plain room descriptions taken from what each frame shows; no property or location claims.
+    shotCaptions: [
+      "Living area and outlook",
+      "Living area, second view",
+      "Bedroom with carved headboard",
+      "Bedroom with cane bed",
+      "Bedroom with walnut bed",
+      "Bathroom",
+      "Bathroom vanity detail",
+    ],
     cta: "Want an interior series like this? Let’s talk.",
     // Order matches /img/work/real-estate-photography-1 … -7
     shotAlts: [
@@ -272,30 +290,41 @@ export type IconName =
   | "arrow" | "home" | "ne" | "plus" | "chart" | "bell" | "laptop" | "trend" | "target" | "globe"
   | "people" | "calendar" | "spark" | "camera" | "code" | "doc";
 
+/**
+ * Services, grouped by the three acts every project runs through: Strategy, Creative, Growth.
+ * `intro` says what the group helps a client accomplish; `gets` is what the client receives
+ * (both taken from existing copy and the FAQ). `work` lists real projects that show the group:
+ * leave it empty until there is a case study for it.
+ */
 export type ServiceGroup = {
   g: string;
   k: string;
   intro: string;
+  gets: string;
+  work: string[];
   items: { name: string; icon: IconName; text: string }[];
 };
 
 export const services: ServiceGroup[] = [
   {
-    g: "Strategy & Growth",
-    k: "Strategy . Growth",
-    intro: "We start with the business goal and build the plan that turns attention into demand.",
+    g: "Strategy",
+    k: "Plan before you create",
+    intro: "Know what to say, where to say it and what’s already working, before anything is made.",
+    gets: "A one-page written scope and a clear quote. Nothing starts until you say yes.",
+    work: [],
     items: [
-      { name: "Digital Marketing", icon: "chart", text: "Channel plans, content calendars and always-on campaigns across social, search and display." },
-      { name: "Performance Marketing", icon: "target", text: "Paid campaigns built around measurable outcomes — leads, bookings and sales — tuned as the data comes in." },
-      { name: "Growth Hacking", icon: "trend", text: "Fast experiments across funnel, offer and creative to find what actually moves the numbers." },
       { name: "Strategy and Content Performance", icon: "doc", text: "Positioning, messaging and content pillars, with reporting on what performs and what to change." },
       { name: "Brand Localisation", icon: "globe", text: "Adapting brands for local audiences — language, culture and tone that feel native, not translated." },
+      { name: "Tech Consulting", icon: "laptop", text: "Choosing and connecting the tools behind your marketing — CMS, analytics, CRM and automation." },
+      { name: "Hospitality Consulting", icon: "bell", text: "Concept, presentation and launch support for restaurants, cafés and hotels." },
     ],
   },
   {
-    g: "Storytelling & Production",
-    k: "Storytelling . Production",
-    intro: "Cinematic content designed, shot, edited and delivered with intent.",
+    g: "Creative",
+    k: "Make people stop and remember",
+    intro: "Photo, film, creators, events and activations that make people stop, remember the brand and want what it sells.",
+    gets: "Ready-to-publish assets in the formats each channel needs.",
+    work: ["ez-burgers", "golf-event-photography", "real-estate-photography"],
     items: [
       { name: "Photography and Videography", icon: "camera", text: "Product, food, fragrance, fashion and event shoots — from creative direction to retouching." },
       { name: "Influence Marketing", icon: "people", text: "Creator selection, briefing and content that stays on-brand and on-message." },
@@ -304,16 +333,39 @@ export const services: ServiceGroup[] = [
     ],
   },
   {
-    g: "Technology & Consulting",
-    k: "Technology . Consulting",
-    intro: "The platforms and expertise that let a brand scale beyond the campaign.",
+    g: "Growth",
+    k: "Turn views into sales",
+    intro: "Turn attention into enquiries: campaigns, channels and a website that convert, tracked and sharpened every month.",
+    gets: "A monthly one-page report with leads at the top: messages, calls, WhatsApp taps and cost per inquiry.",
+    work: [],
     items: [
+      { name: "Digital Marketing", icon: "chart", text: "Channel plans, content calendars and always-on campaigns across social, search and display." },
+      { name: "Performance Marketing", icon: "target", text: "Paid campaigns built around measurable outcomes — leads, bookings and sales — tuned as the data comes in." },
+      { name: "Growth Hacking", icon: "trend", text: "Fast experiments across funnel, offer and creative to find what actually moves the numbers." },
       { name: "Web and App Development", icon: "code", text: "Websites and apps that carry the brand and convert the attention your campaigns create." },
-      { name: "Tech Consulting", icon: "laptop", text: "Choosing and connecting the tools behind your marketing — CMS, analytics, CRM and automation." },
-      { name: "Hospitality Consulting", icon: "bell", text: "Concept, presentation and launch support for restaurants, cafés and hotels." },
     ],
   },
 ];
+
+/**
+ * Home "Selected work": which projects lead, how each is composed, and which shots it shows.
+ * "wide": details pinned beside one large frame. "row": frames side by side at equal height.
+ * "offset": two frames, the second set lower. "tri": three frames in a row.
+ * Projects not listed here appear as "More work" links.
+ */
+export const homeShowcase: { slug: string; layout: "wide" | "row" | "offset" | "tri"; shots: number[] }[] = [
+  { slug: "benefit", layout: "wide", shots: [1] },
+  { slug: "golf-event-photography", layout: "row", shots: [1, 7] },
+  { slug: "real-estate-photography", layout: "offset", shots: [1, 4] },
+  { slug: "ez-burgers", layout: "tri", shots: [1, 2, 3] },
+];
+
+/** Width / height of a project's shot, for uncropped layouts. Shots default to 4:5 portrait. */
+export function shotRatio(c: CaseStudy, n: number) {
+  if (c.ratios?.[n - 1]) return c.ratios[n - 1];
+  if (c.landscape) return 5 / 4;
+  return 4 / 5;
+}
 
 export const steps = [
   { n: "01", title: "Plan before you create.", text: "What has to happen for the business. What to say, where to say it, and what’s already working.", tag: "Strategy" },

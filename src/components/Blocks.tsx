@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { claims, clients, industries, services, site, steps } from "@/content/site";
+import { cases, claims, clients, industries, services, site, steps } from "@/content/site";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 
@@ -115,17 +115,44 @@ export function ClientWall() {
   );
 }
 
-/** Home services: an editorial index, one row per group, instead of a card grid */
+/** Anchor id for a service group on the Services page, e.g. "#creative". */
+export const groupId = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/** Projects that show a service group, as small links. Renders nothing until the group has real work. */
+export function GroupWork({ slugs }: { slugs: string[] }) {
+  const work = slugs.map((s) => cases.find((c) => c.slug === s)).filter((c) => !!c);
+  if (!work.length) return null;
+  return (
+    <p className="si-work">
+      <span className="k">See it in</span>
+      {work.map((c) => (
+        <Link className="link-arrow" href={`/work/${c.slug}`} key={c.slug}>
+          <span className="u">{c.name}</span>
+          <Icon name="ne" />
+        </Link>
+      ))}
+    </p>
+  );
+}
+
+/** Home services: the three acts (Strategy, Creative, Growth), each with what it achieves, its services, what you get and real work. */
 export function ServicesIndex() {
   return (
     <div className="svc-index">
       {services.map((g, i) => (
-        <Link className="si rv" href="/services" key={g.g}>
+        <article className="si rv" key={g.g}>
           <span className="n">{String(i + 1).padStart(2, "0")}</span>
-          <h3>{g.g}</h3>
-          <ul>{g.items.map((it) => <li key={it.name}>{it.name}</li>)}</ul>
-          <span className="go" aria-hidden="true"><Icon name="arrow" /></span>
-        </Link>
+          <div className="si-head">
+            <h3><Link href={`/services#${groupId(g.g)}`}>{g.g}</Link></h3>
+            <span className="tagline">{g.k}</span>
+          </div>
+          <div className="si-body">
+            <p className="si-intro">{g.intro}</p>
+            <ul aria-label={`${g.g} services`}>{g.items.map((it) => <li key={it.name}>{it.name}</li>)}</ul>
+            <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
+            <GroupWork slugs={g.work} />
+          </div>
+        </article>
       ))}
     </div>
   );

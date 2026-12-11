@@ -8,6 +8,13 @@ import { cases } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Story headings. The "outcome" copy describes what was made, so it reads as delivery; measured results live in `results`. */
+const storyParts = [
+  ["challenge", "The brief"],
+  ["approach", "The approach"],
+  ["outcome", "What we delivered"],
+] as const;
+
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
 }
@@ -43,28 +50,49 @@ export default async function CasePage({ params }: Props) {
             <Crumbs items={[{ href: "/work", label: "Work" }, { label: c.name }]} />
             <Link className="link-arrow back-work" href="/work"><span className="u">← Back to all work</span></Link>
           </div>
-          <span className="eyebrow fade-up">{c.cat}</span>
+          {/* 1. Title, industry and summary. The industry links to the Work page filtered to it. */}
+          <Link className="eyebrow fade-up case-cat" href={`/work?industry=${c.filter}`}>{c.cat}</Link>
           <h1 className="d-xl"><span className="line"><span>{c.name}</span></span></h1>
           <div className="case-intro">
             <p className="lead fade-up">{c.desc}</p>
             <dl className="meta-table fade-up">
               {c.client && <div className="meta-row"><dt>Client</dt><dd>{c.client}</dd></div>}
-              <div className="meta-row"><dt>Category</dt><dd>{c.cat}</dd></div>
-              <div className="meta-row"><dt>Service</dt><dd>{c.services.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
+              <div className="meta-row"><dt>Industry</dt><dd><Link href={`/work?industry=${c.filter}`}>{c.cat}</Link></dd></div>
+              <div className="meta-row"><dt>Services</dt><dd>{c.services.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
               <div className="meta-row"><dt>Deliverables</dt><dd>{c.deliverables.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
             </dl>
           </div>
-          {c.story && (
-            <div className="story">
-              {(["challenge", "approach", "outcome"] as const).map((k, i) => (
-                <div className="story-col rv" key={k}>
-                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="h3">{k[0].toUpperCase() + k.slice(1)}</h2>
-                  <p>{c.story![k]}</p>
-                </div>
-              ))}
+          {/* 2. Lead visual, then 3–5 the story (only when written), then 6 the rest of the gallery */}
+          <Gallery
+            slug={c.slug}
+            name={c.name}
+            alts={c.shotAlts ?? c.deliverables}
+            count={c.shots}
+            landscape={c.landscape}
+            layout={c.gallery}
+            rows={c.rows}
+            ratios={c.ratios}
+            captions={c.shotCaptions}
+          >
+            {c.story && (
+              <div className="story">
+                {storyParts.map(([k, label], i) => (
+                  <div className="story-col rv" key={k}>
+                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    <h2 className="h3">{label}</h2>
+                    <p>{c.story![k]}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Gallery>
+          {c.bands?.map((b) => (
+            <div className="case-band rv" key={b.t}>
+              <h2 className="d-md">{b.t}</h2>
+              <p className="lead">{b.s}</p>
             </div>
-          )}
+          ))}
+          {/* 7. Verified outcomes, only when supplied */}
           {!!c.results?.length && (
             <div className="stats case-results">
               {c.results.map((r) => (
@@ -72,13 +100,7 @@ export default async function CasePage({ params }: Props) {
               ))}
             </div>
           )}
-          <Gallery slug={c.slug} name={c.name} alts={c.shotAlts ?? c.deliverables} count={c.shots} landscape={c.landscape} layout={c.gallery} rows={c.rows} ratios={c.ratios} />
-          {c.bands?.map((b) => (
-            <div className="case-band rv" key={b.t}>
-              <h2 className="d-md">{b.t}</h2>
-              <p className="lead">{b.s}</p>
-            </div>
-          ))}
+          {/* 8. Next step */}
           <InlineCta text={c.cta ?? `Want work like ${c.name}’s? Let’s talk.`} />
           <nav className="case-nav" aria-label="More projects">
             <Link className="link-arrow" href={`/work/${prev.slug}`}><span className="u">← {prev.name}</span></Link>
