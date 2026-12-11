@@ -37,15 +37,23 @@ export const claims = {
     quote: "Finally, creative marketing that converts into real business.",
     by: "Cinmach Productions client",
   },
+  /**
+   * The Team page, its nav and footer links and its sitemap entry. Off for now:
+   * the page still holds placeholder names. Set to true once real people and
+   * photos are in (see `leadership` and `team` below).
+   */
+  showTeam: false,
 };
 
-export const nav = [
+const allNav = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+export const nav = allNav.filter((n) => claims.showTeam || n.href !== "/team");
 
 /**
  * Team page. Placeholder names and roles: replace with real people.

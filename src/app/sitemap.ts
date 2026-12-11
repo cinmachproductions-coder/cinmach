@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
-import { cases, site } from "@/content/site";
+import { cases, claims, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/work", "/services", "/about", "/team", "/contact", "/privacy", "/terms"].map((p) => ({
+  const pages = ["", "/work", "/services", "/about", "/team", "/contact", "/privacy", "/terms"]
+    .filter((p) => claims.showTeam || p !== "/team")
+    .map((p) => ({
     url: `${site.url}${p}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

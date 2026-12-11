@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Cta, PageHead, SectionHead } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
-import { leadership, team, type Member } from "@/content/site";
+import { claims, leadership, team, type Member } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -26,6 +27,8 @@ function Photo({ m, sizes }: { m: Member; sizes: string }) {
 }
 
 export default function TeamPage() {
+  // Hidden for now: set `claims.showTeam` to true in src/content/site.ts to bring the page back.
+  if (!claims.showTeam) notFound();
   return (
     <div className="view">
       <PageHead
