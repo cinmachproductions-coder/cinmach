@@ -4,7 +4,7 @@ import { WorkList } from "@/components/WorkList";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Campaigns, content systems and event coverage by Cinmach Productions — beauty and fragrance, food and hospitality, fashion and fintech.",
+  description: "Campaigns, content systems and event coverage by Cinmach Productions — food and beverage, fashion and footwear, finance and fintech, and real estate.",
   alternates: { canonical: "/work" },
 };
 

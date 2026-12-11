@@ -215,6 +215,15 @@ button{font:inherit;color:inherit}
 .case-gallery.wide figure:first-child{aspect-ratio:auto;min-height:100%}
 .case-gallery img{object-fit:cover;transition:transform .8s var(--ease-cine)}
 .case-gallery figure:hover img{transform:scale(1.03)}
+/* Editorial: landscape frames at their native 3:2 (no crop), one full-width lead then pairs */
+.case-gallery.editorial{grid-template-columns:1fr;gap:var(--space-3)}
+.case-gallery.editorial figure{aspect-ratio:3/2}
+@media(min-width:720px){.case-gallery.editorial{grid-template-columns:1fr 1fr;gap:var(--space-4)}.case-gallery.editorial figure:first-child{grid-column:1/-1}}
+/* Justified: mixed portrait + landscape in rows of equal height, no crop. Each figure sets --r (width/height). */
+.case-gallery.justified{display:flex;flex-direction:column;gap:var(--space-3)}
+.case-gallery.justified .case-row{display:flex;flex-direction:column;gap:var(--space-3)}
+.case-gallery.justified figure{aspect-ratio:var(--r)}
+@media(min-width:720px){.case-gallery.justified,.case-gallery.justified .case-row{gap:var(--space-4)}.case-gallery.justified .case-row{flex-direction:row;align-items:flex-start}.case-gallery.justified figure{flex:var(--r) 1 0;min-width:0}}
 /* Full-bleed cinematic still: edge to edge, letterbox crop, hairline caption */
 .photo-band{margin:0}
 .photo-frame{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--brand-graphite);border-block:1px solid var(--line-hairline)}

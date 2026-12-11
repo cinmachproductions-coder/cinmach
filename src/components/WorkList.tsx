@@ -8,18 +8,23 @@ import { cases, workFilters } from "@/content/site";
 /** Work index: filterable, staggered two-column portfolio of large covers */
 export function WorkList() {
   const [f, setF] = useState<string>("all");
+  const shown = cases.filter((c) => f === "all" || c.filter === f).length;
+  const label = workFilters.find((x) => x.key === f)?.label;
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter work">
+      <div className="filters" role="group" aria-label="Filter work by industry">
         {workFilters.map((x) => {
           const n = x.key === "all" ? cases.length : cases.filter((c) => c.filter === x.key).length;
           return (
-            <button key={x.key} className="filter" aria-pressed={f === x.key} onClick={() => setF(x.key)}>
+            <button key={x.key} type="button" className="filter" aria-pressed={f === x.key} onClick={() => setF(x.key)}>
               {x.label} <small>{n}</small>
             </button>
           );
         })}
       </div>
+      <p className="sr-only" role="status">
+        Showing {shown} {shown === 1 ? "project" : "projects"}{f !== "all" && label ? ` in ${label}` : ""}
+      </p>
       <div className="work-grid">
         {cases.map((c, i) =>
           f === "all" || c.filter === f ? (

@@ -48,21 +48,23 @@ export default async function CasePage({ params }: Props) {
           <div className="case-intro">
             <p className="lead fade-up">{c.desc}</p>
             <dl className="meta-table fade-up">
-              <div className="meta-row"><dt>Client</dt><dd>{c.client}</dd></div>
+              {c.client && <div className="meta-row"><dt>Client</dt><dd>{c.client}</dd></div>}
               <div className="meta-row"><dt>Category</dt><dd>{c.cat}</dd></div>
               <div className="meta-row"><dt>Service</dt><dd>{c.services.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
               <div className="meta-row"><dt>Deliverables</dt><dd>{c.deliverables.map((s) => <span key={s} style={{ display: "block" }}>{s}</span>)}</dd></div>
             </dl>
           </div>
-          <div className="story">
-            {(["challenge", "approach", "outcome"] as const).map((k, i) => (
-              <div className="story-col rv" key={k}>
-                <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="h3">{k[0].toUpperCase() + k.slice(1)}</h2>
-                <p>{c.story[k]}</p>
-              </div>
-            ))}
-          </div>
+          {c.story && (
+            <div className="story">
+              {(["challenge", "approach", "outcome"] as const).map((k, i) => (
+                <div className="story-col rv" key={k}>
+                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="h3">{k[0].toUpperCase() + k.slice(1)}</h2>
+                  <p>{c.story![k]}</p>
+                </div>
+              ))}
+            </div>
+          )}
           {!!c.results?.length && (
             <div className="stats case-results">
               {c.results.map((r) => (
@@ -70,14 +72,14 @@ export default async function CasePage({ params }: Props) {
               ))}
             </div>
           )}
-          <Gallery slug={c.slug} name={c.name} alts={c.deliverables} count={c.shots} landscape={c.landscape} />
+          <Gallery slug={c.slug} name={c.name} alts={c.shotAlts ?? c.deliverables} count={c.shots} landscape={c.landscape} layout={c.gallery} rows={c.rows} ratios={c.ratios} />
           {c.bands?.map((b) => (
             <div className="case-band rv" key={b.t}>
               <h2 className="d-md">{b.t}</h2>
               <p className="lead">{b.s}</p>
             </div>
           ))}
-          <InlineCta text={`Want work like ${c.name}’s? Let’s talk.`} />
+          <InlineCta text={c.cta ?? `Want work like ${c.name}’s? Let’s talk.`} />
           <nav className="case-nav" aria-label="More projects">
             <Link className="link-arrow" href={`/work/${prev.slug}`}><span className="u">← {prev.name}</span></Link>
             <Link className="link-arrow" href="/work"><span className="u">All work</span></Link>

@@ -91,31 +91,60 @@ export const clients: Client[] = [
   { slug: "bitex", name: "Bitex", w: 490, h: 128 },
 ];
 
+/**
+ * Work categories: one industry per project, and the single source for the Work filter,
+ * the card label and the project page. Order here is the filter order. A category only
+ * shows in the filter once a project uses it, so add one here only for real work.
+ * Services and deliverables (e.g. "Event photography") are metadata on each project, never categories.
+ */
+export const categories = {
+  food: "Food & beverage",
+  fashion: "Fashion & footwear",
+  fintech: "Finance & fintech",
+  realestate: "Real estate",
+  sports: "Sports",
+} as const;
+export type CategoryKey = keyof typeof categories;
+
 export type CaseStudy = {
   slug: string;
   name: string;
+  /** Display label, filled in from `filter` below: don't set it per project. */
   cat: string;
-  filter: "beauty" | "food" | "fashion" | "fintech";
+  /** The project's one category (a key of `categories`). */
+  filter: CategoryKey;
   short: string;
   desc: string;
-  client: string;
+  /** Leave out until the client is confirmed: the Client row hides when empty. */
+  client?: string;
   services: string[];
   deliverables: string[];
   bands?: { t: string; s: string }[];
-  /** Challenge, approach, outcome: the business story behind the work */
-  story: { challenge: string; approach: string; outcome: string };
+  /** Challenge, approach, outcome: the business story behind the work. Section hides when empty. */
+  story?: { challenge: string; approach: string; outcome: string };
   /** Verified numbers only (e.g. { v: "2.1M", l: "Views in 30 days" }). Section hides when empty. */
   results?: { v: string; l: string }[];
   /** Images at /img/work/{slug}-1.jpg … -{shots}.jpg, taken from the company profile */
   shots: number;
+  /** One alt text per shot, in order. Falls back to `deliverables` when not set. */
+  shotAlts?: string[];
   landscape?: boolean;
+  /**
+   * "editorial": landscape frames shown uncropped, one full-width lead then pairs.
+   * "justified": mixed portrait and landscape frames in rows of equal height, uncropped.
+   *   Needs `rows` (shots per row) and `ratios` (width / height of each shot).
+   */
+  gallery?: "editorial" | "justified";
+  rows?: number[];
+  ratios?: number[];
+  /** Closing line above the contact button. Falls back to "Want work like {name}’s? Let’s talk." */
+  cta?: string;
 };
 
-export const cases: CaseStudy[] = [
+const caseData: Omit<CaseStudy, "cat">[] = [
   {
     slug: "benefit",
     name: "Benefit",
-    cat: "Fintech / Financial services",
     filter: "fintech",
     short: "Event coverage of Benefit’s exhibition presence — an event worth remembering.",
     desc: "Event photography and visual documentation of Benefit’s exhibition presence — an event worth remembering, from the full stand to the finer details.",
@@ -135,9 +164,61 @@ export const cases: CaseStudy[] = [
     ],
   },
   {
+    // Client, organiser, location, date and results are not confirmed, so none are stated.
+    // The tee markers and signage in the photos are described in the alt text only.
+    slug: "golf-event-photography",
+    name: "Golf Event Photography",
+    filter: "sports",
+    short: "A photo series from a golf event, from the course to the tee markers and players.",
+    desc: "A photo series from a golf event: the course and its mountain backdrop, the carts, the tee markers, the players and a coffee truck.",
+    services: ["Event photography"],
+    deliverables: ["Event photography series"],
+    shots: 8,
+    gallery: "justified",
+    // Rows of two, each pairing a portrait with a landscape: [1,2] [3,4] [5,6] [7,8].
+    // Shot 1 is the card thumbnail and the project's lead image.
+    rows: [2, 2, 2, 2],
+    ratios: [2 / 3, 3 / 2, 2 / 3, 3 / 2, 2 / 3, 3 / 2, 3 / 2, 2 / 3],
+    cta: "Want event coverage like this? Let’s talk.",
+    // Order matches /img/work/golf-event-photography-1 … -8
+    shotAlts: [
+      "A golfer in a white polo seen from behind in the follow-through of a swing, with misty mountains and a golf cart in the background",
+      "A wood-clad coffee truck with a lit green screen reading Complex Doppio Artisanal Coffee, people queuing beside it and a golf cart in the foreground",
+      "A golfer in a pink shirt and wide-brimmed hat at the top of a swing, with branded tee markers on the grass and mountains behind",
+      "Two golf carts crossing the course in late light, one carrying three passengers, with trees and a mountain ridge behind",
+      "A white tee marker cube printed with a WHS Sports Hub Golf Cup logo, standing on the grass with trees blurred behind",
+      "A high-angle view of a white tee marker cube with the WHS Sports Hub Golf Cup logo on three faces, on short grass",
+      "A beige golf cart in side profile, with a bag of clubs, on a cart path with hazy mountains behind",
+      "A tee marker cube on the fairway with a winding cart path and a wooded hillside behind",
+    ],
+  },
+  {
+    // Client, location and results are not confirmed, so none are stated. Add `client`,
+    // `story` or `results` here once you have them and the page will pick them up.
+    slug: "real-estate-photography",
+    name: "Real Estate Photography",
+    filter: "realestate",
+    short: "A cinematic interior series on materials, natural light and living spaces.",
+    desc: "A cinematic interior photography series highlighting the property’s materials, natural light, and living spaces.",
+    services: ["Property photography"],
+    deliverables: ["Interior photography series"],
+    shots: 7,
+    gallery: "editorial",
+    cta: "Want an interior series like this? Let’s talk.",
+    // Order matches /img/work/real-estate-photography-1 … -7
+    shotAlts: [
+      "Living area with floor-to-ceiling glass, a patterned wing chair, a walnut writing desk and a teal sofa, looking out over a wooded hillside",
+      "Living area from a higher angle: a round carved-wood coffee table on a patterned rug, with wide glazing opening onto green hills",
+      "Bedroom with a carved cream headboard, an upholstered bench at the foot of the bed and tall windows onto a wooded view",
+      "Second bedroom with a cane-backed bed head, a rose-patterned quilt, cane armchairs and a lit tray ceiling with a bronze chandelier",
+      "Bedroom with a walnut-framed bed, a striped navy bedspread, teal curtains and a built-in wardrobe, with a red armchair in the foreground",
+      "Bathroom seen through a panelled wooden door: a walnut vanity wall, a vessel basin, a backlit mirror and stone-effect tile",
+      "Bathroom vanity detail: a white vessel basin on a walnut cabinet with a cream stone top, a backlit mirror, a lit niche and chrome fittings",
+    ],
+  },
+  {
     slug: "ez-burgers",
     name: "EZ Burgers",
-    cat: "Food / Hospitality",
     filter: "food",
     short: "A visual content system built around appetite, energy, and brand recognition.",
     desc: "A visual content system built around appetite, energy, and brand recognition. Real ingredients. Bigger cravings.",
@@ -154,7 +235,6 @@ export const cases: CaseStudy[] = [
   {
     slug: "birkenstock",
     name: "Birkenstock",
-    cat: "Fashion / Footwear",
     filter: "fashion",
     short: "A visual content series showcasing timeless design and everyday comfort.",
     desc: "A visual content series crafted to showcase timeless design, everyday comfort, and a more conscious way of living.",
@@ -170,13 +250,15 @@ export const cases: CaseStudy[] = [
   },
 ];
 
-export const workFilters = [
+export const cases: CaseStudy[] = caseData.map((c) => ({ ...c, cat: categories[c.filter] }));
+
+/** "All work" plus every category that has at least one project, in `categories` order. */
+export const workFilters: { key: "all" | CategoryKey; label: string }[] = [
   { key: "all", label: "All work" },
-  { key: "beauty", label: "Beauty & fragrance" },
-  { key: "food", label: "Food & hospitality" },
-  { key: "fashion", label: "Fashion" },
-  { key: "fintech", label: "Fintech & events" },
-] as const;
+  ...(Object.keys(categories) as CategoryKey[])
+    .filter((key) => cases.some((c) => c.filter === key))
+    .map((key) => ({ key, label: categories[key] })),
+];
 
 export type IconName =
   | "arrow" | "home" | "ne" | "plus" | "chart" | "bell" | "laptop" | "trend" | "target" | "globe"
