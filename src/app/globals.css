@@ -424,7 +424,7 @@ button{font:inherit;color:inherit}
   .svc-chapter{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-16);padding-block:var(--space-20)}
   .svc-ch-head{position:sticky;top:calc(var(--nav-h) + var(--space-10));align-self:start}
 }
-.svc-chapter{scroll-margin-top:calc(var(--nav-h) + var(--space-4))}
+.svc-chapter,h2[id]{scroll-margin-top:calc(var(--nav-h) + var(--space-4))}
 .svc-ch-head .n{font-family:var(--font-mono);font-size:13px;color:var(--ink-muted)}
 .svc-ch-head .d-md{margin-top:var(--space-3)}
 .svc-ch-head .tagline{display:block;margin-top:var(--space-3)}
@@ -710,6 +710,19 @@ img{height:auto}
 .menu-open .mobile-menu li:nth-child(2){transition-delay:.04s}.menu-open .mobile-menu li:nth-child(3){transition-delay:.08s}.menu-open .mobile-menu li:nth-child(4){transition-delay:.12s}.menu-open .mobile-menu li:nth-child(5){transition-delay:.16s}.menu-open .mobile-menu li:nth-child(6){transition-delay:.2s}
 .rv{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),box-shadow var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease)}
 .rv.pre{transform:translateY(28px) scale(.985)}
+
+/* ---------- Cookie consent: a quiet card, not a modal; Decline and Allow carry equal weight ---------- */
+.cookie-banner{position:fixed;z-index:80;left:max(var(--space-4),env(safe-area-inset-left,0px));right:max(var(--space-4),env(safe-area-inset-right,0px));bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5);background:var(--surface-raised);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:fadeUp .5s var(--ease-out) both}
+@media(min-width:640px){.cookie-banner{right:auto;max-width:440px;left:max(var(--space-6),env(safe-area-inset-left,0px));bottom:var(--space-6)}}
+.cookie-banner .h4{margin:0}
+.cookie-banner p{margin:0;font-size:14px;line-height:22px;color:var(--ink-secondary)}
+.cookie-banner a{color:var(--ink);text-underline-offset:3px}
+.cookie-banner .cookie-now{font-size:13px;color:var(--ink-muted)}
+.cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-1)}
+.cookie-actions .btn{width:100%}
+.linklike{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.linklike:hover{color:var(--ink)}
+.linklike:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:2px}
 
 /* ---------- Team ---------- */
 .lead-grid{display:grid;gap:var(--space-8)}

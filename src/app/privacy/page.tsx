@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/Blocks";
+import { ANALYTICS_IDS, hasOptionalCookies } from "@/components/consent";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -21,7 +22,21 @@ export default function PrivacyPage() {
           <p>{site.name} ("we", "us"), based in {site.addressLine}. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
           <h2 className="h3">What we collect</h2>
-          <p>When you submit our contact form we collect your name, email address, and any phone number, company name, project details, budget or timeline you choose to share. We don't use tracking or advertising cookies — the site sets no cookies for analytics.</p>
+          <p>When you submit our contact form we collect your name, email address, and any phone number, company name, project details, budget or timeline you choose to share.</p>
+
+          <h2 className="h3" id="cookies">Cookies</h2>
+          {hasOptionalCookies ? (
+            <>
+              <p>We don’t use advertising cookies. With your permission only, we use analytics cookies to understand how the site is used:</p>
+              <ul>
+                {ANALYTICS_IDS.ga && <li><b>Google Analytics</b> (Google): counts visits and which pages are viewed. Cookies such as _ga.</li>}
+                {ANALYTICS_IDS.clarity && <li><b>Microsoft Clarity</b> (Microsoft): shows how pages are used, such as clicks and scrolling. Cookies such as _clck and _clsk.</li>}
+              </ul>
+              <p>These load only after you choose “Allow analytics” in the cookie banner. If you decline, none are set. Your choice is stored on your own device so we don’t ask again, and you can change it any time from “Cookie settings” at the bottom of every page; withdrawing consent removes the analytics cookies.</p>
+            </>
+          ) : (
+            <p>We don’t use tracking, analytics or advertising cookies. The site stores nothing on your device beyond what the browser needs to show the pages.</p>
+          )}
 
           <h2 className="h3">How we use it</h2>
           <p>Solely to respond to your enquiry and discuss a potential project. We don't sell or share your data with third parties, except our email delivery provider (Resend) which transmits the message to our inbox, and WhatsApp/your email client if you choose to contact us that way instead.</p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cases, nav, site } from "@/content/site";
+import { CookieSettingsLink } from "./CookieConsent";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 
@@ -56,7 +57,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Cinmach Productions. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span>
+          <span>© {new Date().getFullYear()} Cinmach Productions. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><CookieSettingsLink /></span>
           <span className="tagline">{site.tagline}</span>
         </div>
       </div>

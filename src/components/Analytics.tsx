@@ -1,10 +1,11 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ANALYTICS_IDS, onConsentChange, readConsent } from "./consent";
 
-const GA = process.env.NEXT_PUBLIC_GA_ID;
-const CLARITY = process.env.NEXT_PUBLIC_CLARITY_ID;
+const GA = ANALYTICS_IDS.ga;
+const CLARITY = ANALYTICS_IDS.clarity;
 
 type Gtag = (cmd: "event", name: string, params?: Record<string, unknown>) => void;
 
@@ -14,13 +15,21 @@ export function track(name: string, params?: Record<string, unknown>) {
 }
 
 /**
- * GA4 + Microsoft Clarity, loaded only when their IDs are set at build time.
+ * GA4 + Microsoft Clarity, loaded only when their IDs are set at build time AND the visitor
+ * has allowed analytics cookies (see CookieConsent). Nothing loads before that choice.
  * Page views (including client-side navigation) come from GA4's enhanced measurement;
  * this adds the contact-intent clicks.
  */
 export function Analytics() {
+  const [allowed, setAllowed] = useState(false);
+
   useEffect(() => {
-    if (!GA) return;
+    setAllowed(readConsent() === "granted");
+    return onConsentChange((c) => setAllowed(c === "granted"));
+  }, []);
+
+  useEffect(() => {
+    if (!GA || !allowed) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a");
       const href = a?.getAttribute("href") || "";
@@ -31,7 +40,9 @@ export function Analytics() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [allowed]);
+
+  if (!allowed) return null;
 
   return (
     <>
