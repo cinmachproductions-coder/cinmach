@@ -1,3 +1,4 @@
+import { landings } from "@/content/landing";
 import { cases, services, site } from "@/content/site";
 
 export const dynamic = "force-static";
@@ -13,6 +14,7 @@ export function GET() {
     "",
     "## Pages",
     `- [Services](${site.url}/services): ${services.map((g) => g.g).join(", ")}`,
+    ...landings.map((l) => `- [${l.metaTitle}](${site.url}/services/${l.slug}): ${l.lead}`),
     `- [Work](${site.url}/work): selected projects`,
     `- [About](${site.url}/about): who we are and how we work`,
     `- [Contact](${site.url}/contact): send a project brief`,

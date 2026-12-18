@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cta, GroupWork, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { landings } from "@/content/landing";
 import { services, site } from "@/content/site";
 import { og } from "@/lib/og";
 
@@ -45,6 +46,15 @@ export default function ServicesPage() {
               </a>
             ))}
           </nav>
+          <p className="si-work rv">
+            <span className="k">In Bahrain</span>
+            {landings.map((l) => (
+              <Link className="link-arrow" href={`/services/${l.slug}`} key={l.slug}>
+                <span className="u">{l.metaTitle}</span>
+                <Icon name="ne" />
+              </Link>
+            ))}
+          </p>
           {services.map((g, gi) => (
             <div className="svc-chapter" key={g.g} id={groupId(g.g)}>
               <header className="svc-ch-head rv">
