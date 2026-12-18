@@ -9,4 +9,5 @@ export const og = (title: string, path: string, description: string): Metadata["
   url: path,
   title: `${title} — ${site.name}`,
   description,
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
 });

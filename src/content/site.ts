@@ -20,6 +20,7 @@ export const site = {
   addressLine: "Alhidd, Kingdom of Bahrain",
   bookingBadge: "Taking on select projects in 2027",
   instagram: "https://www.instagram.com/cinmachproductions.inc/",
+  linkedin: "https://www.linkedin.com/in/cinmach-productions-05271a453/",
 };
 
 /**

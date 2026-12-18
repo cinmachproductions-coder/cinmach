@@ -33,7 +33,8 @@ export const metadata: Metadata = {
     title: "Cinmach Productions",
     description: site.description,
   },
-  twitter: { card: "summary_large_image", title: "Cinmach Productions", description: site.description },
+  // No title/description here: X then falls back to each page's own Open Graph tags.
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
@@ -62,7 +63,7 @@ const organization = {
     addressCountry: site.address.countryCode,
   },
   areaServed: ["Bahrain", "GCC"],
-  ...(site.instagram ? { sameAs: [site.instagram] } : {}),
+  sameAs: [site.instagram, site.linkedin].filter(Boolean),
 };
 
 const jsonLd = {
