@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta, GroupWork, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
-import { services } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { services, site } from "@/content/site";
 import { og } from "@/lib/og";
 
 const description = "Strategy, creative and growth: twelve services from Cinmach Productions in Bahrain, from the first brief to the monthly report.";
@@ -14,9 +15,20 @@ export const metadata: Metadata = {
   openGraph: og("Services", "/services", description),
 };
 
+const servicesLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: services.flatMap((g) => g.items).map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: { "@type": "Service", name: s.name, description: s.text, provider: { "@id": `${site.url}/#organization` }, areaServed: ["Bahrain", "GCC"] },
+  })),
+};
+
 export default function ServicesPage() {
   return (
     <div className="view">
+      <JsonLd data={servicesLd} />
       <PageHead
         eyebrow="Our services"
         title={<>What we <em>do.</em></>}

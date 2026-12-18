@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { cases, claims, clients, industries, services, site, steps } from "@/content/site";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
+import { JsonLd } from "./JsonLd";
 
 export function SectionHead({ eyebrow, title, lead, link }: { eyebrow: string; title: ReactNode; lead?: string; link?: [string, string] }) {
   return (
@@ -42,8 +43,19 @@ export function PageHead({ eyebrow, title, lead, crumbs }: { eyebrow: string; ti
 
 export function Crumbs({ items }: { items: { href?: string; label: string }[] }) {
   const all = [{ href: "/", label: "Home" }, ...items];
+  const trail = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${site.url}${c.href === "/" ? "" : c.href}` } : {}),
+    })),
+  };
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
+      <JsonLd data={trail} />
       {all.map((c, i) => (
         <span key={c.label} style={{ display: "contents" }}>
           {i > 0 && <span aria-hidden="true">/</span>}

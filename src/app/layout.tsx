@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -45,9 +46,9 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const organization = {
   "@type": "ProfessionalService",
+  "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   logo: `${site.url}/img/cinmach-logo-v2.png`,
@@ -63,6 +64,14 @@ const jsonLd = {
   ...(site.instagram ? { sameAs: [site.instagram] } : {}),
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, inLanguage: "en", publisher: { "@id": organization["@id"] } },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -74,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CookieConsent />
         <Analytics />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       </body>
     </html>
   );

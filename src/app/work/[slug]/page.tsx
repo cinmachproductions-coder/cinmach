@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Cta, InlineCta } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
-import { cases } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { cases, site } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,6 +45,18 @@ export default async function CasePage({ params }: Props) {
 
   return (
     <div className="view">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: c.name,
+          description: c.desc,
+          url: `${site.url}/work/${c.slug}`,
+          image: `${site.url}/img/work/${c.slug}-1.jpg`,
+          genre: c.cat,
+          creator: { "@id": `${site.url}/#organization` },
+        }}
+      />
       <section className="page-head" style={{ paddingBottom: 0 }}>
         <div className="wrap">
           <div className="case-top">
