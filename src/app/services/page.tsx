@@ -3,11 +3,15 @@ import Link from "next/link";
 import { Cta, GroupWork, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { services } from "@/content/site";
+import { og } from "@/lib/og";
+
+const description = "Strategy, creative and growth: twelve services from Cinmach Productions in Bahrain, from the first brief to the monthly report.";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Strategy, creative and growth: twelve services from Cinmach Productions in Bahrain, from the first brief to the monthly report.",
+  description,
   alternates: { canonical: "/services" },
+  openGraph: og("Services", "/services", description),
 };
 
 export default function ServicesPage() {

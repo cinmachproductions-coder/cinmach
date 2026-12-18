@@ -5,11 +5,15 @@ import { notFound } from "next/navigation";
 import { Cta, PageHead, SectionHead } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { claims, leadership, team, type Member } from "@/content/site";
+import { og } from "@/lib/og";
+
+const description = "Meet the people behind Cinmach Productions: strategists, directors, editors and designers.";
 
 export const metadata: Metadata = {
   title: "Team",
-  description: "Meet the people behind Cinmach Productions: strategists, directors, editors and designers.",
+  description,
   alternates: { canonical: "/team" },
+  openGraph: og("Team", "/team", description),
 };
 
 function Photo({ m, sizes }: { m: Member; sizes: string }) {

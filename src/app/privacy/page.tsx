@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/Blocks";
 import { ANALYTICS_IDS, hasOptionalCookies } from "@/components/consent";
 import { site } from "@/content/site";
+import { og } from "@/lib/og";
+
+const description = "How Cinmach Productions collects, uses and protects your data when you visit our website, send a project brief or accept optional cookies.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Cinmach Productions collects, uses and protects your data.",
+  description,
   alternates: { canonical: "/privacy" },
+  openGraph: og("Privacy Policy", "/privacy", description),
   robots: { index: true, follow: true },
 };
 

@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Cinmach Productions — Creative marketing & cinematic production, Bahrain", template: "%s — Cinmach Productions" },
+  title: { default: "Cinmach Productions — Marketing & film production, Bahrain", template: "%s — Cinmach Productions" },
   description: site.description,
   applicationName: site.name,
   keywords: [

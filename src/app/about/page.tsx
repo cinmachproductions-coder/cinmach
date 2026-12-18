@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { ClientWall, Cta, PageHead, Photo, PointOfView, Process, Stats, Testimonial } from "@/components/Blocks";
 
+import { og } from "@/lib/og";
+
+const description = "Cinmach Productions combines strategy, creative and cinematic production to turn businesses into recognisable brands.";
+
 export const metadata: Metadata = {
   title: "About",
-  description: "Cinmach Productions combines strategy, creative and cinematic production to turn businesses into recognisable brands.",
+  description,
   alternates: { canonical: "/about" },
+  openGraph: og("About", "/about", description),
 };
 
 export default function AboutPage() {

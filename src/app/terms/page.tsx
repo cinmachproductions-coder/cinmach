@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/Blocks";
 import { site } from "@/content/site";
+import { og } from "@/lib/og";
+
+const description = "The terms of use for the Cinmach Productions website: how you may use our content, what we are responsible for, and how to contact us.";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms of use for the Cinmach Productions website.",
+  description,
   alternates: { canonical: "/terms" },
+  openGraph: og("Terms of Use", "/terms", description),
   robots: { index: true, follow: true },
 };
 

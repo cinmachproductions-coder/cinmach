@@ -4,11 +4,15 @@ import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
 import { Faq } from "@/components/Faq";
 import { site } from "@/content/site";
+import { og } from "@/lib/og";
+
+const description = "Tell us about your brand and the result you need. Cinmach Productions replies within 24 hours (Sunday to Thursday).";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell us about your brand and the result you need. Cinmach Productions replies within 24 hours (Sunday to Thursday).",
+  description,
   alternates: { canonical: "/contact" },
+  openGraph: og("Contact", "/contact", description),
 };
 
 export default function ContactPage() {
