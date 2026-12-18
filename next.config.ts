@@ -10,7 +10,7 @@ const moved: Record<string, string[]> = {
     "/web-design", "/website-design", "/web-development", "/digital-marketing", "/social-media",
     "/social-media-marketing", "/content-creation", "/content", "/video-production", "/videography",
     "/photography", "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
-    "/video-production-company-bahrain",
+    "/video-production-company-bahrain", "/content-production",
   ],
   "/work": [
     "/portfolio", "/projects", "/case-studies", "/our-work", "/gallery", "/work/givenchy", "/work/khaleej-co",
@@ -30,9 +30,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    return Object.entries(moved).flatMap(([destination, list]) =>
-      list.map((source) => ({ source, destination, permanent: true })),
-    );
+    return [
+      // One address per page for Google: www.* is a duplicate of the main domain.
+      { source: "/:path*", has: [{ type: "host" as const, value: "www.cinmachproductions.com" }], destination: "https://cinmachproductions.com/:path*", permanent: true },
+      ...Object.entries(moved).flatMap(([destination, list]) =>
+        list.map((source) => ({ source, destination, permanent: true })),
+      ),
+    ];
   },
   async headers() {
     return [
