@@ -1,9 +1,35 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
+
+/**
+ * Pages from the previous site (and removed pages) that Google may still have indexed.
+ * Each gets a permanent 301 to the closest page on the new site, so visitors don't hit a 404
+ * and search ranking carries over. Add exact old URLs from Search Console's "Not found (404)" report here.
+ */
+const moved: Record<string, string[]> = {
+  "/services": [ "/brand-identity", "/branding", "/brand", "/brand-strategy", "/logo-design", "/graphic-design",
+    "/web-design", "/website-design", "/web-development", "/digital-marketing", "/social-media",
+    "/social-media-marketing", "/content-creation", "/content", "/video-production", "/videography",
+    "/photography", "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
+  ],
+  "/work": [
+    "/portfolio", "/projects", "/case-studies", "/our-work", "/gallery", "/work/givenchy",
+  ],
+  "/about": ["/about-us", "/company", "/our-story", "/our-team", "/careers"],
+  "/contact": ["/contact-us", "/get-in-touch", "/enquiry", "/inquiry", "/quote", "/get-a-quote", "/book"],
+  "/privacy": ["/privacy-policy"],
+  "/terms": ["/terms-and-conditions", "/terms-of-service", "/terms-conditions"],
+  "/": ["/home", "/index", "/index.html", "/unlock"],
+};
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return Object.entries(moved).flatMap(([destination, list]) =>
+      list.map((source) => ({ source, destination, permanent: true })),
+    );
   },
   async headers() {
     return [
@@ -25,3 +51,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+
