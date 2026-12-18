@@ -10,9 +10,12 @@ const moved: Record<string, string[]> = {
     "/web-design", "/website-design", "/web-development", "/digital-marketing", "/social-media",
     "/social-media-marketing", "/content-creation", "/content", "/video-production", "/videography",
     "/photography", "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
+    "/video-production-company-bahrain",
   ],
   "/work": [
-    "/portfolio", "/projects", "/case-studies", "/our-work", "/gallery", "/work/givenchy",
+    "/portfolio", "/projects", "/case-studies", "/our-work", "/gallery", "/work/givenchy", "/work/khaleej-co",
+    // The old site had a blog; the new one doesn't, so its posts land on the work page.
+    "/blog", "/blog/:path*",
   ],
   "/about": ["/about-us", "/company", "/our-story", "/our-team", "/careers"],
   "/contact": ["/contact-us", "/get-in-touch", "/enquiry", "/inquiry", "/quote", "/get-a-quote", "/book"],
