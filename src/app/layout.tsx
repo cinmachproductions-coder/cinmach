@@ -54,6 +54,7 @@ const organization = {
   logo: `${site.url}/img/cinmach-logo-v2.png`,
   description: site.description,
   email: site.email,
+  image: `${site.url}/opengraph-image`,
   address: {
     "@type": "PostalAddress",
     addressLocality: site.address.locality,
