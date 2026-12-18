@@ -16,8 +16,13 @@ export const site = {
   phone: "+973 3800 1600",
   phoneE164: "+97338001600",
   whatsapp: "https://wa.me/97338001600",
-  address: { locality: "Alhidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
-  addressLine: "Alhidd, Kingdom of Bahrain",
+  /** Registered company that operates the site (as on its commercial documents). */
+  legalName: "Suhail Cinmach Publicity and Advertising W.L.L",
+  address: { street: "Office 2211, Building 2004, Road 1527, Hidd 0115", locality: "Hidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
+  /** Short form for sentences ("Based in …"). */
+  addressLine: "Hidd, Kingdom of Bahrain",
+  /** Full office address for the footer, contact page, legal pages and llms.txt. */
+  addressFull: "Office 2211, Building 2004, Road 1527, Hidd 0115, Muharraq Governorate, Kingdom of Bahrain",
   bookingBadge: "Taking on select projects in 2027",
   instagram: "https://www.instagram.com/cinmachproductions.inc/",
   linkedin: "https://www.linkedin.com/in/cinmach-productions-05271a453/",
@@ -416,7 +421,7 @@ export const faq = [
   },
   {
     q: "Where are you based?",
-    a: "Our office is in Alhidd, Kingdom of Bahrain, and we work with brands across the region.",
+    a: "Our office is in Hidd, Kingdom of Bahrain, and we work with brands across the region.",
   },
 ];
 

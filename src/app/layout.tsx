@@ -51,6 +51,7 @@ const organization = {
   "@type": "ProfessionalService",
   "@id": `${site.url}/#organization`,
   name: site.name,
+  legalName: site.legalName,
   url: site.url,
   logo: `${site.url}/img/cinmach-logo-v2.png`,
   description: site.description,
@@ -58,6 +59,7 @@ const organization = {
   image: `${site.url}/opengraph-image`,
   address: {
     "@type": "PostalAddress",
+    streetAddress: site.address.street,
     addressLocality: site.address.locality,
     addressRegion: site.address.region,
     addressCountry: site.address.countryCode,

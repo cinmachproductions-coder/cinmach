@@ -32,7 +32,7 @@ export default function ContactPage() {
               <div><span className="card-rule" /><h2 className="h3">Studio</h2></div>
               <dl>
                 <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-                <div><dt>Address</dt><dd>Alhidd<br />Kingdom of Bahrain</dd></div>
+                <div><dt>Address</dt><dd>{site.legalName}<br />{site.addressFull}</dd></div>
               </dl>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <CopyButton text={site.email} label="Copy email" />

@@ -52,12 +52,12 @@ export function Footer() {
                   <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
                 </li>
               )}
-              <li className="t">{site.addressLine}</li>
+              <li className="t">{site.addressFull}</li>
             </ul>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Cinmach Productions. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><CookieSettingsLink /></span>
+          <span>© {new Date().getFullYear()} {site.name} — {site.legalName}. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><CookieSettingsLink /></span>
           <span className="tagline">{site.tagline}</span>
         </div>
       </div>

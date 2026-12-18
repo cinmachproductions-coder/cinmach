@@ -271,7 +271,7 @@ export function ContactTable() {
       </div>
       <div className="ct-row">
         <span className="k">Office</span>
-        <span className="v">{site.addressLine}</span>
+        <span className="v">{site.addressFull}</span>
         <span />
       </div>
     </div>
