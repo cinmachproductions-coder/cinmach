@@ -30,7 +30,8 @@ export async function POST(req: Request) {
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL || "info@cinmachproductions.com";
-  const from = process.env.CONTACT_FROM_EMAIL || "Cinmach Website <onboarding@resend.dev>";
+  // Defaults to the domain verified in Resend; Resend's own onboarding@resend.dev can only deliver to the account owner.
+  const from = process.env.CONTACT_FROM_EMAIL || "Cinmach Website <website@cinmachproductions.com>";
   if (!key) return NextResponse.json({ ok: false, error: "Email not configured" }, { status: 503 });
 
   const svc = Array.isArray(body.svc) ? body.svc.map((s) => str(s, 80)).filter(Boolean).join(", ") : "";
