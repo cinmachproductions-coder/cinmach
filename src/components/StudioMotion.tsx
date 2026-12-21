@@ -3,69 +3,10 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-// Keep the document as the scroller so sticky sections and the timeline
-// continue to follow the real page position.
-function easeWheel() {
-  let target = 0;
-  let position = 0;
-  let last = 0;
-  let frame = 0;
-  const cancel = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-  };
-  const advance = (now: number) => {
-    if (Math.abs(window.scrollY - position) > 1.5) return cancel();
-    const dt = Math.min(64, Math.max(1, now - last));
-    last = now;
-    position += (target - position) * (1 - Math.exp(-dt / 115));
-    if (Math.abs(target - position) < 0.6) position = target;
-    window.scrollTo({ top: position, behavior: "instant" });
-    frame = position === target ? 0 : requestAnimationFrame(advance);
-  };
-  const wheel = (event: WheelEvent) => {
-    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
-        event.shiftKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-        document.querySelector("dialog[open]")) return cancel();
-
-    // Let controls and nested scrolling regions handle their own input.
-    for (const node of event.composedPath()) {
-      if (node === document.body) break;
-      if (!(node instanceof HTMLElement)) continue;
-      if (node.matches("input,textarea,select,[contenteditable=true],[data-native-scroll]") ||
-          (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY))) {
-        return cancel();
-      }
-    }
-
-    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
-    const delta = event.deltaY * unit;
-    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    if (!max) return;
-    event.preventDefault();
-    if (!frame || Math.abs(position - window.scrollY) > 1.5 || (target - position) * delta < 0) {
-      position = target = window.scrollY;
-      last = performance.now();
-    }
-    // Bound the travel still queued after a fast flick.
-    const limit = Math.min(420, innerHeight * 0.55);
-    const remaining = Math.max(-limit, Math.min(limit, target - position + delta * 0.64));
-    target = Math.max(0, Math.min(max, position + remaining));
-    if (!frame) frame = requestAnimationFrame(advance);
-  };
-  window.addEventListener("wheel", wheel, { passive: false });
-  const interrupts = ["pointerdown", "keydown", "touchstart", "blur", "hashchange"];
-  interrupts.forEach(type => window.addEventListener(type, cancel, { passive: true }));
-  return () => {
-    cancel();
-    window.removeEventListener("wheel", wheel);
-    interrupts.forEach(type => window.removeEventListener(type, cancel));
-  };
-}
-
 function focusCursor(el: HTMLDivElement) {
   const label = el.querySelector("span")!;
-  let x = 0, y = 0, left = 0, top = 0, frame = 0, last = 0;
+  let x = 0, y = 0, frame = 0;
+  let target: Element | null = null;
   let visible = false;
   const hide = () => {
     visible = false;
@@ -73,16 +14,6 @@ function focusCursor(el: HTMLDivElement) {
     frame = 0;
     el.classList.remove("visible", "pressed");
     document.documentElement.classList.remove("studio-pointer");
-  };
-  const follow = (now: number) => {
-    const ease = 1 - Math.exp(-Math.max(1, now - last) / 42);
-    last = now;
-    left += (x - left) * ease;
-    top += (y - top) * ease;
-    const done = Math.hypot(x - left, y - top) < 0.25;
-    if (done) { left = x; top = y; }
-    el.style.transform = `translate3d(${left}px,${top}px,0)`;
-    frame = done ? 0 : requestAnimationFrame(follow);
   };
   const update = (node: Element | null) => {
     if (!node || node.closest("dialog,input,select,textarea,[contenteditable=true],button:disabled")) return hide();
@@ -96,10 +27,6 @@ function focusCursor(el: HTMLDivElement) {
     }
     if (!visible) {
       visible = true;
-      left = x;
-      top = y;
-      last = performance.now();
-      follow(last);
       el.classList.add("visible");
       document.documentElement.classList.add("studio-pointer");
     }
@@ -107,13 +34,17 @@ function focusCursor(el: HTMLDivElement) {
       el.classList.toggle("flip", x > innerWidth - 124);
       el.classList.toggle("above", y > innerHeight - 60);
     }
-    if (!frame && (left !== x || top !== y)) frame = requestAnimationFrame(follow);
+    el.style.transform = `translate3d(${x}px,${y}px,0)`;
   };
   const move = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return hide();
     x = event.clientX;
     y = event.clientY;
-    update(event.target as Element);
+    target = event.target as Element;
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      update(target);
+    });
   };
   const press = () => el.classList.add("pressed");
   const release = () => {
@@ -147,9 +78,7 @@ export function StudioMotion() {
     const configure = () => {
       stop?.();
       if (!media.matches || !cursor.current) return;
-      const wheel = easeWheel();
-      const pointer = focusCursor(cursor.current);
-      stop = () => { wheel(); pointer(); };
+      stop = focusCursor(cursor.current);
     };
     configure();
     media.addEventListener("change", configure);

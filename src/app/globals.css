@@ -103,13 +103,13 @@ button{font:inherit;color:inherit}
 .badge.live{height:28px;padding:0 var(--space-3);border-radius:var(--radius-full);background:transparent;border-color:var(--line-hairline);font-size:13px}@keyframes pulse{50%{opacity:.3}}
 
 /* Main navigation */
-.nav{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50;background:rgba(245,245,243,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .25s}
+.nav{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50;background:rgba(245,245,243,.95);border-bottom:1px solid transparent;transition:border-color .25s}
 .nav.scrolled,.menu-head{border-bottom:1px solid var(--line-hairline)}
 .nav .wrap,.menu-head{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
 .nav-logo{display:inline-flex;align-items:center;height:48px}
 .nav-logo img,.menu-head .nav-logo img{width:auto;height:32px}
 .nav-links,.nav-cta{display:none}
-.nav-links,.menu-btn{background:rgba(255,255,255,.76);border:1px solid rgba(29,29,29,.14);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:100px}
+.nav-links,.menu-btn{background:rgba(255,255,255,.76);border:1px solid rgba(29,29,29,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:100px}
 .menu-btn{border-radius:100px;display:flex;align-items:center;gap:14px;padding:0 18px;height:44px;cursor:pointer;color:var(--brand-graphite);font-size:14px;font-weight:500}
 .menu-btn span{display:grid;gap:5px;width:21px;justify-items:end}
 .menu-btn span::before,.menu-btn span::after{content:"";width:100%;height:2px;background:currentColor}
@@ -151,7 +151,7 @@ html:has(#mobileMenu[open]){overflow:hidden}
 .menu-email{align-self:center;text-decoration:none;color:var(--ink-secondary);font-size:14px;padding:16px 0}
 
 /* ---------- Entrances (kept from v2) ---------- */
-.view{animation:viewIn .6s var(--ease-out) both}
+
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .line > span{display:inline-block;animation:lineUp 1.05s var(--ease-cine) both}
@@ -660,7 +660,7 @@ section.dark{border-block:0}
 .dark .card-icon{color:#ffffff}
 
 /* ---------- Motion helpers (kept) ---------- */
-.rv{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv{transition:opacity .42s var(--ease-out),transform .42s var(--ease-out)}
 .rv.pre{opacity:0;transform:translateY(28px)}
 .scroll-progress{position:fixed;top:0;left:0;height:2px;z-index:70;background:var(--accent);width:100%;transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){
@@ -716,7 +716,7 @@ img{height:auto}
 .btn-primary:hover::after,.btn-ink:hover::after{transform:translateX(120%)}
 .btn:active,.copy-btn:active,.filter:active,.chips-pick label:active span,.menu-btn:active{transform:scale(.97)}
 .menu-btn{transition:transform .2s var(--ease),border-color .2s var(--ease)}
-.card,.tm{will-change:transform}
+
 .card-icon{transition:transform .5s var(--ease)}
 .card.lift:hover .card-icon{transform:translateY(-3px) rotate(-6deg)}
 .logo-item img{transition:opacity .3s var(--ease),transform .4s var(--ease)}
@@ -728,8 +728,8 @@ img{height:auto}
 .stat.rv:not(.pre)::before,.stat:not(.rv)::before{transform:scaleX(1)}
 .footer ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color var(--duration-fast) var(--ease),background-size .4s var(--ease)}
 .footer ul a:hover{background-size:100% 1px}
-.rv{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),box-shadow var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease)}
-.rv.pre{transform:translateY(28px) scale(.985)}
+.rv{transition:opacity .42s var(--ease-out),transform .42s var(--ease-out),box-shadow var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease)}
+.rv.pre{transform:translateY(12px)}
 
 /* ---------- Cookie consent: a quiet card, not a modal; Decline and Allow carry equal weight ---------- */
 .cookie-banner{position:fixed;z-index:80;left:max(var(--space-4),env(safe-area-inset-left,0px));right:max(var(--space-4),env(safe-area-inset-right,0px));bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5);background:var(--surface-raised);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:fadeUp .5s var(--ease-out) both}
@@ -887,21 +887,13 @@ img{height:auto}
   width:26px;height:112px;transform:translateY(-50%) scale(.85);transform-origin:right center;
   background:#fff;border-radius:9px;box-shadow:0 0 0 1px #15151512,0 2px 6px #15151516}
 .camera-dial::before{content:"";position:absolute;right:calc(100% + 3px);top:calc(50% - 1px);width:7px;height:2px;border-radius:2px;background:var(--accent)}
-.dial-audio{position:absolute;inset:-4px;z-index:1;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0;border-radius:10px}
-.dial-audio svg{position:absolute;top:calc(100% + 5px);left:50%;translate:-50% 0;width:15px;color:var(--ink-muted)}
-@media(max-width:767px){
-  .dial-audio{inset:-5px -3px -5px -10px}
-  .dial-audio svg{width:19px;left:calc(50% + 3.5px)}
-}
 @media(max-width:767px) and (min-height:421px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
   main .wrap,.footer .wrap{padding-right:max(38px,env(safe-area-inset-right))}
 }
 .dial-window{position:absolute;inset:3px;overflow:hidden;border-radius:6px;background:#090909;box-shadow:0 1px 0 #fff,0 -1px 1px #0004}
-.dial-drum{position:absolute;inset:50% 1px auto;height:0;transform-style:preserve-3d;will-change:transform}
-.dial-drum i{position:absolute;inset:-4.25px 0 auto;height:8.5px;backface-visibility:hidden;
-  background:linear-gradient(#080808 0 11%,#727272 18%,#393939 33%,#262626 65%,#0b0b0b 85% 100%);
-  border-radius:1.5px}
-.dial-drum i:nth-child(5n+1)::after{content:"";position:absolute;left:1px;top:3px;width:6px;height:1.5px;background:#ececec;border-radius:1px}
+.dial-drum{position:absolute;inset:0 1px -40px;will-change:transform;
+  background:linear-gradient(#080808 0 11%,#727272 18%,#393939 33%,#262626 65%,#0b0b0b 85% 100%) 0 0/100% 8px repeat-y}
+.dial-drum::after{content:"";position:absolute;inset:0 0 0 1px;width:5px;background:repeating-linear-gradient(transparent 0 3px,#eee 3px 4.5px,transparent 4.5px 40px)}
 .dial-window::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,#0009,transparent 12%,#fff2 22%,transparent 44%,#0003 80%,#000b),
     linear-gradient(#000 0%,#0008 8%,transparent 28%,#fff1 42%,transparent 60%,#0006 87%,#000 100%)}

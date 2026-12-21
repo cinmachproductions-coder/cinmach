@@ -15,17 +15,47 @@ export function Reel() {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  const wantsPlay = useRef(true);
+
   useEffect(() => {
     const el = v.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.play().catch(() => setPlaying(false));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    wantsPlay.current = !motion.matches && !dataSaver;
+    let inView = !("IntersectionObserver" in window);
+    const sync = () => {
+      if (inView && !document.hidden && wantsPlay.current) {
+        void el.play().catch(() => { /* The play control remains available. */ });
+      } else {
+        el.pause();
+      }
+    };
+    const observer = inView ? null : new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer?.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    const motionChanged = () => {
+      if (motion.matches) wantsPlay.current = false;
+      sync();
+    };
+    motion.addEventListener("change", motionChanged);
+    sync();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", motionChanged);
+      el.pause();
+    };
   }, []);
 
   const toggle = () => {
     const el = v.current;
     if (!el) return;
-    if (el.paused) el.play().catch(() => setPlaying(false));
+    wantsPlay.current = el.paused;
+    if (el.paused) void el.play().catch(() => setPlaying(false));
     else el.pause();
   };
 
@@ -35,18 +65,20 @@ export function Reel() {
         <video
           ref={v}
           className="aperture-video"
-          src="/video/audience.mp4?v=2"
           poster="/video/audience-poster.jpg"
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
           onTimeUpdate={e => setSeconds(e.currentTarget.currentTime)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
-        />
+        >
+          <source media="(max-width: 767px)" src="/video/audience-720.mp4" type="video/mp4" />
+          <source src="/video/audience-1080.mp4" type="video/mp4" />
+        </video>
         {!failed && (
           <button type="button" className="film-surface" tabIndex={-1} onClick={toggle}
             data-cursor={playing ? "Pause" : "Play"} aria-label={playing ? "Pause film" : "Play film"} />
