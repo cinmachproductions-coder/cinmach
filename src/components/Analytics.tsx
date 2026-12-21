@@ -11,6 +11,7 @@ type Gtag = (cmd: "event", name: string, params?: Record<string, unknown>) => vo
 
 /** Send a GA4 event. No-op when GA isn't configured or is blocked. */
 export function track(name: string, params?: Record<string, unknown>) {
+  if (!GA || readConsent() !== "granted") return;
   (window as unknown as { gtag?: Gtag }).gtag?.("event", name, params);
 }
 
@@ -36,7 +37,7 @@ export function Analytics() {
       const from = window.location.pathname;
       if (href.includes("wa.me")) track("whatsapp_click", { from });
       else if (href.startsWith("mailto:")) track("email_click", { from });
-      else if (href === "/contact") track("project_start_click", { from, label: a?.textContent?.trim() });
+      else if (a?.origin === window.location.origin && a.pathname === "/contact") track("project_start_click", { from, label: a?.textContent?.trim() });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

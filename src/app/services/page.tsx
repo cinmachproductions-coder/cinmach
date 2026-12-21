@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta, ServicesIndex, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { landings } from "@/content/landing";
 import { services, site } from "@/content/site";
-import { og } from "@/lib/og";
+import { pageMeta } from "@/lib/seo";
 
-const description = "Strategy, creative and growth: twelve services from Cinmach Productions in Bahrain, from the first brief to the monthly report.";
-
-export const metadata: Metadata = {
-  title: "Services",
-  description,
-  alternates: { canonical: "/services" },
-  openGraph: og("Services", "/services", description),
-};
+export const metadata = pageMeta(
+  "/services",
+  "Creative & Marketing Services Bahrain | Cinmach",
+  "Explore Cinmach’s strategy, photography, video, social content and growth services in Bahrain, with a clear scope from brief to delivery.",
+);
 
 const servicesLd = {
   "@context": "https://schema.org",
@@ -32,7 +28,7 @@ export default function ServicesPage() {
       <JsonLd data={servicesLd} />
       <PageHead
         eyebrow="Our services"
-        title={<>What we <em>do.</em></>}
+        title={<>Creative and Marketing Services in <em>Bahrain.</em></>}
         lead="Twelve services in three acts: strategy to plan it, creative to make it, growth to turn it into customers. Use one act or all three."
         crumbs={[{ label: "Services" }]}
       />

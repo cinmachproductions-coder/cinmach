@@ -1,6 +1,15 @@
-import { ClientMarquee, Cta, SectionHead, ServicesIndex, Stats, Testimonial } from "@/components/Blocks";
+import { ClientMarquee, Cta, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
+
+import { Process } from "@/components/Blocks";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/",
+  "Creative Marketing & Video Production Bahrain | Cinmach",
+  "Creative marketing, photography and video production for brands in Bahrain. Explore Cinmach’s work and tell us about your next project.",
+);
 
 export default function Home() {
   return (
@@ -21,7 +30,7 @@ export default function Home() {
       </section>
 
       <Testimonial />
-      <section className="section"><div className="wrap"><Stats /></div></section>
+      <section className="section"><div className="wrap"><Process /></div></section>
       <section className="section bg-alt"><div className="wrap"><Faq /></div></section>
       <Cta />
     </div>

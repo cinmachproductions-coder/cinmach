@@ -1,3 +1,5 @@
+export const metadata = { title: "Page not found", description: "This page is unavailable. Explore Cinmach’s work and services.", robots: { index: false } };
+
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 

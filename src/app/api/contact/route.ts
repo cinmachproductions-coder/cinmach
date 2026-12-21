@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 /**
  * Receives contact-form briefs. If RESEND_API_KEY is set, the brief is emailed
  * to CONTACT_TO_EMAIL. Without it the endpoint answers 503, and the form falls
- * back to opening email / WhatsApp with the brief pre-filled — so no lead is lost.
+ * back to opening email with the brief pre-filled.
  */
 
 type Body = Record<string, unknown>;
@@ -14,12 +14,13 @@ export async function POST(req: Request) {
   let body: Body;
   try {
     body = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error();
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
 
   // Honeypot: bots fill hidden fields. Pretend success.
-  if (str(body.website)) return NextResponse.json({ ok: true });
+  if (str(body.website)) return NextResponse.json({ ok: true, accepted: false });
 
   const name = str(body.name, 120);
   const email = str(body.email, 200);
@@ -56,8 +57,9 @@ export async function POST(req: Request) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], reply_to: email, subject: `Project brief — ${name}`, text, html }),
     });
-    if (!r.ok) return NextResponse.json({ ok: false, error: "Send failed" }, { status: 502 });
-    return NextResponse.json({ ok: true });
+    const id = r.ok && (await r.json())?.id;
+    if (typeof id !== "string" || !id.trim()) return NextResponse.json({ ok: false, error: "Send failed" }, { status: 502 });
+    return NextResponse.json({ ok: true, accepted: true });
   } catch {
     return NextResponse.json({ ok: false, error: "Send failed" }, { status: 502 });
   }

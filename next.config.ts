@@ -1,24 +1,19 @@
 ﻿import type { NextConfig } from "next";
 
-/**
- * Pages from the previous site (and removed pages) that Google may still have indexed.
- * Each gets a permanent 301 to the closest page on the new site, so visitors don't hit a 404
- * and search ranking carries over. Add exact old URLs from Search Console's "Not found (404)" report here.
- */
+// Permanent redirects for legacy URLs with a replacement.
 const moved: Record<string, string[]> = {
   "/services": [ "/brand-identity", "/branding", "/brand", "/brand-strategy", "/logo-design", "/graphic-design",
     "/web-design", "/website-design", "/web-development", "/digital-marketing", "/social-media",
-    "/social-media-marketing", "/content-creation", "/content", "/video-production", "/videography",
-    "/photography", "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
-    "/video-production-company-bahrain", "/content-production",
+    "/social-media-marketing", "/content-creation", "/content", 
+    "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
+    "/content-production",
   ],
+  "/services/photography-bahrain": ["/photography"],
   "/work": [
     "/portfolio", "/projects", "/case-studies", "/our-work", "/gallery", "/work/givenchy", "/work/khaleej-co",
-    // The old site had a blog; the new one doesn't, so its posts land on the work page.
-    "/blog", "/blog/:path*",
   ],
   "/about": ["/about-us", "/company", "/our-story", "/our-team", "/careers"],
-  "/contact": ["/contact-us", "/get-in-touch", "/enquiry", "/inquiry", "/quote", "/get-a-quote", "/book"],
+  "/contact": ["/contact-us", "/get-in-touch", "/enquiry", "/inquiry", "/estimate", "/quote", "/get-a-quote", "/book"],
   "/privacy": ["/privacy-policy"],
   "/terms": ["/terms-and-conditions", "/terms-of-service", "/terms-conditions"],
   "/": ["/home", "/index", "/index.html", "/unlock"],
@@ -30,7 +25,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
+    const film = process.env.NEXT_PUBLIC_VIDEO_APPROVED === "true";
     return [
+      ...["/video-production", "/video-production-company-bahrain", "/videography"].map(source => ({
+        source, destination: film ? "/services/video-production-bahrain" : "/services", permanent: true,
+      })),
       // One address per page for Google: www.* is a duplicate of the main domain.
       { source: "/:path*", has: [{ type: "host" as const, value: "www.cinmachproductions.com" }], destination: "https://cinmachproductions.com/:path*", permanent: true },
       ...Object.entries(moved).flatMap(([destination, list]) =>
@@ -39,7 +38,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const film = process.env.NEXT_PUBLIC_VIDEO_APPROVED === "true";
     return [
+      ...["/video-production", "/video-production-company-bahrain", "/videography"].map(source => ({
+        source, destination: film ? "/services/video-production-bahrain" : "/services", permanent: true,
+      })),
       {
         source: "/img/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

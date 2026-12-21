@@ -15,27 +15,6 @@ export const metadata: Metadata = {
   title: { default: "Cinmach Productions — Marketing & film production, Bahrain", template: "%s — Cinmach Productions" },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "creative agency Bahrain",
-    "marketing agency Bahrain",
-    "video production Bahrain",
-    "photography Bahrain",
-    "branding agency Bahrain",
-    "performance marketing GCC",
-    "Cinmach Productions",
-  ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_BH",
-    url: "/",
-    title: "Cinmach Productions",
-    description: site.description,
-  },
-  // No title/description here: X then falls back to each page's own Open Graph tags.
-  twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
 
@@ -65,7 +44,7 @@ const organization = {
     addressCountry: site.address.countryCode,
   },
   areaServed: ["Bahrain", "GCC"],
-  sameAs: [site.instagram, site.linkedin].filter(Boolean),
+  sameAs: [site.instagram].filter(Boolean),
 };
 
 const jsonLd = {

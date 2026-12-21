@@ -30,6 +30,7 @@ function buildBrief(d: FormData) {
 }
 
 export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
+  const pending = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
@@ -40,7 +41,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("service");
-    const options = [...services.flatMap(group => group.items), ...landings.flatMap(page => page.rows)];
+    const options = [...services.flatMap(group => group.items), ...landings.map(page => ({ name: page.metaTitle })), ...landings.flatMap(page => page.rows)];
     const match = options.find(item => item.name === query);
     if (match) setSelected(match.name);
   }, []);
@@ -54,6 +55,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (pending.current) return;
     const form = e.currentTarget;
     const d = new FormData(form);
     const name = String(d.get("name") || "").trim();
@@ -74,9 +76,11 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
     setBrief(text);
     setFirstName(name.split(" ")[0]);
     if (!directDelivery) {
+      track("contact_form_fallback");
       setStatus("fallback");
       return;
     }
+    pending.current = true;
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -84,11 +88,14 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...Object.fromEntries(d.entries()), svc: d.getAll("svc") }),
       });
-      setStatus(res.ok ? "sent" : "fallback");
-      track(res.ok ? "contact_form_submit" : "contact_form_fallback", { budget: d.get("budget") || "none", services: d.getAll("svc").join(", ") });
+      const accepted = res.ok && (await res.json()).accepted === true;
+      setStatus(accepted ? "sent" : "fallback");
+      track(accepted ? "contact_form_submit" : "contact_form_fallback");
     } catch {
       setStatus("fallback");
       track("contact_form_fallback");
+    } finally {
+      pending.current = false;
     }
   };
 
@@ -97,8 +104,8 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   if (status === "sent") {
     return (
       <div ref={summary} tabIndex={-1} className="sent" role="status">
-        <span className="eyebrow">Brief received</span>
-        <h3 className="h3">Thanks, {firstName}. A person replies within 24 hours.</h3>
+        <span className="eyebrow">Brief submitted</span>
+        <h2 className="h3">Thanks, {firstName}.</h2>
         <ol className="next-steps">
           <li><b>Our project lead replies</b>, Sunday to Thursday. If we’re not the right fit, we’ll tell you.</li>
           <li><b>A short call</b>, about 20 minutes: the goal, who it’s for, the dates, a budget range.</li>
@@ -116,16 +123,14 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
 
   const fallback = () => {
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Project brief — " + firstName)}&body=${encodeURIComponent(brief)}`;
-    const wa = `${site.whatsapp}?text=${encodeURIComponent(brief)}`;
     return (
       <div ref={summary} tabIndex={-1} className="sent" role="status">
         <span className="eyebrow">Brief ready</span>
-        <h3 className="h3">Your brief is ready, {firstName}.</h3>
-        <p className="muted" style={{ margin: 0 }}>It hasn’t been sent yet. Review it below, then choose email or WhatsApp to send it.</p>
+        <h2 className="h3">Your brief is ready, {firstName}.</h2>
+        <p className="muted" style={{ margin: 0 }}>It hasn’t been sent yet. Review it below, then open your email app to send it.</p>
         <pre>{brief}</pre>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a className="btn btn-primary btn-sm" href={mailto}>Send by email</a>
-          <a className="btn btn-secondary btn-sm" href={wa} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => {
             setStatus("idle");
             requestAnimationFrame(() => formRef.current?.querySelector("textarea")?.focus());
@@ -210,7 +215,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
         <button className="btn btn-primary btn-xl glow magnetic" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : directDelivery ? "Send my brief" : "Prepare my brief"} <Icon name="arrow" />
         </button>
-        <p className="form-note">{directDelivery ? "We reply within 24 hours, Sunday to Thursday." : "Review your brief before sending it by email or WhatsApp."}</p>
+        <p className="form-note">{directDelivery ? "We’ll review your brief and follow up by email." : "Review your brief before sending it by email."}</p>
       </div>
     </form>
     </>

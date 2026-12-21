@@ -8,10 +8,10 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://cinmachproductions.com",
   tagline: "Strategy . Creative . Growth",
   description:
-    "A growth-led creative marketing and cinematic production agency for brands that refuse to blend into the background.",
+    "Cinmach Productions is a creative marketing and production agency in Hidd, Bahrain.",
   /** Home hero line: what we do, where, and the result. Kept specific on purpose. */
   heroLead:
-    "We’re a Bahrain-based agency working across brand strategy, film, photography, live events, digital campaigns and web development.",
+    "We bring strategy, photography, film and campaigns together for brands in Bahrain. Start with a single shoot or plan a season of content.",
   email: "info@cinmachproductions.com",
   phone: "+973 3800 1600",
   phoneE164: "+97338001600",
@@ -34,9 +34,9 @@ export const site = {
  */
 export const claims = {
   /** "100+ projects delivered" and "19+ brands" figures. */
-  showStats: true,
+  showStats: false,
   /** The client logo strip and logo wall. Confirm you may display each logo. */
-  showClientLogos: true,
+  showClientLogos: false,
   /**
    * The testimonial is unattributed. Keep this off until you have a real,
    * named quote with the client's permission.
@@ -175,6 +175,11 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "We documented the full stand and the finer design details, then edited one consistent set that shows Benefit’s physical presence alongside its digital identity.",
       outcome: "A finished library of event photographs and highlights, ready to use across Benefit’s channels well after the doors closed.",
     },
+    shotAlts: [
+      "Illuminated red arches at the entrance to the stand",
+      "White reception counter and screen beside a seating area",
+      "Side view of the curved red panels and café tables"
+    ],
     shots: 3,
     landscape: true,
     bands: [
@@ -262,6 +267,14 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "We shot real ingredients for appetite and energy, then built a consistent design language for social and promotional graphics around the brand.",
       outcome: "A ready-to-post content system: product photography, social designs and promotional graphics that read as one brand.",
     },
+    shotAlts: [
+      "Exploded layers of a cheeseburger on a deep red background",
+      "Two burgers suspended above a stack of ingredients",
+      "Cutaway burger with the words Built to Bite",
+      "A man in a red and white headscarf taking a bite",
+      "Overhead burger on a repeating pink word pattern",
+      "Hand holding a red takeaway bag under Grab Yours"
+    ],
     shots: 6,
   },
   {
@@ -278,6 +291,11 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "Creative direction and careful visual composition put the product, its comfort and a more conscious way of living at the centre of every frame.",
       outcome: "A series of product visuals, promotional graphics and social designs that carry Birkenstock’s values in a consistent look.",
     },
+    shotAlts: [
+      "Model leaning against an oversized beige clog",
+      "Navy suede clogs shown on foot and in profile",
+      "Black sandals arranged around a piece of driftwood"
+    ],
     shots: 3,
   },
 ];
@@ -333,7 +351,7 @@ export const services: ServiceGroup[] = [
     work: ["ez-burgers", "golf-event-photography", "real-estate-photography"],
     items: [
       { name: "Photography and Videography", icon: "camera", text: "Product, food, fragrance, fashion and event shoots — from creative direction to retouching." },
-      { name: "Influence Marketing", icon: "people", text: "Creator selection, briefing and content that stays on-brand and on-message." },
+      { name: "Influencer Marketing", icon: "people", text: "Creator selection, briefing and content that stays on-brand and on-message." },
       { name: "Activations", icon: "spark", text: "On-ground brand moments designed to be experienced, filmed and shared." },
       { name: "Event Conceptualisation and Management", icon: "calendar", text: "Concept, design and run-of-show for launches and exhibitions, with full visual coverage." },
     ],
@@ -365,7 +383,7 @@ export const industries = ["Beauty & fragrance", "Food & hospitality", "Fashion 
 export const faq = [
   {
     q: "What kind of brands do you work with?",
-    a: "Brands that want content to bring in customers. Our work spans beauty and fragrance, food and hospitality, fashion, fintech, education, telecom and retail — from Givenchy and Birkenstock to Benefit, stc, talabat and The Westin City Centre Bahrain.",
+    a: "Our portfolio includes food campaigns, footwear design work, financial services exhibitions, sport and interiors.",
   },
   {
     q: "Do you only produce content?",
@@ -373,15 +391,15 @@ export const faq = [
   },
   {
     q: "How does a project start?",
-    a: "Five steps. You send a message — a rough idea is enough. Our project lead replies within 24 hours, Sunday to Thursday. A 20-minute call covers four questions: the goal, who it’s for, the dates, and a budget range. You get a one-page written scope, then a clear quote. Nothing starts until you say yes.",
+    a: "Five steps. You send a message — a rough idea is enough. A 20-minute call covers four questions: the goal, who it’s for, the dates, and a budget range. You get a one-page written scope, then a clear quote. Nothing starts until you say yes.",
   },
   {
     q: "Can you handle events and exhibitions?",
-    a: "Yes. We conceptualise and manage events and activations, and document them with photography, edited highlights and post-production — as we did for Benefit’s exhibition stand.",
+    a: "Yes. See our photography of Benefit’s exhibition stand. Ask separately about event planning, management or video coverage.",
   },
   {
     q: "What do we receive at the end?",
-    a: "Ready-to-publish assets in the formats each channel needs, plus a monthly one-page report. Leads go at the top: messages, calls, WhatsApp taps and cost per inquiry. Likes and follower counts go at the back.",
+    a: "For a shoot, we agree the number of edited images or cuts and the formats you need. For managed campaigns, we also agree what to measure and when to report it.",
   },
   {
     q: "How much does a project cost?",

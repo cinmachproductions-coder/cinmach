@@ -30,12 +30,12 @@ export function Reel() {
   };
 
   return (
-    <figure className="studio-film" aria-label="Cinmach Productions, Bahrain. Strategy covers audiences and localisation. Creative includes film, photography and live events. Growth connects websites and apps with campaigns that track leads and sales.">
+    <figure className="studio-film" aria-label="Cinmach Productions, Bahrain. Strategy identifies your audience and what sets your brand apart. Creative includes film, photography and live events. Growth connects websites and apps with campaigns that track leads and sales.">
       <div className="aperture">
         <video
           ref={v}
           className="aperture-video"
-          src="/video/audience.mp4"
+          src="/video/audience.mp4?v=2"
           poster="/video/audience-poster.jpg"
           muted
           loop

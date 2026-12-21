@@ -21,7 +21,7 @@ export function Footer() {
             <p>{site.description}</p>
           </div>
           <div>
-            <h4>Studio</h4>
+            <h2>Studio</h2>
             <ul>
               {nav.map((n) => (
                 <li key={n.href}>
@@ -31,7 +31,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Selected work</h4>
+            <h2>Selected work</h2>
             <ul>
               {cases.map((c) => (
                 <li key={c.slug}>
@@ -41,7 +41,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li className="f-email">
                 <a href={`mailto:${site.email}`}>{site.email}</a>

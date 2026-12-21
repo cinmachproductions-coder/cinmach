@@ -30,12 +30,14 @@ type GalleryProps = {
 export function Gallery({ slug, name, alts, count, landscape, layout, rows, ratios, captions, children }: GalleryProps) {
   const dlg = useRef<HTMLDialogElement>(null);
   const touch = useRef<{x: number; y: number} | null>(null);
+  const [visible, setVisible] = useState(false);
   const [i, setI] = useState(0);
   const src = (n: number) => `/img/work/${slug}-${n + 1}.jpg`;
   const alt = (n: number) => `${name} — ${alts[n % alts.length]}`;
 
   const open = (n: number) => {
     setI(n);
+    setVisible(true);
     dlg.current?.showModal();
   };
   const step = (d: number) => setI((n) => (n + d + count) % count);
@@ -107,8 +109,8 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
       {lead}
       {children}
       {rest}
-      <dialog className="lightbox" ref={dlg} aria-label={`${name} gallery`} onClick={(e) => e.target === dlg.current && dlg.current?.close()}>
-        <img key={i} src={src(i)} alt={alt(i)}
+      <dialog className="lightbox" ref={dlg} onClose={() => setVisible(false)} aria-label={`${name} gallery`} onClick={(e) => e.target === dlg.current && dlg.current?.close()}>
+        {visible && <img key={i} src={src(i)} alt={alt(i)}
           onTouchStart={e => {
             const p = e.touches[0];
             touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null;
@@ -120,7 +122,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
             if (!start || e.touches.length || !p) return;
             const dx = p.clientX - start.x;
             if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(p.clientY - start.y))) step(dx < 0 ? 1 : -1);
-          }} />
+          }} />}
         <span className="timecode lb-count" aria-live="polite">
           {String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           {captions?.[i] ? ` · ${captions[i]}` : ""}

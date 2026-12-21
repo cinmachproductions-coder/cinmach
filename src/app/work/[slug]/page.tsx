@@ -1,3 +1,5 @@
+import { pageMeta, projects } from "@/lib/seo";
+import { landings } from "@/content/landing";
 import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
 import Link from "next/link";
@@ -26,13 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = cases.find((x) => x.slug === slug);
   if (!c) return {};
-  return {
-    title: `${c.name} — ${c.cat}`,
-    description: c.desc,
-    alternates: { canonical: `/work/${c.slug}` },
-    openGraph: { title: `${c.name} — Cinmach Productions`, description: c.desc, url: `/work/${c.slug}`, images: [`/img/work/${c.slug}-1.jpg`] },
-    twitter: { card: "summary_large_image", images: [`/img/work/${c.slug}-1.jpg`] },
-  };
+  const project = projects[slug];
+  return pageMeta(`/work/${slug}`, project.title, project.description, `/img/work/${slug}-1.jpg`);
+
 }
 
 export default async function CasePage({ params }: Props) {
@@ -49,7 +47,7 @@ export default async function CasePage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
-          name: c.name,
+          name: projects[slug].heading,
           description: c.desc,
           url: `${site.url}/work/${c.slug}`,
           image: `${site.url}/img/work/${c.slug}-1.jpg`,
@@ -65,7 +63,7 @@ export default async function CasePage({ params }: Props) {
           </div>
           {/* 1. Title, industry and summary. The industry links to the Work page filtered to it. */}
           <Link className="eyebrow fade-up case-cat" href={`/work?industry=${c.filter}`}>{c.cat}</Link>
-          <h1 className="d-xl"><span className="line"><span>{c.name}</span></span></h1>
+          <h1 className="d-xl"><span className="line"><span>{projects[slug].heading}</span></span></h1>
           <div className="case-intro">
             <p className="lead fade-up">{c.desc}</p>
             <dl className="meta-table fade-up">
@@ -113,8 +111,12 @@ export default async function CasePage({ params }: Props) {
               ))}
             </div>
           )}
-          {/* 8. Next step */}
-          <InlineCta text={c.cta ?? `Want work like ${c.name}’s? Let’s talk.`} />
+          <nav className="si-work" aria-label="Related services">
+            {landings.filter(l => l.work.includes(slug)).map(l => (
+              <Link className="link-arrow" key={l.slug} href={`/services/${l.slug}`}>{l.metaTitle} <Icon name="ne" /></Link>
+            ))}
+          </nav>
+          <InlineCta text={c.cta ?? "Want work like this for your brand?"} />
           <nav className="case-nav" aria-label="More projects">
             <Link className="link-arrow" href={`/work/${prev.slug}`}><span className="u">← {prev.name}</span></Link>
             <Link className="link-arrow" href="/work"><span className="u">All work</span></Link>

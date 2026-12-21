@@ -5,7 +5,7 @@ import { useState } from "react";
 import { faq } from "@/content/site";
 import { Icon } from "./Icon";
 
-export function Faq() {
+export function Faq({ items = faq, service = "" }: { items?: typeof faq; service?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="faq">
@@ -13,13 +13,13 @@ export function Faq() {
         <span className="eyebrow">Questions</span>
         <h2 className="d-sm">Before we roll.</h2>
         <p className="lead">Short answers to what clients ask first. Anything else, just ask.</p>
-        <Link className="link-arrow" href="/contact">
+        <Link className="link-arrow" href={service ? `/contact?service=${encodeURIComponent(service)}` : "/contact"}>
           <span className="u">Ask us directly</span>
           <Icon name="ne" />
         </Link>
       </div>
       <div className="faq-list rv">
-        {faq.map((f, i) => {
+        {items.map((f, i) => {
           const isOpen = open === i;
           return (
             <div className={`faq-item${isOpen ? " open" : ""}`} key={f.q}>

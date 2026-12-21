@@ -96,7 +96,7 @@ export function WorkList() {
                   <span className="n">{String(i + 1).padStart(2, "0")}</span>
                   <span className="cat">{c.cat}</span>
                 </span>
-                <h3>{c.name}</h3>
+                <h2>{c.name}</h2>
 
                 <p>{c.services.slice(0, 2).join(" · ")}</p>
                 <span className="link-arrow wc-go"><span className="u">View project</span><Icon name="ne" /></span>

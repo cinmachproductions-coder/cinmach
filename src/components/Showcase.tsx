@@ -10,17 +10,18 @@ export function Showcase() {
     <div className="wrap portfolio">
       <section className="intro">
         <div>
-          <span className="studio-label">Cinmach Productions · Bahrain</span>
+          <span className="studio-label">Strategy. Creative. Growth.</span>
           <h1>
-            <span className="line"><span>Strategy.</span></span>{" "}
-            <span className="line"><span>Creative.</span></span>{" "}
-            <span className="line"><span><em>Growth.</em></span></span>
+            <span className="line"><span>Creative Marketing</span></span>{" "}
+            <span className="line"><span>&amp; Video Production</span></span>{" "}
+            <span className="line"><span>in <em>Bahrain.</em></span></span>
           </h1>
           <p>{site.heroLead}</p>
           <div className="intro-actions">
-            <Link className="btn btn-primary" href="/contact">Start a project <Icon name="arrow" /></Link>
-            <a className="link-arrow" href="#projects">Selected work <Icon name="arrow" /></a>
+            <Link className="btn btn-primary" href="/contact">Discuss your project <Icon name="arrow" /></Link>
+            <a className="link-arrow" href="#projects">Explore our work <Icon name="arrow" /></a>
           </div>
+          <small className="scope-note">Tell us your goal, deliverables and dates. We’ll help shape the scope.</small>
         </div>
         <Reel />
       </section>
@@ -52,6 +53,11 @@ export function Showcase() {
           </Link>
         ))}
       </section>
+      <nav className="paths" aria-label="Explore services">
+        <Link href="/services/photography-bahrain"><strong>Commercial photography <Icon name="ne" /></strong>Plan product, food and interior shoots around where your images will appear.</Link>
+        <Link href="/services/event-photography-bahrain"><strong>Event photography <Icon name="ne" /></strong>Capture the people, setting and key moments of your exhibition or launch.</Link>
+        <Link href="/services/social-media-content-bahrain"><strong>Social content <Icon name="ne" /></strong>Build a monthly mix of photography, design and creator content for your channels.</Link>
+      </nav>
     </div>
   );
 }
