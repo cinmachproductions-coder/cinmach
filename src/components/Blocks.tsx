@@ -151,11 +151,12 @@ export function GroupWork({ slugs }: { slugs: string[] }) {
 export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
   const Heading = detailed ? "h2" : "h3";
   return (
-    <div className="acts">
+    <div className={detailed ? "acts" : "acts acts-studio"}>
       <div className="act-pin">
         <div className="act-stage" aria-hidden="true">
-          {services.map(g => (
+          {services.map((g, i) => (
             <div className="act-title" key={g.g}>
+              {!detailed && <small className="act-index">0{i + 1} / 03</small>}
               <strong>{g.g}<em>.</em></strong>
               <span>{g.k}</span>
             </div>
@@ -168,11 +169,15 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
             </a>
           ))}
         </nav>
+        {!detailed && <div className="act-sculpture" aria-hidden="true" />}
       </div>
       <div className="act-flow">
-        {services.map(g => (
+        {services.map((g, i) => (
           <article className="act-panel" key={g.g} id={groupId(g.g)}>
-            <Heading className="act-heading">{g.g}</Heading>
+            <Heading className="act-heading">
+              {!detailed && i > 0 && <span className="act-next" aria-hidden="true">Next</span>}
+              {g.g}
+            </Heading>
             <p className="act-intro">{g.intro}</p>
             <ul className="act-list">
               {g.items.map(item => {

@@ -89,6 +89,19 @@ export function Effects() {
     // Measure document positions on layout changes. Scroll frames only read scrollY.
     const acts = main.querySelector<HTMLElement>(".acts");
     const pin = acts?.querySelector<HTMLElement>(".act-pin");
+    const sculpture = pin?.querySelector<HTMLElement>(".act-sculpture");
+    const stackedStudio = sculpture && matchMedia("(max-width: 859px)");
+    let lastPose = -1;
+    const wheel = dial.current?.closest(".camera-dial");
+    if (sculpture && "IntersectionObserver" in window) {
+      const near = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        sculpture.classList.add("ready");
+        near.disconnect();
+      }, { rootMargin: "450px 0px" });
+      near.observe(sculpture);
+      cleanups.push(() => near.disconnect());
+    }
     const panels = Array.from(main.querySelectorAll<HTMLElement>(".act-panel"));
     const titles = pin?.querySelectorAll<HTMLElement>(".act-title");
     const jumps = pin?.querySelectorAll("a");
@@ -107,7 +120,7 @@ export function Effects() {
       limit = Math.max(0, document.documentElement.scrollHeight - vh);
       if (pin) {
         pinHeight = pin.offsetHeight;
-        threshold = parseFloat(getComputedStyle(pin).top) + Math.min(pinHeight, 120) + 12;
+        threshold = parseFloat(getComputedStyle(pin).top) + (stackedStudio?.matches ? pinHeight + 8 : Math.min(pinHeight, 120) + 12);
         positions = panels.map(panel => {
           const box = panel.getBoundingClientRect();
           return { top: box.top + y, height: box.height };
@@ -151,11 +164,26 @@ export function Effects() {
           });
         }
         const rect = positions[next];
+        const last = positions[positions.length - 1];
+        if (sculpture) {
+          wheel?.classList.toggle("reading-acts", !!stackedStudio?.matches &&
+            y + vh / 2 >= positions[0].top - pinHeight && y + vh / 2 < last.top + last.height);
+        }
         const length = rect.height - (next === positions.length - 1 ? pinHeight : 0);
         const read = clamp((at - rect.top) / Math.max(1, length));
-        if (read !== lastRead) {
+        if (sculpture && !reduce) {
+          // Ten columns by eight rows. Finish early in Growth so the mark holds.
+          const pose = Math.round(next === 0 ? 30 * read : next === 1 ? 30 + 39 * read : 69 + 10 * clamp(read * 3));
+          if (pose !== lastPose) {
+            sculpture.style.setProperty("--pose", `${(pose % 10) * 100 / 9}% ${Math.floor(pose / 10) * 100 / 7}%`);
+            lastPose = pose;
+          }
+        }
+        const chapter = next + read;
+        if (chapter !== lastRead) {
           pin.style.setProperty("--read", String(read));
-          lastRead = read;
+          if (sculpture) pin.style.setProperty("--total-read", String(chapter / positions.length));
+          lastRead = chapter;
         }
       }
       ranges.forEach(({ start, length }, i) => {
@@ -174,6 +202,12 @@ export function Effects() {
     };
     const resize = () => { dirty = true; queue(); };
     acts?.classList.add("enhanced");
+    // A fragment jump can happen before the mobile header takes up space.
+    const linkedPanel = stackedStudio?.matches && panels.find(panel => location.hash === "#" + panel.id);
+    if (linkedPanel) {
+      const align = requestAnimationFrame(() => linkedPanel.scrollIntoView({ behavior: "instant", block: "start" }));
+      cleanups.push(() => cancelAnimationFrame(align));
+    }
     const observer = new ResizeObserver(resize);
     observer.observe(document.body);
     observer.observe(main);
@@ -185,6 +219,7 @@ export function Effects() {
     render();
     cleanups.push(() => {
       observer.disconnect();
+      wheel?.classList.remove("reading-acts");
       acts?.classList.remove("enhanced");
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", resize);

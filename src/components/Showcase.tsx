@@ -53,11 +53,14 @@ export function Showcase() {
           </Link>
         ))}
       </section>
-      <nav className="paths" aria-label="Explore services">
-        <Link href="/services/photography-bahrain"><strong>Commercial photography <Icon name="ne" /></strong>Plan product, food and interior shoots around where your images will appear.</Link>
-        <Link href="/services/event-photography-bahrain"><strong>Event photography <Icon name="ne" /></strong>Capture the people, setting and key moments of your exhibition or launch.</Link>
-        <Link href="/services/social-media-content-bahrain"><strong>Social content <Icon name="ne" /></strong>Build a monthly mix of photography, design and creator content for your channels.</Link>
-      </nav>
+      <details className="service-guides">
+        <summary>Photography and social content <Icon name="plus" /></summary>
+        <nav className="paths" aria-label="Explore services">
+          <Link href="/services/photography-bahrain"><strong>Commercial photography <Icon name="ne" /></strong>Plan product, food and interior shoots around where your images will appear.</Link>
+          <Link href="/services/event-photography-bahrain"><strong>Event photography <Icon name="ne" /></strong>Capture the people, setting and key moments of your exhibition or launch.</Link>
+          <Link href="/services/social-media-content-bahrain"><strong>Social content <Icon name="ne" /></strong>Build a monthly mix of photography, design and creator content for your channels.</Link>
+        </nav>
+      </details>
     </div>
   );
 }

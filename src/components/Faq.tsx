@@ -1,44 +1,36 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import { faq } from "@/content/site";
 import { Icon } from "./Icon";
 
 export function Faq({ items = faq, service = "" }: { items?: typeof faq; service?: string }) {
-  const [open, setOpen] = useState<number | null>(0);
+  const middle = Math.ceil(items.length / 2);
   return (
     <div className="faq">
       <div className="faq-head rv">
-        <span className="eyebrow">Questions</span>
-        <h2 className="d-sm">Before we roll.</h2>
-        <p className="lead">Short answers to what clients ask first. Anything else, just ask.</p>
+        <h2 className="d-sm">Frequently asked questions.</h2>
         <Link className="link-arrow" href={service ? `/contact?service=${encodeURIComponent(service)}` : "/contact"}>
           <span className="u">Ask us directly</span>
           <Icon name="ne" />
         </Link>
       </div>
-      <div className="faq-list rv">
-        {items.map((f, i) => {
-          const isOpen = open === i;
-          return (
-            <div className={`faq-item${isOpen ? " open" : ""}`} key={f.q}>
-              <h3 style={{ margin: 0 }}>
-                <button id={`faq-q${i}`} aria-expanded={isOpen} aria-controls={`faq-a${i}`} onClick={() => setOpen(isOpen ? null : i)}>
-                  <span>{f.q}</span>
-                  <span className="pm">
-                    <Icon name="plus" />
+      <div className="faq-columns">
+        {[items.slice(0, middle), items.slice(middle)].map((column, index) => (
+          <div className="faq-list" key={index}>
+            {column.map(({ q, a }) => (
+              <details className="faq-item" key={q}>
+                <summary>
+                  <span>{q}</span>
+                  <span className="faq-chevron" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </span>
-                </button>
-              </h3>
-              <div className="faq-a" id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`}>
-                <div>
-                  <p>{f.a}</p>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );
