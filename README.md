@@ -13,7 +13,7 @@ npm run build && npm start   # production
 
 ## Edit content
 
-All copy, services, case studies, FAQ, contact details and client logos live in **`src/content/site.ts`**.
+Core content lives in **`src/content/site.ts`**. Service briefs are in **`src/content/landing.ts`** and project metadata in **`src/lib/seo.ts`**.
 
 Claims switches (same file, `claims`):
 - `showStats` — the "100+ projects" and "19+ brands" figures.
@@ -24,7 +24,12 @@ Claims switches (same file, `claims`):
 
 The form posts to `/api/contact`.
 - With `RESEND_API_KEY` set (see `.env.example`), briefs are emailed to `CONTACT_TO_EMAIL`.
-- Without it, the visitor gets their formatted brief with one-tap **Send by email** / **Send on WhatsApp** buttons, so no lead is lost.
+- Without it, visitors can copy their brief and open their email app. The address link contains no visitor details.
+- An unchanged retry reuses a random lead reference and the same Resend idempotency key. Only provider acceptance triggers `contact_form_submit` with analytics consent. Check actual inbox delivery separately.
+
+## Verification
+
+Use Node 22.18+ and run `npm ci`, `npm run lint`, `npm run build`, then `node --test tests/*.mjs`. Oxlint is a development-only replacement for the removed Next lint command. Run production checks in a separate checkout while a local preview is serving its build files.
 
 ## Deploy (Vercel — recommended)
 
@@ -37,9 +42,9 @@ Netlify and Cloudflare Pages also work with their Next.js adapters.
 
 ## What's included
 
-- Pages: Home, Work, 4 case studies, Services, About, Contact, 404.
+- Pages: Home, Work, 5 case studies, Services, About, Contact, 404.
 - Responsive from 320px phones to wide desktops; safe-area aware (iPhone notch); mobile menu.
 - Self-hosted Inter / Inter Tight (no Google Fonts request); `next/image` serves AVIF/WebP at the right size.
-- SEO: per-page titles and descriptions, canonical URLs, Open Graph image, sitemap.xml, robots.txt, LocalBusiness structured data.
+- SEO: per-page titles and descriptions, canonical URLs, Open Graph image, sitemap.xml, robots.txt, ProfessionalService structured data.
 - Accessibility: skip link, keyboard focus rings, labelled form errors, reduced-motion support (all animation off).
 - Security headers and long-term caching for images.

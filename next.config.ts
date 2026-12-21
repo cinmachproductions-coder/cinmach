@@ -1,4 +1,4 @@
-﻿import type { NextConfig } from "next";
+import type { NextConfig } from "next";
 
 // Permanent redirects for legacy URLs with a replacement.
 const moved: Record<string, string[]> = {

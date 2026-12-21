@@ -1,8 +1,9 @@
-﻿import { PageHead } from "@/components/Blocks";
+import { PageHead } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
 import { Faq } from "@/components/Faq";
-import { site } from "@/content/site";
+import { landings } from "@/content/landing";
+import { cases, services, site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -23,7 +24,13 @@ export default function ContactPage() {
       <section className="section tight-top">
         <div className="wrap">
           <div className="contact-grid">
-            <div><ContactForm directDelivery={Boolean(process.env.RESEND_API_KEY)} /></div>
+            <div>
+              <ContactForm
+                directDelivery={Boolean(process.env.RESEND_API_KEY)}
+                serviceNames={[...services.flatMap(group => group.items.map(item => item.name)), ...landings.map(page => page.metaTitle)]}
+                projects={cases.map(({ slug, name }) => ({ slug, name }))}
+              />
+            </div>
             <aside className="card feature dark side-card rv">
               <div><span className="card-rule" /><h2 className="h3">Bahrain studio</h2></div>
               <dl>

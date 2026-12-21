@@ -1,8 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { budgets, contactServices, services, site, timelines } from "@/content/site";
-import { landings } from "@/content/landing";
+import { budgets, contactServices, site, timelines } from "@/content/site";
 import { track } from "./Analytics";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
@@ -29,8 +28,15 @@ function buildBrief(d: FormData) {
     .join("\n");
 }
 
-export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
+export function ContactForm({ directDelivery, serviceNames, projects }: {
+  directDelivery: boolean;
+  serviceNames: string[];
+  projects: { slug: string; name: string }[];
+}) {
   const pending = useRef(false);
+  const started = useRef(false);
+  // Keep the reference stable on retry. Edited briefs get a new reference.
+  const attempt = useRef<{ payload: string; id: string } | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
@@ -40,11 +46,11 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   const [selected, setSelected] = useState("");
   const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const query = new URLSearchParams(window.location.search).get("service");
-    const options = [...services.flatMap(group => group.items), ...landings.map(page => ({ name: page.metaTitle }))];
-    const match = options.find(item => item.name === query);
-    if (match) setSelected(match.name);
-  }, []);
+    const query = new URLSearchParams(window.location.search);
+    const service = serviceNames.find(name => name === query.get("service"));
+    const project = projects.find(item => item.slug === query.get("project"));
+    setSelected(service ?? (project ? `Similar to ${project.name}` : ""));
+  }, [serviceNames, projects]);
 
   useEffect(() => {
     if (status === "sent" || status === "fallback") {
@@ -55,7 +61,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (pending.current) return;
+    if (pending.current || status === "sent") return;
     const form = e.currentTarget;
     const d = new FormData(form);
     const name = String(d.get("name") || "").trim();
@@ -69,6 +75,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
     setErrors(next);
     const firstBad = (["name", "email", "message"] as const).find((k) => next[k]);
     if (firstBad) {
+      track("form_validation_error", { field: firstBad });
       (form.elements.namedItem(firstBad) as HTMLElement | null)?.focus();
       return;
     }
@@ -83,14 +90,21 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
     pending.current = true;
     setStatus("sending");
     try {
+      const payload = JSON.stringify({ ...Object.fromEntries(d.entries()), svc: d.getAll("svc") });
+      if (attempt.current?.payload !== payload) {
+        attempt.current = { payload, id: crypto.randomUUID() };
+      }
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(d.entries()), svc: d.getAll("svc") }),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.id },
+        body: payload,
+        signal: AbortSignal.timeout(18000),
       });
-      const accepted = res.ok && (await res.json()).accepted === true;
+      const result = res.ok ? await res.json() : null;
+      const accepted = result?.accepted === true && result.leadId === attempt.current.id;
       setStatus(accepted ? "sent" : "fallback");
-      track(accepted ? "contact_form_submit" : "contact_form_fallback");
+      if (accepted) track("contact_form_submit", { lead_id: result.leadId });
+      else track("contact_form_fallback");
     } catch {
       setStatus("fallback");
       track("contact_form_fallback");
@@ -103,11 +117,12 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
 
   if (status === "sent") {
     return (
-      <div ref={summary} tabIndex={-1} className="sent" role="status">
+      <div ref={summary} tabIndex={-1} className="sent" data-clarity-mask="true" role="status">
         <span className="eyebrow">Brief submitted</span>
+        <p className="timecode">Reference {attempt.current?.id}</p>
         <h2 className="h3">Thanks, {firstName}.</h2>
         <ol className="next-steps">
-          <li><b>Our project lead replies</b>, Sunday to Thursday. If we’re not the right fit, we’ll tell you.</li>
+          <li><b>Our team reviews your brief</b> and follows up by email.</li>
           <li><b>A short call</b>, about 20 minutes: the goal, who it’s for, the dates, a budget range.</li>
           <li><b>A one-page scope</b>: goal, deliverables, timeline, review rounds, what you provide.</li>
           <li><b>Then a quote.</b> Say yes, adjust it, or not now. No chasing.</li>
@@ -122,15 +137,17 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   }
 
   const fallback = () => {
-    const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Project brief — " + firstName)}&body=${encodeURIComponent(brief)}`;
+    const mailto = `mailto:${site.email}`;
     return (
-      <div ref={summary} tabIndex={-1} className="sent" role="status">
+      <div ref={summary} tabIndex={-1} className="sent" data-clarity-mask="true" role="status">
         <span className="eyebrow">Brief ready</span>
         <h2 className="h3">Your brief is ready, {firstName}.</h2>
-        <p className="muted" style={{ margin: 0 }}>It hasn’t been sent yet. Review it below, then open your email app to send it.</p>
+        <p className="muted" style={{ margin: 0 }}>{directDelivery ? "We couldn’t confirm delivery. Retry the same brief or send it by email." : "Your brief hasn’t been sent yet."} Copy it below and paste it into an email to {site.email}.</p>
         <pre>{brief}</pre>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a className="btn btn-primary btn-sm" href={mailto}>Send by email</a>
+          <a className="btn btn-primary btn-sm" href={mailto}>Open email app</a>
+          {directDelivery && <button type="button" className="btn btn-secondary btn-sm"
+            onClick={() => formRef.current?.requestSubmit()}>Retry sending</button>}
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => {
             setStatus("idle");
             requestAnimationFrame(() => formRef.current?.querySelector("textarea")?.focus());
@@ -144,7 +161,12 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   return (
     <>
     {status === "fallback" && fallback()}
-    <form id="brief" className="form" hidden={status === "fallback"} ref={formRef} noValidate onSubmit={onSubmit}>
+    <form id="brief" method="post" data-clarity-mask="true" onInput={() => {
+      if (!started.current) {
+        started.current = true;
+        track("form_start");
+      }
+    }} className="form" hidden={status === "fallback"} ref={formRef} noValidate onSubmit={onSubmit}>
       <h2 className="brief-heading"><span>01</span>Your details</h2>
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-website">Leave this empty</label>
@@ -157,7 +179,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
           <span className="err" id="e-name">Enter your name.</span>
         </div>
         <div className={`field${errors.email ? " invalid" : ""}`}>
-          <label htmlFor="f-email">Work email <span className="req">*</span></label>
+          <label htmlFor="f-email">Email <span className="req">*</span></label>
           <input maxLength={200} id="f-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@company.com" required aria-invalid={!!errors.email} aria-describedby="e-email" onInput={() => clear("email")} />
           <span className="err" id="e-email">Enter an email like name@company.com.</span>
         </div>
@@ -211,6 +233,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
         <textarea maxLength={5000} id="f-msg" name="message" placeholder="Goals, audience, channels, dates…" required aria-invalid={!!errors.message} aria-describedby="e-msg" onInput={() => clear("message")} />
         <span className="err" id="e-msg">Add a few lines about the project.</span>
       </div>
+      <p className="form-note">We use your details to respond to this enquiry. <a href="/privacy">Privacy policy</a></p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
         <button className="btn btn-primary btn-xl glow magnetic" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : directDelivery ? "Send my brief" : "Prepare my brief"} <Icon name="arrow" />

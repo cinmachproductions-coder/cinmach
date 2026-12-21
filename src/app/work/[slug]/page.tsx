@@ -116,7 +116,7 @@ export default async function CasePage({ params }: Props) {
               <Link className="link-arrow" key={l.slug} href={`/services/${l.slug}`}>{l.metaTitle} <Icon name="ne" /></Link>
             ))}
           </nav>
-          <InlineCta text={c.cta ?? "Want work like this for your brand?"} />
+          <InlineCta href={`/contact?project=${c.slug}`} text={c.cta ?? "Want work like this for your brand?"} />
           <nav className="case-nav" aria-label="More projects">
             <Link className="link-arrow" href={`/work/${prev.slug}`}><span className="u">← {prev.name}</span></Link>
             <Link className="link-arrow" href="/work"><span className="u">All work</span></Link>

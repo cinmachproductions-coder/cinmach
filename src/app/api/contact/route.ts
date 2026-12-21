@@ -1,7 +1,7 @@
 /**
  * Receives contact-form briefs. If RESEND_API_KEY is set, the brief is emailed
  * to CONTACT_TO_EMAIL. Without it the endpoint answers 503, and the form falls
- * back to opening email with the brief pre-filled.
+ * back to copying the brief into an email.
  */
 
 type Body = Record<string, unknown>;
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   const name = str(body.name, 120);
   const email = str(body.email, 200);
   const message = str(body.message, 5000);
-  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
+  if (!name || /[\r\n]/.test(name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
     return Response.json({ ok: false, error: "Missing required fields" }, { status: 422 });
   }
 
@@ -33,8 +33,14 @@ export async function POST(req: Request) {
   const from = process.env.CONTACT_FROM_EMAIL || "Cinmach Website <website@cinmachproductions.com>";
   if (!key) return Response.json({ ok: false, error: "Email not configured" }, { status: 503 });
 
+  const suppliedId = req.headers.get("Idempotency-Key");
+  if (suppliedId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(suppliedId)) {
+    return Response.json({ ok: false, error: "Invalid reference" }, { status: 400 });
+  }
+  const leadId = suppliedId ?? crypto.randomUUID();
   const svc = Array.isArray(body.svc) ? body.svc.map((s) => str(s, 80)).filter(Boolean).join(", ") : "";
   const rows: [string, string][] = [
+    ["Reference", leadId],
     ["Name", name],
     ["Email", email],
     ["Company", str(body.company, 200)],
@@ -52,12 +58,13 @@ export async function POST(req: Request) {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `brief/${leadId}` },
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({ from, to: [to], reply_to: email, subject: `Project brief — ${name}`, text, html }),
     });
     const id = r.ok && (await r.json())?.id;
     if (typeof id !== "string" || !id.trim()) return Response.json({ ok: false, error: "Send failed" }, { status: 502 });
-    return Response.json({ ok: true, accepted: true });
+    return Response.json({ ok: true, accepted: true, leadId });
   } catch {
     return Response.json({ ok: false, error: "Send failed" }, { status: 502 });
   }

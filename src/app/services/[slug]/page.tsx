@@ -71,6 +71,7 @@ export default async function LandingPage({ params }: Props) {
                         sizes={l.work.length === 3 ? "(min-width: 621px) 33vw, 100vw" : "50vw"} />
                     </div>
                     <strong>{project.name} <Icon name="ne" /></strong>
+                    <span className="proof-caption">{project.shotCaptions?.[0]}</span>
                   </Link>
                 );
               })}

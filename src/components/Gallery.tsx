@@ -29,13 +29,15 @@ type GalleryProps = {
  */
 export function Gallery({ slug, name, alts, count, landscape, layout, rows, ratios, captions, children }: GalleryProps) {
   const dlg = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{x: number; y: number} | null>(null);
   const [visible, setVisible] = useState(false);
   const [i, setI] = useState(0);
   const src = (n: number) => `/img/work/${slug}-${n + 1}.jpg`;
   const alt = (n: number) => `${name} — ${alts[n % alts.length]}`;
 
-  const open = (n: number) => {
+  const open = (n: number, button: HTMLButtonElement) => {
+    trigger.current = button;
     setI(n);
     setVisible(true);
     dlg.current?.showModal();
@@ -55,7 +57,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
 
   const shot = (n: number, sizes: string, style?: CSSProperties) => (
     <figure className="rv" key={n} style={style}>
-      <button type="button" className="shot" onClick={() => open(n)} aria-label={`View ${alt(n)} full size`} data-cursor="Zoom">
+      <button type="button" className="shot" onClick={event => open(n, event.currentTarget)} aria-label={`View ${alt(n)} full size`} data-cursor="Zoom">
         <Image src={src(n)} alt={alt(n)} fill sizes={sizes} priority={n === 0} />
       </button>
     </figure>
@@ -98,10 +100,15 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
   } else {
     // Fixed grids: a short set (or a landscape set) is the lead on its own; longer sets lead with one row of three.
     const leadCount = landscape || count <= 3 ? count : 3;
-    const sizes = landscape ? "(min-width:960px) 65vw, 100vw" : "(min-width:960px) 33vw, 50vw";
+    const sizes = (n: number) => {
+      if (landscape) return n === 0
+        ? "(min-width:1352px) 790px, (min-width:960px) 60vw, 95vw"
+        : "(min-width:1352px) 395px, (min-width:960px) 30vw, 95vw";
+      return "(min-width:1352px) 390px, (min-width:960px) 30vw, 47vw";
+    };
     const cls = `case-gallery${landscape ? " wide" : ""}`;
-    lead = <div className={`${cls} case-lead`}>{Array.from({ length: leadCount }, (_, n) => shot(n, sizes))}</div>;
-    if (count > leadCount) rest = <div className={cls}>{Array.from({ length: count - leadCount }, (_, k) => shot(leadCount + k, sizes))}</div>;
+    lead = <div className={`${cls} case-lead`}>{Array.from({ length: leadCount }, (_, n) => shot(n, sizes(n)))}</div>;
+    if (count > leadCount) rest = <div className={cls}>{Array.from({ length: count - leadCount }, (_, k) => shot(leadCount + k, sizes(leadCount + k)))}</div>;
   }
 
   return (
@@ -109,7 +116,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
       {lead}
       {children}
       {rest}
-      <dialog className="lightbox" ref={dlg} onClose={() => setVisible(false)} aria-label={`${name} gallery`} onClick={(e) => e.target === dlg.current && dlg.current?.close()}>
+      <dialog className="lightbox" ref={dlg} onClose={() => { setVisible(false); trigger.current?.focus({ preventScroll: true }); }} aria-label={`${name} gallery`} onClick={(e) => e.target === dlg.current && dlg.current?.close()}>
         {visible && <img key={i} src={src(i)} alt={alt(i)}
           onTouchStart={e => {
             const p = e.touches[0];

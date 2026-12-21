@@ -339,11 +339,11 @@ export function Cta({ alt }: { alt?: boolean }) {
 }
 
 /** Mid-page conversion row: one line of copy and the primary action */
-export function InlineCta({ text }: { text: string }) {
+export function InlineCta({ text, href = "/contact" }: { text: string; href?: string }) {
   return (
     <div className="inline-cta rv">
       <p className="h4">{text}</p>
-      <Link className="btn btn-primary magnetic" href="/contact">Start a project <Icon name="arrow" /></Link>
+      <Link className="btn btn-primary magnetic" href={href}>Start a project <Icon name="arrow" /></Link>
     </div>
   );
 }

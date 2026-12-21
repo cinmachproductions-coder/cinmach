@@ -38,10 +38,13 @@ export function Analytics() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a");
       const href = a?.getAttribute("href") || "";
-      const from = window.location.pathname;
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      const from = canonical ? new URL(canonical.href).pathname : "unknown";
       if (href.includes("wa.me")) track("whatsapp_click", { from });
       else if (href.startsWith("mailto:")) track("email_click", { from });
-      else if (a?.origin === window.location.origin && a.pathname === "/contact") track("project_start_click", { from, label: a?.textContent?.trim() });
+      else if (a?.origin === window.location.origin && a.pathname === "/contact") {
+        track(new URL(a.href).searchParams.has("service") ? "service_cta_click" : "project_start_click", { from });
+      }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

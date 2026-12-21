@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <>
               <p>We don’t use advertising cookies. With your permission only, we use analytics cookies to understand how the site is used:</p>
               <ul>
-                {ANALYTICS_IDS.ga && <li><b>Google Analytics</b> (Google): counts visits and which pages are viewed. Cookies such as _ga.</li>}
+                {ANALYTICS_IDS.ga && <li><b>Google Analytics</b> (Google): counts page visits, contact actions, form errors and accepted enquiry references. Cookies such as _ga.</li>}
                 {ANALYTICS_IDS.clarity && <li><b>Microsoft Clarity</b> (Microsoft): shows how pages are used, such as clicks and scrolling. Cookies such as _clck and _clsk.</li>}
               </ul>
               <p>These load only after you choose “Allow analytics” in the cookie banner. If you decline, none are set. Your choice is stored on your own device so we don’t ask again, and you can change it any time from “Cookie settings” at the bottom of every page; withdrawing consent removes the analytics cookies.</p>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
           )}
 
           <h2 className="h3">How we use it</h2>
-          <p>Solely to respond to your enquiry and discuss a potential project. We don't sell or share your data with third parties, except our email delivery provider (Resend) which transmits the message to our inbox, and WhatsApp/your email client if you choose to contact us that way instead.</p>
+          <p>Solely to respond to your enquiry and discuss a potential project. We don't sell or share your data with third parties, except our email delivery provider (Resend) which transmits the message to our inbox, and your email provider if you contact us by email.</p>
 
           <h2 className="h3">How long we keep it</h2>
           <p>For as long as needed to respond to your enquiry and, if we start working together, for the duration of that relationship and as required by law afterwards.</p>

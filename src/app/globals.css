@@ -197,6 +197,7 @@ html:has(#mobileMenu[open]){overflow:hidden}
 .back-work{font-size:14px}
 .case-nav{display:flex;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-12);font-size:15px}
 /* Gallery buttons + lightbox */
+.case-gallery figure:focus-within{outline:3px solid var(--focus-ring);outline-offset:3px}
 .case-gallery .shot{position:absolute;inset:0;padding:0;border:0;background:none;cursor:zoom-in}
 .lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
 .lightbox::backdrop{background:rgba(20,20,20,.92)}
@@ -1026,7 +1027,7 @@ img{height:auto}
 html:has(.lightbox[open]){overflow:hidden}
 .lightbox{height:100dvh;max-height:100dvh}
 .lightbox img{max-height:calc(100dvh - 150px);border-radius:10px}
-.lb-count{max-width:calc(100% - 48px);line-height:1.4}
+.lb-count{padding:5px 9px;background:#111d;border-radius:6px;color:#fff;max-width:calc(100% - 48px);line-height:1.4}
 .case-gallery figure{border-radius:14px}
 @media(max-width:760px){
   .work-tools{padding:18px 0 20px;gap:12px}
@@ -1039,6 +1040,7 @@ html:has(.lightbox[open]){overflow:hidden}
 
 /* Project brief */
 .form[hidden]{display:none}
+.sent .timecode{overflow-wrap:anywhere}
 .sent pre{overflow-wrap:anywhere}
 .contact-grid>div{min-width:0}
 .form-note{max-width:34ch}
@@ -1097,4 +1099,17 @@ html:has(.lightbox[open]){overflow:hidden}
   .service-proof a:first-child:nth-last-child(3){grid-column:1/-1}
   .service-proof strong{align-items:start}
   .service-proof svg{width:14px}
+}
+
+.proof-caption{display:block;color:var(--ink-muted);font-size:14px;line-height:1.5}
+.form-note a{text-decoration:underline;text-underline-offset:3px}
+.cookie-banner{max-height:85dvh;overflow-y:auto}
+
+@media(max-width:540px){
+  .case-nav,.crumbs{flex-wrap:wrap}
+  .case-nav a,.case-top a,.case-intro dd,.next-case b,.page-head .d-xl{white-space:normal;overflow-wrap:anywhere}
+  .next-case b{gap:12px;font-size:clamp(28px,8vw,40px);line-height:1.05}
+  .next-case b svg{width:28px;height:28px}
+  .meta-row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .case-band,.case-intro,.story{grid-template-columns:minmax(0,1fr)}
 }

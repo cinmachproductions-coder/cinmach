@@ -174,6 +174,11 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "We used a wide view to show how the arches frame the entrance. Closer angles pick up the same curves in the counter and the red wall panels.",
       outcome: "A finished library of event photographs and highlights, ready to use across Benefit’s channels well after the doors closed.",
     },
+    shotCaptions: [
+      "Exhibition entrance and illuminated arches",
+      "Reception counter and display screen",
+      "Visitor seating and curved wall panels"
+    ],
     shotAlts: [
       "Illuminated red arches at the entrance to the stand",
       "White reception counter and screen beside a seating area",
@@ -204,6 +209,16 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     ratios: [2 / 3, 3 / 2, 2 / 3, 3 / 2, 2 / 3, 3 / 2, 3 / 2, 2 / 3],
     cta: "Want event coverage like this? Let’s talk.",
     // Order matches /img/work/golf-event-photography-1 … -8
+    shotCaptions: [
+      "Follow-through against the mountains",
+      "The coffee stop",
+      "At the top of the backswing",
+      "Carts on the course",
+      "Tee marker at ground level",
+      "Tee marker from above",
+      "Equipment and transport",
+      "The path to the next hole"
+    ],
     shotAlts: [
       "A golfer in a white polo seen from behind in the follow-through of a swing, with misty mountains and a golf cart in the background",
       "A wood-clad coffee truck with a lit green screen reading Complex Doppio Artisanal Coffee, people queuing beside it and a golf cart in the foreground",
@@ -266,6 +281,14 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "We photographed the ingredients and used an exploded view to show each layer. Overhead shots and close crops share the same bold lettering and red palette.",
       outcome: "A ready-to-post content system: product photography, social designs and promotional graphics that read as one brand.",
     },
+    shotCaptions: [
+      "An exploded view of the burger layers",
+      "Real ingredients. Bigger cravings.",
+      "Built to Bite",
+      "Come hungry. Leave satisfied.",
+      "Overhead product composition",
+      "Grab Yours"
+    ],
     shotAlts: [
       "Exploded layers of a cheeseburger on a deep red background",
       "Two burgers suspended above a stack of ingredients",
@@ -290,6 +313,11 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       approach: "We used a change of scale to draw attention to the buckle and sole. A second layout pairs two views of the navy clog so the shape is clear from above and in profile.",
       outcome: "A series of product visuals, promotional graphics and social designs that carry Birkenstock’s values in a consistent look.",
     },
+    shotCaptions: [
+      "A change of scale",
+      "Two views of the navy clog",
+      "Sandals on driftwood"
+    ],
     shotAlts: [
       "Model leaning against an oversized beige clog",
       "Navy suede clogs shown on foot and in profile",
