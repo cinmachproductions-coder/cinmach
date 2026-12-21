@@ -10,7 +10,7 @@ export function GET() {
     "",
     `> ${site.heroLead}`,
     "",
-    `Operated by ${site.legalName}. Office: ${site.addressFull}. Email: ${site.email}.`,
+    `Office: ${site.addressFull}. Email: ${site.email}.`,
     "",
     "## Pages",
     `- [Services](${site.url}/services): ${services.map((g) => g.g).join(", ")}`,

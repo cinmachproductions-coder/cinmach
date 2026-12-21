@@ -22,7 +22,7 @@ export default function TermsPage() {
           <p className="muted">Last updated: {new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}</p>
 
           <h2 className="h3">Using this site</h2>
-          <p>This website is operated by {site.legalName} ({site.name}), of {site.addressFull}. By using it you agree to these terms.</p>
+          <p>This website is operated by {site.name}, of {site.addressFull}. By using it you agree to these terms.</p>
 
           <h2 className="h3">Content</h2>
           <p>All text, images, video and branding on this site belong to {site.name} or our clients and may not be copied or reused without permission.</p>

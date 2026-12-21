@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <p className="muted">Last updated: {new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}</p>
 
           <h2 className="h3">Who we are</h2>
-          <p>{site.legalName} ({site.name}; "we", "us"), of {site.addressFull}. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <p>{site.name} ("we", "us"), of {site.addressFull}. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
           <h2 className="h3">What we collect</h2>
           <p>When you submit our contact form we collect your name, email address, and any phone number, company name, project details, budget or timeline you choose to share.</p>

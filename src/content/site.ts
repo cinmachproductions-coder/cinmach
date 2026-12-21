@@ -17,7 +17,6 @@ export const site = {
   phoneE164: "+97338001600",
   whatsapp: "https://wa.me/97338001600",
   /** Registered company that operates the site (as on its commercial documents). */
-  legalName: "Suhail Cinmach Publicity and Advertising W.L.L",
   address: { street: "Office 2211, Building 2004, Road 1527, Hidd 0115", locality: "Hidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
   /** Short form for sentences ("Based in …"). */
   addressLine: "Hidd, Kingdom of Bahrain",

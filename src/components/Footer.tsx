@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name} — {site.legalName}. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><CookieSettingsLink /></span>
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved. <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link><CookieSettingsLink /></span>
           <span className="tagline">{site.tagline}</span>
         </div>
       </div>

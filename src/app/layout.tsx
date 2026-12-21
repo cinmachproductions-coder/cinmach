@@ -30,7 +30,6 @@ const organization = {
   "@type": "ProfessionalService",
   "@id": `${site.url}/#organization`,
   name: site.name,
-  legalName: site.legalName,
   url: site.url,
   logo: `${site.url}/img/cinmach-logo-v2.png`,
   description: site.description,
