@@ -11,7 +11,7 @@ export const site = {
     "A growth-led creative marketing and cinematic production agency for brands that refuse to blend into the background.",
   /** Home hero line: what we do, where, and the result. Kept specific on purpose. */
   heroLead:
-    "A creative marketing and cinematic production agency in Bahrain. We plan, shoot and run the content that turns attention into customers.",
+    "We’re a Bahrain-based agency working across brand strategy, film, photography, live events, digital campaigns and web development.",
   email: "info@cinmachproductions.com",
   phone: "+973 3800 1600",
   phoneE164: "+97338001600",
@@ -352,26 +352,6 @@ export const services: ServiceGroup[] = [
     ],
   },
 ];
-
-/**
- * Home "Selected work": which projects lead, how each is composed, and which shots it shows.
- * "wide": details pinned beside one large frame. "row": frames side by side at equal height.
- * "offset": two frames, the second set lower. "tri": three frames in a row.
- * Projects not listed here appear as "More work" links.
- */
-export const homeShowcase: { slug: string; layout: "wide" | "row" | "offset" | "tri"; shots: number[] }[] = [
-  { slug: "benefit", layout: "wide", shots: [1] },
-  { slug: "golf-event-photography", layout: "row", shots: [1, 7] },
-  { slug: "real-estate-photography", layout: "offset", shots: [1, 4] },
-  { slug: "ez-burgers", layout: "tri", shots: [1, 2, 3] },
-];
-
-/** Width / height of a project's shot, for uncropped layouts. Shots default to 4:5 portrait. */
-export function shotRatio(c: CaseStudy, n: number) {
-  if (c.ratios?.[n - 1]) return c.ratios[n - 1];
-  if (c.landscape) return 5 / 4;
-  return 4 / 5;
-}
 
 export const steps = [
   { n: "01", title: "Plan before you create.", text: "What has to happen for the business. What to say, where to say it, and what’s already working.", tag: "Strategy" },

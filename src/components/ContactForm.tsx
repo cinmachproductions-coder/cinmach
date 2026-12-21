@@ -1,7 +1,8 @@
 ﻿"use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { budgets, contactServices, site, timelines } from "@/content/site";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { budgets, contactServices, services, site, timelines } from "@/content/site";
+import { landings } from "@/content/landing";
 import { track } from "./Analytics";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
@@ -28,12 +29,28 @@ function buildBrief(d: FormData) {
     .join("\n");
 }
 
-export function ContactForm() {
+export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
   const [brief, setBrief] = useState("");
   const [firstName, setFirstName] = useState("");
+
+  const [selected, setSelected] = useState("");
+  const summary = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("service");
+    const options = [...services.flatMap(group => group.items), ...landings.flatMap(page => page.rows)];
+    const match = options.find(item => item.name === query);
+    if (match) setSelected(match.name);
+  }, []);
+
+  useEffect(() => {
+    if (status === "sent" || status === "fallback") {
+      summary.current?.focus({ preventScroll: true });
+      summary.current?.scrollIntoView({ block: "start" });
+    }
+  }, [status]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,6 +73,10 @@ export function ContactForm() {
     const text = buildBrief(d);
     setBrief(text);
     setFirstName(name.split(" ")[0]);
+    if (!directDelivery) {
+      setStatus("fallback");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -75,7 +96,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="sent" role="status">
+      <div ref={summary} tabIndex={-1} className="sent" role="status">
         <span className="eyebrow">Brief received</span>
         <h3 className="h3">Thanks, {firstName}. A person replies within 24 hours.</h3>
         <ol className="next-steps">
@@ -93,18 +114,22 @@ export function ContactForm() {
     );
   }
 
-  if (status === "fallback") {
+  const fallback = () => {
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Project brief — " + firstName)}&body=${encodeURIComponent(brief)}`;
     const wa = `${site.whatsapp}?text=${encodeURIComponent(brief)}`;
     return (
-      <div className="sent" role="status">
+      <div ref={summary} tabIndex={-1} className="sent" role="status">
         <span className="eyebrow">Brief ready</span>
-        <h3 className="h3">Thanks, {firstName}. Your brief is ready to send.</h3>
-        <p className="muted" style={{ margin: 0 }}>Send it by email or WhatsApp and we’ll reply within 24 hours (Sunday to Thursday).</p>
+        <h3 className="h3">Your brief is ready, {firstName}.</h3>
+        <p className="muted" style={{ margin: 0 }}>It hasn’t been sent yet. Review it below, then choose email or WhatsApp to send it.</p>
         <pre>{brief}</pre>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a className="btn btn-primary btn-sm" href={mailto}>Send by email</a>
           <a className="btn btn-secondary btn-sm" href={wa} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => {
+            setStatus("idle");
+            requestAnimationFrame(() => formRef.current?.querySelector("textarea")?.focus());
+          }}>Edit brief</button>
           <CopyButton text={brief} label="Copy brief" className="btn btn-secondary btn-sm" />
         </div>
       </div>
@@ -112,7 +137,10 @@ export function ContactForm() {
   }
 
   return (
-    <form className="form" ref={formRef} noValidate onSubmit={onSubmit}>
+    <>
+    {status === "fallback" && fallback()}
+    <form id="brief" className="form" hidden={status === "fallback"} ref={formRef} noValidate onSubmit={onSubmit}>
+      <h2 className="brief-heading"><span>01</span>Your details</h2>
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-website">Leave this empty</label>
         <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
@@ -120,12 +148,12 @@ export function ContactForm() {
       <div className="row2">
         <div className={`field${errors.name ? " invalid" : ""}`}>
           <label htmlFor="f-name">Full name <span className="req">*</span></label>
-          <input id="f-name" name="name" autoComplete="name" placeholder="Your name" required aria-invalid={!!errors.name} aria-describedby="e-name" onInput={() => clear("name")} />
+          <input maxLength={120} id="f-name" name="name" autoComplete="name" placeholder="Your name" required aria-invalid={!!errors.name} aria-describedby="e-name" onInput={() => clear("name")} />
           <span className="err" id="e-name">Enter your name.</span>
         </div>
         <div className={`field${errors.email ? " invalid" : ""}`}>
           <label htmlFor="f-email">Work email <span className="req">*</span></label>
-          <input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@company.com" required aria-invalid={!!errors.email} aria-describedby="e-email" onInput={() => clear("email")} />
+          <input maxLength={200} id="f-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@company.com" required aria-invalid={!!errors.email} aria-describedby="e-email" onInput={() => clear("email")} />
           <span className="err" id="e-email">Enter an email like name@company.com.</span>
         </div>
       </div>
@@ -139,9 +167,16 @@ export function ContactForm() {
           <input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+973 …" />
         </div>
       </div>
+      <h2 className="brief-heading"><span>02</span>The project</h2>
       <div className="field">
         <span className="lbl" id="svc-lbl">What do you need?</span>
         <div className="chips-pick" role="group" aria-labelledby="svc-lbl">
+          {selected && (
+            <label key={selected}>
+              <input type="checkbox" name="svc" value={selected} defaultChecked />
+              <span>{selected}</span>
+            </label>
+          )}
           {contactServices.map((s, i) => (
             <label key={s}>
               <input type="checkbox" id={`f-svc-${i}`} name="svc" value={s} />
@@ -168,15 +203,16 @@ export function ContactForm() {
       </div>
       <div className={`field${errors.message ? " invalid" : ""}`}>
         <label htmlFor="f-msg">Tell us about the project <span className="req">*</span></label>
-        <textarea id="f-msg" name="message" placeholder="Goals, audience, channels, dates…" required aria-invalid={!!errors.message} aria-describedby="e-msg" onInput={() => clear("message")} />
+        <textarea maxLength={5000} id="f-msg" name="message" placeholder="Goals, audience, channels, dates…" required aria-invalid={!!errors.message} aria-describedby="e-msg" onInput={() => clear("message")} />
         <span className="err" id="e-msg">Add a few lines about the project.</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
         <button className="btn btn-primary btn-xl glow magnetic" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send my brief"} <Icon name="arrow" />
+          {status === "sending" ? "Sending…" : directDelivery ? "Send my brief" : "Prepare my brief"} <Icon name="arrow" />
         </button>
-        <p className="form-note">We reply within 24 hours (Sunday to Thursday).</p>
+        <p className="form-note">{directDelivery ? "We reply within 24 hours, Sunday to Thursday." : "Review your brief before sending it by email or WhatsApp."}</p>
       </div>
     </form>
+    </>
   );
 }

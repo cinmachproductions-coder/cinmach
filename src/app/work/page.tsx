@@ -18,7 +18,7 @@ export default function WorkPage() {
       <PageHead
         eyebrow="Selected work"
         title={<>Our <em>work.</em></>}
-        lead="Campaigns, content systems and event coverage for brands that needed more than pretty pictures."
+        lead="Explore the briefs, creative decisions and finished work behind our campaigns and event coverage."
         crumbs={[{ label: "Work" }]}
       />
       <section className="section tight-top">
@@ -26,7 +26,7 @@ export default function WorkPage() {
           <WorkList />
         </div>
       </section>
-      <ClientMarquee label="Different industries. Same trust." />
+      <ClientMarquee label="Selected clients" />
       <Cta />
     </div>
   );

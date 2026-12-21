@@ -3,21 +3,13 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-/**
- * Site-wide motion: scroll progress, hide-on-scroll nav, reveal-on-scroll,
- * counters, the statement word fill, ribbon parallax, magnetic buttons and the
- * custom cursor. Everything is skipped for users who prefer reduced motion,
- * and touch devices never get the cursor or magnetic effects.
- */
 export function Effects() {
   const pathname = usePathname();
   const progress = useRef<HTMLDivElement>(null);
-  const cursor = useRef<HTMLDivElement>(null);
   const toTop = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
     const nav = document.getElementById("nav");
     const main = document.getElementById("main");
     if (!main) return;
@@ -52,10 +44,15 @@ export function Effects() {
         }
       });
       cleanups.push(() => timers.forEach(clearTimeout));
-      const safety = window.setTimeout(() => els.forEach((el) => el.classList.remove("pre")), 6000);
+      const revealFocus = (event: FocusEvent) => {
+        if (!(event.target instanceof HTMLElement)) return;
+        event.target.closest(".pre")?.classList.remove("pre");
+        event.target.querySelectorAll(".pre").forEach(el => el.classList.remove("pre"));
+      };
+      main.addEventListener("focusin", revealFocus);
       cleanups.push(() => {
         io.disconnect();
-        clearTimeout(safety);
+        main.removeEventListener("focusin", revealFocus);
         els.forEach((el) => el.classList.remove("pre"));
       });
     }
@@ -94,7 +91,36 @@ export function Effects() {
     const words = statement ? Array.from(statement.querySelectorAll<HTMLElement>(".w")) : [];
     const ribbons = Array.from(main.querySelectorAll<HTMLElement>("[data-ribbon]"));
 
+    // Read positions in the same frame as the page progress indicator.
+    const acts = main.querySelector<HTMLElement>(".acts");
+    const pin = acts?.querySelector<HTMLElement>(".act-pin");
+    const panels = Array.from(main.querySelectorAll<HTMLElement>(".act-panel"));
+    const titles = pin?.querySelectorAll<HTMLElement>(".act-title");
+    const jumps = pin?.querySelectorAll("a");
+    let current = -1;
+    const syncActs = () => {
+      if (!acts || !pin || !titles || !jumps || !panels.length) return;
+      const bounds = pin.getBoundingClientRect();
+      const threshold = bounds.top + Math.min(bounds.height, 120) + 12;
+      const positions = panels.map(panel => panel.getBoundingClientRect());
+      let next = 0;
+      positions.forEach((rect, i) => { if (rect.top <= threshold) next = i; });
+      if (current !== next) {
+        pin.dataset.direction = next < current ? "up" : "down";
+        current = next;
+        titles.forEach((title, i) => title.classList.toggle("is-active", i === next));
+        jumps.forEach((jump, i) => {
+          if (i === next) jump.setAttribute("aria-current", "location");
+          else jump.removeAttribute("aria-current");
+        });
+      }
+      const rect = positions[next];
+      const progress = Math.max(0, Math.min(1, (threshold - rect.top) / Math.max(1, rect.height - (next === panels.length - 1 ? bounds.height : 0))));
+      pin.style.setProperty("--read", String(progress));
+    };
+
     const onScroll = () => {
+      syncActs();
       const y = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const vh = window.innerHeight;
@@ -126,79 +152,24 @@ export function Effects() {
     };
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
+    if (acts) {
+      acts.classList.add("enhanced");
+      const observer = new ResizeObserver(queue);
+      observer.observe(acts);
+      observer.observe(main);
+      cleanups.push(() => {
+        observer.disconnect();
+        acts.classList.remove("enhanced");
+      });
+    }
     onScroll();
     cleanups.push(() => {
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     });
 
-    // Magnetic buttons + cursor labels (mouse only)
-    if (!reduce && fine) {
-      document.querySelectorAll<HTMLElement>(".magnetic").forEach((b) => {
-        const move = (e: MouseEvent) => {
-          const r = b.getBoundingClientRect();
-          b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.16}px,${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
-        };
-        const leave = () => (b.style.transform = "");
-        b.addEventListener("mousemove", move);
-        b.addEventListener("mouseleave", leave);
-        cleanups.push(() => {
-          b.removeEventListener("mousemove", move);
-          b.removeEventListener("mouseleave", leave);
-          b.style.transform = "";
-        });
-      });
-      const cur = cursor.current;
-      if (cur) {
-        main.querySelectorAll<HTMLElement>("[data-cursor]").forEach((el) => {
-          const enter = () => {
-            const b = cur.querySelector("b");
-            if (b) b.textContent = el.dataset.cursor || "";
-            cur.classList.add("big");
-          };
-          const leave = () => cur.classList.remove("big");
-          el.addEventListener("mouseenter", enter);
-          el.addEventListener("mouseleave", leave);
-          cleanups.push(() => {
-            el.removeEventListener("mouseenter", enter);
-            el.removeEventListener("mouseleave", leave);
-            cur.classList.remove("big");
-          });
-        });
-      }
-    }
-
     return () => cleanups.forEach((f) => f());
   }, [pathname]);
-
-  // Cursor follow loop (mounted once)
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const cur = cursor.current;
-    if (reduce || !fine || !cur) return;
-    let cx = 0, cy = 0, tx = 0, ty = 0, raf = 0;
-    const move = (e: MouseEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      cur.classList.add("on");
-    };
-    const out = () => cur.classList.remove("on");
-    const loop = () => {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener("mousemove", move, { passive: true });
-    document.addEventListener("mouseleave", out);
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", move);
-      document.removeEventListener("mouseleave", out);
-    };
-  }, []);
 
   return (
     <>
@@ -212,9 +183,6 @@ export function Effects() {
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
       </button>
-      <div className="cursor" ref={cursor} aria-hidden="true">
-        <b>View</b>
-      </div>
     </>
   );
 }

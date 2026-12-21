@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cta, GroupWork, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
+import { Cta, ServicesIndex, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { landings } from "@/content/landing";
@@ -55,29 +55,7 @@ export default function ServicesPage() {
               </Link>
             ))}
           </p>
-          {services.map((g, gi) => (
-            <div className="svc-chapter" key={g.g} id={groupId(g.g)}>
-              <header className="svc-ch-head rv">
-                <span className="n">{String(gi + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
-                <h2 className="d-md">{g.g}</h2>
-                <span className="tagline">{g.k}</span>
-                <p>{g.intro}</p>
-                <div className="svc-ch-meta">
-                  <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
-                  <GroupWork slugs={g.work} />
-                </div>
-              </header>
-              <div className="svc-ch-rows">
-                {g.items.map((it) => (
-                  <div className="svc-row rv" key={it.name}>
-                    <h3 className="h3">{it.name}</h3>
-                    <p>{it.text}</p>
-                    <Link className="link-arrow svc-ask" href="/contact"><span className="u">Ask about this</span><Icon name="ne" /></Link>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+          <ServicesIndex detailed />
           <InlineCta text="Not sure which services you need? Tell us the goal." />
         </div>
       </section>

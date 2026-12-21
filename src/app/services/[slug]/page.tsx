@@ -68,7 +68,7 @@ export default async function LandingPage({ params }: Props) {
                 <div className="svc-row rv" key={r.name}>
                   <h3 className="h3">{r.name}</h3>
                   <p>{r.text}</p>
-                  <Link className="link-arrow svc-ask" href="/contact"><span className="u">Ask about this</span><Icon name="ne" /></Link>
+                  <Link className="link-arrow svc-ask" href={`/contact?service=${encodeURIComponent(r.name)}`} aria-label={`Ask about ${r.name}`}><span className="u">Ask about this</span><Icon name="ne" /></Link>
                 </div>
               ))}
             </div>

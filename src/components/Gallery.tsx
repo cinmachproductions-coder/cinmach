@@ -29,6 +29,7 @@ type GalleryProps = {
  */
 export function Gallery({ slug, name, alts, count, landscape, layout, rows, ratios, captions, children }: GalleryProps) {
   const dlg = useRef<HTMLDialogElement>(null);
+  const touch = useRef<{x: number; y: number} | null>(null);
   const [i, setI] = useState(0);
   const src = (n: number) => `/img/work/${slug}-${n + 1}.jpg`;
   const alt = (n: number) => `${name} — ${alts[n % alts.length]}`;
@@ -95,7 +96,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
   } else {
     // Fixed grids: a short set (or a landscape set) is the lead on its own; longer sets lead with one row of three.
     const leadCount = landscape || count <= 3 ? count : 3;
-    const sizes = "(min-width:960px) 33vw, 50vw";
+    const sizes = landscape ? "(min-width:960px) 65vw, 100vw" : "(min-width:960px) 33vw, 50vw";
     const cls = `case-gallery${landscape ? " wide" : ""}`;
     lead = <div className={`${cls} case-lead`}>{Array.from({ length: leadCount }, (_, n) => shot(n, sizes))}</div>;
     if (count > leadCount) rest = <div className={cls}>{Array.from({ length: count - leadCount }, (_, k) => shot(leadCount + k, sizes))}</div>;
@@ -107,8 +108,20 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
       {children}
       {rest}
       <dialog className="lightbox" ref={dlg} aria-label={`${name} gallery`} onClick={(e) => e.target === dlg.current && dlg.current?.close()}>
-        <img src={src(i)} alt={alt(i)} />
-        <span className="timecode lb-count">
+        <img key={i} src={src(i)} alt={alt(i)}
+          onTouchStart={e => {
+            const p = e.touches[0];
+            touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null;
+          }}
+          onTouchEnd={e => {
+            const p = e.changedTouches[0];
+            const start = touch.current;
+            touch.current = null;
+            if (!start || e.touches.length || !p) return;
+            const dx = p.clientX - start.x;
+            if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(p.clientY - start.y))) step(dx < 0 ? 1 : -1);
+          }} />
+        <span className="timecode lb-count" aria-live="polite">
           {String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           {captions?.[i] ? ` · ${captions[i]}` : ""}
         </span>

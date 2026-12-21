@@ -26,7 +26,7 @@ export function SectionHead({ eyebrow, title, lead, link }: { eyebrow: string; t
 
 export function PageHead({ eyebrow, title, lead, crumbs }: { eyebrow: string; title: ReactNode; lead?: string; crumbs: { href?: string; label: string }[] }) {
   return (
-    <section className="page-head">
+    <section className="page-head page-mast">
       <div className="wrap">
         <Crumbs items={crumbs} />
         <span className="eyebrow fade-up">{eyebrow}</span>
@@ -147,25 +147,60 @@ export function GroupWork({ slugs }: { slugs: string[] }) {
   );
 }
 
-/** Home services: the three acts (Strategy, Creative, Growth), each with what it achieves, its services, what you get and real work. */
-export function ServicesIndex() {
+/** The headings remain in reading order. The sticky copy is visual only. */
+export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
+  const Heading = detailed ? "h2" : "h3";
   return (
-    <div className="svc-index">
-      {services.map((g, i) => (
-        <article className="si rv" key={g.g}>
-          <span className="n">{String(i + 1).padStart(2, "0")}</span>
-          <div className="si-head">
-            <h3><Link href={`/services#${groupId(g.g)}`}>{g.g}</Link></h3>
-            <span className="tagline">{g.k}</span>
-          </div>
-          <div className="si-body">
-            <p className="si-intro">{g.intro}</p>
-            <ul aria-label={`${g.g} services`}>{g.items.map((it) => <li key={it.name}>{it.name}</li>)}</ul>
+    <div className="acts">
+      <div className="act-pin">
+        <div className="act-stage" aria-hidden="true">
+          {services.map(g => (
+            <div className="act-title" key={g.g}>
+              <strong>{g.g}<em>.</em></strong>
+              <span>{g.k}</span>
+            </div>
+          ))}
+        </div>
+        <nav aria-label="Service sections" className="act-nav">
+          {services.map((g, i) => (
+            <a key={g.g} href={`#${groupId(g.g)}`} aria-label={g.g} title={g.g}>
+              {String(i + 1).padStart(2, "0")}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div className="act-flow">
+        {services.map(g => (
+          <article className="act-panel" key={g.g} id={groupId(g.g)}>
+            <Heading className="act-heading">{g.g}</Heading>
+            <p className="act-intro">{g.intro}</p>
+            <ul className="act-list">
+              {g.items.map(item => {
+                const id = groupId(item.name);
+                return (
+                  <li key={id} id={detailed ? id : undefined}>
+                    {detailed ? (
+                      <>
+                        <h3>{item.name}</h3>
+                        <p>{item.text}</p>
+                        <Link className="link-arrow" href={`/contact?service=${encodeURIComponent(item.name)}`} aria-label={`Ask about ${item.name}`}>
+                          <span className="u">Ask about this</span><Icon name="ne" />
+                        </Link>
+                      </>
+                    ) : (
+                      <Link href={`/services#${id}`}>
+                        <Icon name={item.icon} /><span>{item.name}</span><Icon name="ne" />
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
             <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
             <GroupWork slugs={g.work} />
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
@@ -286,9 +321,9 @@ export function Cta({ alt }: { alt?: boolean }) {
           <div className="rv">
             <span className="eyebrow">Get in touch</span>
             <h2 className="d-lg">
-              Ready to <em>elevate</em> your brand?
+              What are you <em>planning?</em>
             </h2>
-            <p className="lead">Let’s build a tailored visual strategy and premium cinematic assets designed to accelerate your growth.</p>
+            <p className="lead">Tell us what you want to achieve and when. We’ll come back with a scope, a timeline and a quote.</p>
             <div className="hero-actions">
               <Link className="btn btn-primary btn-xl glow magnetic" href="/contact">
                 Start a project <Icon name="arrow" />

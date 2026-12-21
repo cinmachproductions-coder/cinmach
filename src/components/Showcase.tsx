@@ -1,68 +1,57 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { cases, homeShowcase, shotRatio } from "@/content/site";
+import { cases, site } from "@/content/site";
+import { Reel } from "./Reel";
 import { Icon } from "./Icon";
 
-/**
- * Home selected work: each featured project gets its own composition (see `homeShowcase`),
- * with consistent details: number, title, industry, one line, and a link.
- * Frames keep each shot's own proportions, so nothing important is cropped.
- * Projects not featured are listed as links below.
- */
 export function Showcase() {
-  const featured = homeShowcase
-    .map((f) => ({ ...f, c: cases.find((x) => x.slug === f.slug) }))
-    .filter((f): f is typeof f & { c: NonNullable<typeof f.c> } => !!f.c);
-  const rest = cases.filter((c) => !homeShowcase.some((f) => f.slug === c.slug));
-
+  const feature = cases.find(c => c.slug === "benefit");
   return (
-    <div className="showcase">
-      {featured.map(({ c, layout, shots }, i) => {
-        const ratios = shots.map((n) => shotRatio(c, n));
-        const sum = ratios.reduce((a, b) => a + b, 0);
-        const sizes = (k: number) =>
-          layout === "wide" ? "(min-width:900px) 62vw, 100vw"
-          : layout === "tri" ? "(min-width:900px) 31vw, 100vw"
-          : layout === "offset" ? `(min-width:900px) ${k === 0 ? 52 : 42}vw, 100vw`
-          : `(min-width:900px) ${Math.round((ratios[k] / sum) * 100)}vw, 100vw`;
-        return (
-          <Link className={`ws ws-${layout}`} href={`/work/${c.slug}`} key={c.slug} data-cursor="View">
-            <div className="ws-meta rv">
-              <span className="n">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{c.name}</h3>
-                <span className="cat">{c.cat}</span>
-              </div>
-              <p>{c.short}</p>
-              <span className="link-arrow"><span className="u">View project</span><Icon name="ne" /></span>
+    <div className="wrap portfolio">
+      <section className="intro">
+        <div>
+          <span className="studio-label">Cinmach Productions · Bahrain</span>
+          <h1>
+            <span className="line"><span>Strategy.</span></span>{" "}
+            <span className="line"><span>Creative.</span></span>{" "}
+            <span className="line"><span><em>Growth.</em></span></span>
+          </h1>
+          <p>{site.heroLead}</p>
+          <div className="intro-actions">
+            <Link className="btn btn-primary" href="/contact">Start a project <Icon name="arrow" /></Link>
+            <a className="link-arrow" href="#projects">Selected work <Icon name="arrow" /></a>
+          </div>
+        </div>
+        <Reel />
+      </section>
+      <section id="projects" aria-labelledby="work-heading">
+        <div className="index-head">
+          <h2 id="work-heading">Selected work<em>.</em></h2>
+          <Link className="link-arrow" href="/work">All projects <Icon name="ne" /></Link>
+        </div>
+        {feature && (
+          <Link href={`/work/${feature.slug}`} className="cover-story">
+            <div className="cover-photo mask">
+              <Image src="/img/work/benefit-1.jpg" width={1350} height={1080} sizes="(min-width: 860px) 54vw, 100vw" alt="Benefit’s red arches at the exhibition" />
             </div>
-            <div className="ws-media">
-              {shots.map((n, k) => (
-                <span className="ws-img mask" key={n} style={{ "--r": ratios[k] } as CSSProperties}>
-                  <Image
-                    src={`/img/work/${c.slug}-${n}.jpg`}
-                    alt={c.shotAlts?.[n - 1] ? `${c.name}: ${c.shotAlts[n - 1]}` : `${c.name}: ${c.short}`}
-                    fill
-                    sizes={sizes(k)}
-                  />
-                </span>
-              ))}
+            <div className="cover-copy">
+              <span className="studio-label">01 / Featured project</span>
+              <h3>{feature.name}</h3>
+              <p>Inside Benefit’s exhibition stand, from its illuminated arches to the details visitors saw up close.</p>
+              <span className="timecode">Event photography / {feature.cat}</span>
+              <span className="link-arrow"><span className="u">View case study</span><Icon name="ne" /></span>
             </div>
           </Link>
-        );
-      })}
-      <div className="ws-more rv">
-        <span className="eyebrow">More work</span>
-        <div className="ws-more-links">
-          {rest.map((c) => (
-            <Link className="btn btn-secondary" href={`/work/${c.slug}`} key={c.slug}>
-              {c.name} <Icon name="ne" />
-            </Link>
-          ))}
-          <Link className="btn btn-primary" href="/work">View all work <Icon name="arrow" /></Link>
-        </div>
-      </div>
+        )}
+        {cases.filter(c => c !== feature).map((c,i) => (
+          <Link className="project-row" key={c.slug} href={`/work/${c.slug}`} prefetch={false}>
+            <span className="timecode" aria-hidden="true">{String(i+(feature ? 2 : 1)).padStart(2,"0")}</span>
+            <strong>{c.name}</strong>
+            <span className="project-cat">{c.cat}</span>
+            <Icon name="ne" />
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

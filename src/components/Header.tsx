@@ -3,93 +3,71 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { Icon } from "./Icon";
 
+const pages = [{ href: "/", label: "Home" }, ...nav];
+
 export function Header() {
   const pathname = usePathname();
+  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const close = () => dialog.current?.close();
+
+  useEffect(() => { close(); }, [pathname]);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    const desktop = window.matchMedia("(min-width: 960px)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("menu-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  function links(mobile: boolean) {
+    return pages.map(({ href, label }, i) => (
+      <Link key={href} href={href} onClick={mobile ? close : undefined}
+        aria-current={pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined}>
+        {mobile && <small aria-hidden="true">{String(i + 1).padStart(2, "0")}</small>}
+        {mobile ? label : <span className="roll"><span>{label}</span><span aria-hidden="true">{label}</span></span>}
+        {mobile && <Icon name="ne" />}
+      </Link>
+    ));
+  }
 
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const logo = (
+    <Link className="nav-logo" href="/" aria-label="Cinmach Productions — home" onClick={close}>
+      <Image src="/img/cinmach-logo-v2.png" alt="Cinmach Productions" width={758} height={178} priority sizes="172px" />
+    </Link>
+  );
 
   return (
     <>
       <header className="nav" id="nav">
         <div className="wrap">
-          <Link className="nav-logo" href="/" aria-label="Cinmach Productions — home">
-            <Image src="/img/cinmach-logo-v2.png" alt="Cinmach Productions" width={758} height={178} priority sizes="143px" />
+          {logo}
+          <nav className="nav-links" aria-label="Main">{links(false)}</nav>
+          <Link className="nav-cta" href="/contact#brief">
+            Start a project <span><Icon name="ne" /></span>
           </Link>
-          <ul className="nav-links">
-            {pathname !== "/" && (
-              <li>
-                <Link className="nav-home" href="/" aria-label="Home">
-                  <Icon name="home" />
-                </Link>
-              </li>
-            )}
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link className="btn btn-primary btn-sm nav-cta magnetic" href="/contact">
-            Start a project <Icon name="arrow" />
-          </Link>
-          <button
-            className="menu-btn"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobileMenu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span />
+          <button className="menu-btn" aria-expanded={open} aria-haspopup="dialog" aria-controls="mobileMenu"
+            onClick={() => { dialog.current?.showModal(); setOpen(true); }}>
+            Menu <span />
           </button>
         </div>
       </header>
-
-      <div className="mobile-menu" id="mobileMenu" aria-hidden={!open} inert={!open}>
-        <ul>
-          <li>
-            <Link className="big" href="/" onClick={() => setOpen(false)} aria-current={pathname === "/" ? "page" : undefined}>
-              Home<small>01</small>
-            </Link>
-          </li>
-          {nav.map((n, i) => (
-            <li key={n.href}>
-              <Link className="big" href={n.href} onClick={() => setOpen(false)} aria-current={isCurrent(n.href) ? "page" : undefined}>
-                {n.label}
-                <small>0{i + 2}</small>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link className="btn btn-primary btn-xl" href="/contact" onClick={() => setOpen(false)}>
-          Start a project
-        </Link>
-        <div className="mm-foot">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span className="tagline" style={{ marginTop: 12, fontSize: 11 }}>
-            {site.tagline}
-          </span>
+      <dialog ref={dialog} id="mobileMenu" aria-label="Site menu" onClose={() => setOpen(false)}>
+        <div className="menu-head">
+          {logo}
+          <button className="menu-btn" autoFocus onClick={close}>Close <span /></button>
         </div>
-      </div>
+        <div className="menu-panel">
+          <nav aria-label="Main">{links(true)}</nav>
+          <Link className="btn btn-primary btn-xl" href="/contact#brief" onClick={close}>
+            Start a project <Icon name="ne" />
+          </Link>
+          <a className="menu-email" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </dialog>
     </>
   );
 }
