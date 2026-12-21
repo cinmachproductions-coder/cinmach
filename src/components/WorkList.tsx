@@ -90,7 +90,7 @@ export function WorkList() {
             f === "all" || c.filter === f ? (
               <Link className="wc" href={`/work/${c.slug}`} key={c.slug} data-cursor="View">
                 <span className="wc-img mask" style={{ "--cover": c.ratios?.[0] ?? (c.landscape ? 1.25 : .8), aspectRatio: "var(--cover)" } as CSSProperties}>
-                  <Image src={`/img/work/${c.slug}-1.jpg`} alt="" fill sizes="(min-width:900px) 45vw, 100vw" />
+                  <Image src={`/img/work/${c.slug}-1.jpg`} alt={c.shotAlts?.[0] ?? c.name} fill sizes="(min-width:900px) 45vw, 100vw" />
                 </span>
                 <span className="wc-meta">
                   <span className="n">{String(i + 1).padStart(2, "0")}</span>

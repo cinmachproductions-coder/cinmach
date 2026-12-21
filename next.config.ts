@@ -4,7 +4,7 @@
 const moved: Record<string, string[]> = {
   "/services": [ "/brand-identity", "/branding", "/brand", "/brand-strategy", "/logo-design", "/graphic-design",
     "/web-design", "/website-design", "/web-development", "/digital-marketing", "/social-media",
-    "/social-media-marketing", "/content-creation", "/content", 
+    "/social-media-marketing", "/content-creation", "/content",
     "/production", "/marketing", "/creative", "/strategy", "/growth", "/what-we-do",
     "/content-production",
   ],
@@ -38,11 +38,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    const film = process.env.NEXT_PUBLIC_VIDEO_APPROVED === "true";
     return [
-      ...["/video-production", "/video-production-company-bahrain", "/videography"].map(source => ({
-        source, destination: film ? "/services/video-production-bahrain" : "/services", permanent: true,
-      })),
       {
         source: "/img/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

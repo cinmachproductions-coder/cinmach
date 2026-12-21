@@ -29,7 +29,7 @@ export default function ServicesPage() {
       <PageHead
         eyebrow="Our services"
         title={<>Creative and Marketing Services in <em>Bahrain.</em></>}
-        lead="Twelve services in three acts: strategy to plan it, creative to make it, growth to turn it into customers. Use one act or all three."
+        lead="Choose from twelve services across strategy, creative and growth. Bring us a specific brief or work with us from planning through production and campaign reporting."
         crumbs={[{ label: "Services" }]}
       />
       <section className="section tight-top">

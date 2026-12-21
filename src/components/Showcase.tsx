@@ -31,7 +31,7 @@ export function Showcase() {
           <Link className="link-arrow" href="/work">All projects <Icon name="ne" /></Link>
         </div>
         {feature && (
-          <Link href={`/work/${feature.slug}`} className="cover-story">
+          <Link href={`/work/${feature.slug}`} className="cover-story" data-cursor="View">
             <div className="cover-photo mask">
               <Image src="/img/work/benefit-1.jpg" width={1350} height={1080} sizes="(min-width: 860px) 54vw, 100vw" alt="Benefit’s red arches at the exhibition" />
             </div>
@@ -45,7 +45,7 @@ export function Showcase() {
           </Link>
         )}
         {cases.filter(c => c !== feature).map((c,i) => (
-          <Link className="project-row" key={c.slug} href={`/work/${c.slug}`} prefetch={false}>
+          <Link className="project-row" data-cursor="View" key={c.slug} href={`/work/${c.slug}`} prefetch={false}>
             <span className="timecode" aria-hidden="true">{String(i+(feature ? 2 : 1)).padStart(2,"0")}</span>
             <strong>{c.name}</strong>
             <span className="project-cat">{c.cat}</span>

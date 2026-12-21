@@ -23,7 +23,6 @@ export const site = {
   addressLine: "Hidd, Kingdom of Bahrain",
   /** Full office address for the footer, contact page, legal pages and llms.txt. */
   addressFull: "Office 2211, Building 2004, Road 1527, Hidd 0115, Muharraq Governorate, Kingdom of Bahrain",
-  bookingBadge: "Taking on select projects in 2027",
   instagram: "https://www.instagram.com/cinmachproductions.inc/",
   linkedin: "https://www.linkedin.com/in/cinmach-productions-05271a453/",
 };
@@ -166,13 +165,13 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     name: "Benefit",
     filter: "fintech",
     short: "Event coverage of Benefit’s exhibition presence — an event worth remembering.",
-    desc: "Event photography and visual documentation of Benefit’s exhibition presence — an event worth remembering, from the full stand to the finer details.",
+    desc: "Three views of Benefit’s exhibition stand take you from the illuminated entrance to the reception counter and visitor seating.",
     client: "Benefit",
     services: ["Event photography", "Visual documentation", "Post-production"],
     deliverables: ["Event photographs", "Edited event images", "Event highlights"],
     story: {
       challenge: "An exhibition stand lives for a few days. Benefit needed its presence captured properly, so the work kept paying off long after the event closed.",
-      approach: "We documented the full stand and the finer design details, then edited one consistent set that shows Benefit’s physical presence alongside its digital identity.",
+      approach: "We used a wide view to show how the arches frame the entrance. Closer angles pick up the same curves in the counter and the red wall panels.",
       outcome: "A finished library of event photographs and highlights, ready to use across Benefit’s channels well after the doors closed.",
     },
     shotAlts: [
@@ -194,7 +193,7 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     name: "Golf Event Photography",
     filter: "sports",
     short: "A photo series from a golf event, from the course to the tee markers and players.",
-    desc: "A photo series from a golf event: the course and its mountain backdrop, the carts, the tee markers, the players and a coffee truck.",
+    desc: "Eight photographs pair players mid-swing with the details around the course, from branded tee markers to a coffee truck beside the fairway.",
     services: ["Event photography"],
     deliverables: ["Event photography series"],
     shots: 8,
@@ -223,7 +222,7 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     name: "Real Estate Photography",
     filter: "realestate",
     short: "A cinematic interior series on materials, natural light and living spaces.",
-    desc: "A cinematic interior photography series highlighting the property’s materials, natural light, and living spaces.",
+    desc: "Seven photographs move from two wide views of the living area through three bedrooms to a close study of the bathroom vanity.",
     services: ["Property photography"],
     deliverables: ["Interior photography series"],
     shots: 7,
@@ -258,13 +257,13 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     name: "EZ Burgers",
     filter: "food",
     short: "A visual content system built around appetite, energy, and brand recognition.",
-    desc: "A visual content system built around appetite, energy, and brand recognition. Real ingredients. Bigger cravings.",
+    desc: "A six-piece series brings the menu, the customer and the takeaway bag into one red and white campaign for EZ Burgers.",
     client: "EZ Burgers",
     services: ["Food photography", "Graphic design", "Creative direction", "Photo editing"],
     deliverables: ["Product photography", "Social media designs", "Promotional graphics", "Product visuals"],
     story: {
       challenge: "In a crowded food market, a burger has to be wanted before it’s tasted. EZ Burgers needed visuals that sell the craving and look unmistakably theirs.",
-      approach: "We shot real ingredients for appetite and energy, then built a consistent design language for social and promotional graphics around the brand.",
+      approach: "We photographed the ingredients and used an exploded view to show each layer. Overhead shots and close crops share the same bold lettering and red palette.",
       outcome: "A ready-to-post content system: product photography, social designs and promotional graphics that read as one brand.",
     },
     shotAlts: [
@@ -282,13 +281,13 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     name: "Birkenstock",
     filter: "fashion",
     short: "A visual content series showcasing timeless design and everyday comfort.",
-    desc: "A visual content series crafted to showcase timeless design, everyday comfort, and a more conscious way of living.",
+    desc: "Three footwear designs pair neutral backgrounds with distinct views of the product, from an oversized clog to sandals resting on driftwood.",
     client: "Birkenstock",
     services: ["Graphic design", "Creative direction", "Visual composition"],
     deliverables: ["Product visuals", "Promotional graphics", "Social media designs"],
     story: {
       challenge: "Birkenstock’s design is timeless. The content around it has to feel the same, while staying fresh enough to stop a scrolling feed.",
-      approach: "Creative direction and careful visual composition put the product, its comfort and a more conscious way of living at the centre of every frame.",
+      approach: "We used a change of scale to draw attention to the buckle and sole. A second layout pairs two views of the navy clog so the shape is clear from above and in profile.",
       outcome: "A series of product visuals, promotional graphics and social designs that carry Birkenstock’s values in a consistent look.",
     },
     shotAlts: [
@@ -372,9 +371,9 @@ export const services: ServiceGroup[] = [
 ];
 
 export const steps = [
-  { n: "01", title: "Plan before you create.", text: "What has to happen for the business. What to say, where to say it, and what’s already working.", tag: "Strategy" },
-  { n: "02", title: "Make people stop and remember.", text: "The idea people remember, made with intent. Photo, film, creators, events and activations.", tag: "Creative" },
-  { n: "03", title: "Turn views into sales.", text: "Results tracked, leads first. A monthly report, a call, a short list of changes, and the next round sharper.", tag: "Growth" },
+  { n: "01", tag: "Scope", title: "Define the brief.", text: "Share your goals, budget and dates. We agree on the work, the cost and who signs off." },
+  { n: "02", tag: "Production", title: "Shape the work.", text: "We create the first cut or design. You review it with your team and we refine the details." },
+  { n: "03", tag: "Delivery", title: "Go live.", text: "You get the final files for each channel. For campaigns we manage, we review the results together." },
 ];
 
 /** Sectors we have real client work in (see clients and cases) */

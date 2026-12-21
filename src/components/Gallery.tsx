@@ -55,7 +55,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
 
   const shot = (n: number, sizes: string, style?: CSSProperties) => (
     <figure className="rv" key={n} style={style}>
-      <button type="button" className="shot" onClick={() => open(n)} aria-label={`View ${alt(n)} full size`} data-cursor="View">
+      <button type="button" className="shot" onClick={() => open(n)} aria-label={`View ${alt(n)} full size`} data-cursor="Zoom">
         <Image src={src(n)} alt={alt(n)} fill sizes={sizes} priority={n === 0} />
       </button>
     </figure>

@@ -1,8 +1,7 @@
-import { ClientMarquee, Cta, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
+import { ClientMarquee, Cta, Process, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
 
-import { Process } from "@/components/Blocks";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(

@@ -12,7 +12,11 @@ type Gtag = (cmd: "event", name: string, params?: Record<string, unknown>) => vo
 /** Send a GA4 event. No-op when GA isn't configured or is blocked. */
 export function track(name: string, params?: Record<string, unknown>) {
   if (!GA || readConsent() !== "granted") return;
-  (window as unknown as { gtag?: Gtag }).gtag?.("event", name, params);
+  try {
+    (window as unknown as { gtag?: Gtag }).gtag?.("event", name, params);
+  } catch {
+    // A blocked analytics script must never change the outcome of an enquiry.
+  }
 }
 
 /**

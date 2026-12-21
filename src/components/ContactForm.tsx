@@ -41,7 +41,7 @@ export function ContactForm({ directDelivery }: { directDelivery: boolean }) {
   const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("service");
-    const options = [...services.flatMap(group => group.items), ...landings.map(page => ({ name: page.metaTitle })), ...landings.flatMap(page => page.rows)];
+    const options = [...services.flatMap(group => group.items), ...landings.map(page => ({ name: page.metaTitle }))];
     const match = options.find(item => item.name === query);
     if (match) setSelected(match.name);
   }, []);

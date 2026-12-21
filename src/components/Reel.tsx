@@ -47,6 +47,10 @@ export function Reel() {
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
         />
+        {!failed && (
+          <button type="button" className="film-surface" tabIndex={-1} onClick={toggle}
+            data-cursor={playing ? "Pause" : "Play"} aria-label={playing ? "Pause film" : "Play film"} />
+        )}
       </div>
       {!failed && (
         <input className="film-scrub" type="range" aria-label="Studio film position" min={0} max={24} step={0.1}

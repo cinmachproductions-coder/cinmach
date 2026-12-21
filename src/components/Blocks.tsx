@@ -208,24 +208,22 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
 export function Process() {
   return (
     <div className="process">
-      <div className="process-head rv">
-        <div>
-          <span className="eyebrow">Our process</span>
-          <h2 className="d-lg">One plot. Three acts.</h2>
-        </div>
-        <p className="lead">You don’t need twelve agencies. You need three jobs done well: strategy, creative and growth.</p>
-      </div>
-      <div className="process-track" aria-hidden="true"><span /></div>
-      <div className="steps">
-        {steps.map((s, i) => (
-          <article className={`step rv${["", " dark", " red"][i]}`} key={s.n}>
-            <span className="n">{s.n}</span>
-            <span className="badge caps">{s.tag}</span>
-            <h3 className="h3">{s.title}</h3>
-            <p>{s.text}</p>
-          </article>
+      <header className="process-head rv">
+        <span className="eyebrow">Our process</span>
+        <h2>From brief to delivery<em>.</em></h2>
+      </header>
+      <ol className="timeline" role="list">
+        {steps.map(step => (
+          <li key={step.n}>
+            <span className="timeline-rail" aria-hidden="true"><i /></span>
+            <div className="timeline-copy">
+              <span className="timeline-label"><b>{step.n}</b>{step.tag}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
@@ -237,12 +235,12 @@ export function PointOfView({ alt }: { alt?: boolean }) {
         <div className="pov">
           <div className="rv">
             <span className="eyebrow">Point of view</span>
-            <h2 className="d-lg">Growth is the plot.</h2>
-            <span className="tagline">Creative is the camera</span>
+            <h2 className="d-lg">How we work together.</h2>
+            <span className="tagline">Hidd, Bahrain</span>
           </div>
           <div className="pov-copy rv">
-            <p>We were built on a simple conviction: businesses deserve content that brings in customers — not merely content that collects compliments.</p>
-            <p>That means every frame, identity decision, hook, edit, and campaign has a job. Attention is useful. Demand is better.</p>
+            <p>Our strategy, production and digital teams work from the same brief. For a launch, that means planning the campaign message, the shoot and the landing page together.</p>
+            <p>Already have a marketing team? We can take on a specific part of the job, from photographing a product range to editing a set of short films.</p>
             <div className="sig">
               <span className="tagline">More than content</span>
               <span className="tagline">A higher standard</span>

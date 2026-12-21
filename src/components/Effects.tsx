@@ -1,10 +1,14 @@
 "use client";
 
+import { StudioMotion } from "./StudioMotion";
+import { useDialSound } from "./useDialSound";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 export function Effects() {
   const pathname = usePathname();
+  const { enabled, toggle, tick } = useDialSound();
+  const dial = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const toTop = useRef<HTMLButtonElement>(null);
 
@@ -119,8 +123,31 @@ export function Effects() {
       pin.style.setProperty("--read", String(progress));
     };
 
+    const timeline = main.querySelector<HTMLElement>(".timeline");
+    const stages = Array.from(main.querySelectorAll<HTMLElement>(".timeline-rail"));
+    const vertical = window.matchMedia("(max-width: 759px)");
+    const syncTimeline = (vh: number) => {
+      if (!timeline || reduce) return;
+      const { top } = timeline.getBoundingClientRect();
+      // On phones the fill follows the actual height of each text block.
+      const portions = vertical.matches
+        ? stages.map(rail => {
+            const box = rail.getBoundingClientRect();
+            return (vh * 0.56 - box.top) / box.height;
+          })
+        : stages.map((_, i) => ((vh * 0.84 - top) / (vh * 0.56)) * stages.length - i);
+      stages.forEach((rail, i) => {
+        const amount = portions[i];
+        rail.style.setProperty("--fill", String(Math.max(0, Math.min(1, amount))));
+        rail.parentElement?.classList.toggle("upcoming", amount < 0);
+        rail.parentElement?.classList.toggle("current", amount >= 0 && amount < 1);
+      });
+    };
+
+    let detent: number | undefined;
     const onScroll = () => {
       syncActs();
+      syncTimeline(window.innerHeight);
       const y = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const vh = window.innerHeight;
@@ -128,6 +155,14 @@ export function Effects() {
         nav.classList.toggle("scrolled", y > 24);
       }
       toTop.current?.classList.toggle("on", y > vh);
+      // A quarter turn per 360px of actual page travel, including reverse scrolling.
+      if (dial.current && !reduce) {
+        const angle = Math.max(0, Math.min(h, y)) / 4;
+        dial.current.style.transform = `rotateX(${angle}deg)`;
+        const next = Math.round(angle / 9);
+        if (detent !== undefined && next !== detent && dial.current.getClientRects().length) tick();
+        detent = next;
+      }
       if (progress.current) progress.current.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
       if (statement) {
         const r = statement.getBoundingClientRect();
@@ -152,14 +187,15 @@ export function Effects() {
     };
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
-    if (acts) {
-      acts.classList.add("enhanced");
+    if (acts || timeline) {
+      acts?.classList.add("enhanced");
       const observer = new ResizeObserver(queue);
-      observer.observe(acts);
+      if (acts) observer.observe(acts);
+      if (timeline) observer.observe(timeline);
       observer.observe(main);
       cleanups.push(() => {
         observer.disconnect();
-        acts.classList.remove("enhanced");
+        acts?.classList.remove("enhanced");
       });
     }
     onScroll();
@@ -169,10 +205,27 @@ export function Effects() {
     });
 
     return () => cleanups.forEach((f) => f());
-  }, [pathname]);
+  }, [pathname, tick]);
 
   return (
     <>
+      <StudioMotion />
+      <div className="camera-dial">
+        <button type="button" className="dial-audio" onClick={toggle} aria-pressed={enabled}
+          aria-label="Camera wheel sound" title={enabled ? "Mute wheel sound" : "Enable wheel sound"}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 8h3l4-4v12l-4-4H2z" />
+            <path d={enabled ? "M12 7q3 3 0 6M15 4q5 6 0 12" : "m13 8 4 4m0-4-4 4"} />
+          </svg>
+        </button>
+        <div className="dial-window">
+          <div className="dial-drum" ref={dial}>
+            {Array.from({ length: 40 }, (_, i) => (
+              <i key={i} style={{ transform: `rotateX(${i * 9}deg) translateZ(52px)` }} />
+            ))}
+          </div>
+        </div>
+      </div>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <button
         type="button"
