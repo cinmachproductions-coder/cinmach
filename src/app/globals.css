@@ -907,6 +907,23 @@ img{height:auto}
   .acts-studio.enhanced .act-intro{font-size:clamp(18px,3vw,22px);line-height:1.42;color:var(--ink-secondary)}
   .camera-dial.reading-acts{visibility:hidden}
 }
+@media screen and (max-width:859px) and (prefers-reduced-motion:no-preference){
+  .acts-studio.sliding::after{content:"";display:block;height:var(--travel-y,0px)}
+  .acts-studio.sliding .act-flow{
+    position:sticky;top:calc(var(--pin) + var(--bar-height));
+    height:calc(100svh - var(--pin) - var(--bar-height));
+    display:flex;align-items:flex-start;gap:24px;overflow:clip;
+  }
+  .acts-studio.sliding .act-flow .act-panel{
+    flex:0 0 100%;min-width:0;gap:clamp(16px,2.5svh,24px);
+    padding-block:clamp(16px,3svh,28px) 28px;
+    transform:translate3d(var(--slide-x,0px),var(--slide-y,0px),0);
+  }
+  .acts-studio.sliding .act-flow.settling .act-panel{transition:transform .28s var(--ease)}
+  .acts-studio.sliding .act-panel+.act-panel .act-heading{clip-path:inset(50%);height:1px;width:1px;inset:0}
+  .acts-studio.sliding .act-list li>a{padding-block:clamp(12px,1.8svh,18px)}
+  .acts-studio.sliding .act-panel a:focus-visible{outline-offset:-2px}
+}
 @media(max-width:859px) and (max-height:580px){
   .acts-studio{--bar-height:104px}
   .acts-studio .act-title span{display:none}
