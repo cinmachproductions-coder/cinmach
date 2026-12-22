@@ -80,7 +80,7 @@ export function Reel() {
           <source src="/video/audience-1080.mp4" type="video/mp4" />
         </video>
         {!failed && (
-          <button type="button" className="film-surface" tabIndex={-1} onClick={toggle}
+          <button type="button" className="film-surface" onClick={toggle}
             data-cursor={playing ? "Pause" : "Play"} aria-label={playing ? "Pause film" : "Play film"} />
         )}
       </div>
@@ -97,17 +97,6 @@ export function Reel() {
       )}
       <figcaption>
         <Link className="link-arrow" href="/services">Explore all 12 services <span aria-hidden="true">↗</span></Link>
-        {!failed && <span className="film-time timecode" aria-hidden="true">00:{String(Math.floor(seconds)).padStart(2,"0")} / 00:24</span>}
-        {!failed && (
-          <button type="button" className="film-toggle" onClick={toggle} aria-label={playing ? "Pause studio film" : "Play studio film"}>
-            {playing ? (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-            ) : (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
-            )}
-            <span aria-hidden="true">{playing ? "Pause" : "Play"}</span>
-          </button>
-        )}
       </figcaption>
     </figure>
   );

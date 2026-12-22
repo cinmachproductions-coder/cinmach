@@ -194,6 +194,34 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     ],
   },
   {
+    // Add `story` or `results` once the client's brief is confirmed.
+    slug: "qayrum",
+    name: "QAYRUM",
+    filter: "fragrance",
+    short: "A perfume bottle designed in glass and brushed metal, then built as an interactive 3D model.",
+    desc: "We designed the QAYRUM bottle, from the engraved metal wrap to the thick glass base. Then we built it in 3D, so you can turn it and lift the cap.",
+    client: "QAYRUM",
+    services: ["Bottle design", "3D product visualisation"],
+    deliverables: ["Bottle design", "Design sheets", "Interactive 3D bottle"],
+    model: "/img/work/qayrum_bottle.glb",
+    gallery: "justified",
+    // The live bottle on its own, then the two design sheets side by side.
+    rows: [1, 2],
+    ratios: [16 / 9, 1536 / 1024, 1230 / 1278],
+    shotCaptions: [
+      "The bottle in 3D. Move your cursor across it, or drag it on a phone.",
+      "Design sheet: details, parts, dimensions and colours",
+      "The bottle from six angles"
+    ],
+    shotAlts: [
+      "QAYRUM eau de parfum bottle with amber perfume, a brushed metal wrap and a round metal cap, on a warm grey background",
+      "Design sheet for the QAYRUM bottle with close-ups of the engraved pattern and sprayer, labelled parts, a dimension drawing and three colour variants",
+      "Six views of the QAYRUM bottle: front, back, left, right, rear three-quarter and front three-quarter"
+    ],
+    shots: 3,
+    cta: "Want your product designed and shown in 3D? Let’s talk.",
+  },
+  {
     // Client, organiser, location, date and results are not confirmed, so none are stated.
     // The tee markers and signage in the photos are described in the alt text only.
     slug: "golf-event-photography",
@@ -327,34 +355,6 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     ],
     shots: 3,
   },
-  {
-    // Add `story` or `results` once the client's brief is confirmed.
-    slug: "qayrum",
-    name: "QAYRUM",
-    filter: "fragrance",
-    short: "A perfume bottle designed in glass and brushed metal, then built as an interactive 3D model.",
-    desc: "We designed the QAYRUM bottle, from the engraved metal wrap to the thick glass base. Then we built it in 3D, so you can turn it and lift the cap.",
-    client: "QAYRUM",
-    services: ["Bottle design", "3D product visualisation"],
-    deliverables: ["Bottle design", "Design sheets", "Interactive 3D bottle"],
-    model: "/img/work/qayrum_bottle.glb",
-    gallery: "justified",
-    // The live bottle on its own, then the two design sheets side by side.
-    rows: [1, 2],
-    ratios: [16 / 9, 1536 / 1024, 1230 / 1278],
-    shotCaptions: [
-      "The bottle in 3D. Move your cursor across it, or drag it on a phone.",
-      "Design sheet: details, parts, dimensions and colours",
-      "The bottle from six angles"
-    ],
-    shotAlts: [
-      "QAYRUM eau de parfum bottle with amber perfume, a brushed metal wrap and a round metal cap, on a warm grey background",
-      "Design sheet for the QAYRUM bottle with close-ups of the engraved pattern and sprayer, labelled parts, a dimension drawing and three colour variants",
-      "Six views of the QAYRUM bottle: front, back, left, right, rear three-quarter and front three-quarter"
-    ],
-    shots: 3,
-    cta: "Want your product designed and shown in 3D? Let’s talk.",
-  },
 ];
 
 export const cases: CaseStudy[] = caseData.map((c) => ({ ...c, cat: categories[c.filter] }));
@@ -443,10 +443,12 @@ export const faq = [
     a: "Our portfolio includes food campaigns, footwear design work, financial services exhibitions, sport and interiors.",
   },
   {
+    homepage: true,
     q: "Do you only produce content?",
     a: "No. We cover the whole journey: strategy, creative and growth. We can run a campaign end to end, or plug into your marketing team for the part you need.",
   },
   {
+    homepage: true,
     q: "How does a project start?",
     a: "Five steps. You send a message — a rough idea is enough. A 20-minute call covers four questions: the goal, who it’s for, the dates, and a budget range. You get a one-page written scope, then a clear quote. Nothing starts until you say yes.",
   },
@@ -455,18 +457,22 @@ export const faq = [
     a: "Yes. See our photography of Benefit’s exhibition stand. Ask separately about event planning, management or video coverage.",
   },
   {
+    homepage: true,
     q: "What do we receive at the end?",
     a: "For a shoot, we agree the number of edited images or cuts and the formats you need. For managed campaigns, we also agree what to measure and when to report it.",
   },
   {
+    homepage: true,
     q: "How much does a project cost?",
     a: "It depends on scope: a single product shoot and a full campaign are very different jobs. Share your goals, deliverables and timing in the brief and we’ll come back with a clear, itemised quote.",
   },
   {
+    homepage: true,
     q: "How long does a project take?",
     a: "Smaller shoots can move in days; campaigns with strategy, production and rollout take a few weeks. We agree the timeline with you before work starts, and plan backwards from your launch date.",
   },
   {
+    homepage: true,
     q: "Do you work on monthly retainers?",
     a: "Yes. Alongside one-off projects, we run ongoing content and growth retainers for brands that need a steady flow of assets and someone watching performance.",
   },

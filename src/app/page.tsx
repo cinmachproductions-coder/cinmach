@@ -1,6 +1,7 @@
 import { ClientMarquee, Cta, Process, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
+import { faq } from "@/content/site";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -16,12 +17,11 @@ export default function Home() {
       <Showcase />
       <ClientMarquee label="Trusted by brands across industries" />
 
-      <section className="section">
+      <section className="section home-services" id="what-we-do">
         <div className="wrap">
           <SectionHead
             eyebrow="What we do"
-            title={<>Twelve services. <em>One team.</em></>}
-            lead="Choose a single service or work with us from the first brief through to launch and reporting."
+            title={<><span className="service-count">12</span>{" "}<span>Services. <em>One team.</em></span></>}
             link={["/services", "Explore services"]}
           />
           <ServicesIndex />
@@ -30,7 +30,9 @@ export default function Home() {
 
       <Testimonial />
       <section className="section"><div className="wrap"><Process /></div></section>
-      <section className="section bg-alt"><div className="wrap"><Faq /></div></section>
+      <section className="section bg-alt" id="faq">
+        <div className="wrap"><Faq items={faq.filter(item => item.homepage)} /></div>
+      </section>
       <Cta />
     </div>
   );

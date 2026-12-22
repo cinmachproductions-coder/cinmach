@@ -6,8 +6,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { cases, workFilters } from "@/content/site";
 
 import { Icon } from "./Icon";
+import { IndustryIcon } from "./IndustryIcon";
 
 const keys = new Set<string>(workFilters.map((x) => x.key));
+const industries = workFilters.filter(x => x.key !== "all").sort((a, b) => a.label.localeCompare(b.label, "en"));
 
 /**
  * Work index: filterable, staggered two-column portfolio of large covers.
@@ -47,15 +49,16 @@ export function WorkList() {
     <>
       <div className="work-tools">
       <div className="filters" role="group" aria-label="Filter work by industry">
-        {workFilters.map((x) => {
-          const n = x.key === "all" ? cases.length : cases.filter((c) => c.filter === x.key).length;
-          return (
-            <button key={x.key} type="button" className="filter" aria-pressed={f === x.key} onClick={() => choose(x.key)}>
-              {x.label}{x.key === "all" && <small>{n}</small>}
-            </button>
-          );
-        })}
+        {industries.map(({ key, label }) => (
+          <button key={key} type="button" className="filter" aria-pressed={f === key} onClick={() => choose(f === key ? "all" : key)}>
+            {key !== "all" && <IndustryIcon category={key} />}
+            <span>{label}</span>
+          </button>
+        ))}
       </div>
+      <button className="work-reset" type="button" aria-pressed={f === "all"} onClick={() => choose("all")}>
+        All work <small>{cases.length}</small>
+      </button>
       <div className="layout-switch" role="group" aria-label="Portfolio layout">
         <button type="button" aria-pressed={!index} onClick={() => changeLayout(false)}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z" /></svg>Gallery

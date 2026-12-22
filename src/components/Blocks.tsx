@@ -154,9 +154,8 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
     <div className={detailed ? "acts" : "acts acts-studio"}>
       <div className="act-pin">
         <div className="act-stage" aria-hidden="true">
-          {services.map((g, i) => (
+          {services.map(g => (
             <div className="act-title" key={g.g}>
-              {!detailed && <small className="act-index">0{i + 1} / 03</small>}
               <strong>{g.g}<em>.</em></strong>
               <span>{g.k}</span>
             </div>
@@ -174,11 +173,24 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
       <div className="act-flow">
         {services.map((g, i) => (
           <article className="act-panel" key={g.g} id={groupId(g.g)}>
-            <Heading className="act-heading">
-              {!detailed && i > 0 && <span className="act-next" aria-hidden="true">Next</span>}
-              {g.g}
+            <Heading className={detailed ? "act-heading" : "act-heading chapter-head"}>
+              {detailed ? g.g : (
+                <span>
+                  <small aria-hidden="true">0{i + 1} / 03</small>
+                  {g.g}<em aria-hidden="true">.</em>
+                  <span className="chapter-note">{g.k}</span>
+                </span>
+              )}
             </Heading>
-            <p className="act-intro">{g.intro}</p>
+            <p className="act-intro">
+              {!detailed && g.g === "Creative" ? (
+                <>
+                  We bring brands to life through <Link href="/services/photography-bahrain">commercial photography</Link>,{" "}
+                  <Link href="/services/event-photography-bahrain">event photography</Link>, film and{" "}
+                  <Link href="/services/social-media-content-bahrain">social content</Link>.
+                </>
+              ) : g.intro}
+            </p>
             <ul className="act-list">
               {g.items.map(item => {
                 const id = groupId(item.name);

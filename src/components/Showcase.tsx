@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cases, site } from "@/content/site";
+import { IndustryIcon } from "./IndustryIcon";
 import { Reel } from "./Reel";
 import { Icon } from "./Icon";
 
 export function Showcase() {
   const feature = cases.find(c => c.slug === "benefit");
+  const byIndustry = cases
+    .filter(c => c !== feature)
+    .sort((a, b) => a.cat.localeCompare(b.cat, "en"));
   return (
     <div className="wrap portfolio">
       <section className="intro">
@@ -44,23 +48,20 @@ export function Showcase() {
             </div>
           </Link>
         )}
-        {cases.filter(c => c !== feature).map((c,i) => (
-          <Link className="project-row" data-cursor="View" key={c.slug} href={`/work/${c.slug}`} prefetch={false}>
-            <span className="timecode" aria-hidden="true">{String(i+(feature ? 2 : 1)).padStart(2,"0")}</span>
-            <strong>{c.name}</strong>
-            <span className="project-cat">{c.cat}</span>
-            <Icon name="ne" />
-          </Link>
-        ))}
+        <h3 className="studio-label industry-heading">Work by industry</h3>
+        <div className="industry-grid">
+          {byIndustry.map(c => (
+            <Link className="industry-card" data-cursor="View" key={c.slug} href={`/work/${c.slug}`} prefetch={false}>
+              <span className="industry-symbols" aria-hidden="true">
+                <IndustryIcon category={c.filter} />
+                <Icon name="ne" />
+              </span>
+              <strong>{c.cat}</strong>
+              <span className="project-name">{c.name}</span>
+            </Link>
+          ))}
+        </div>
       </section>
-      <details className="service-guides">
-        <summary>Photography and social content <Icon name="plus" /></summary>
-        <nav className="paths" aria-label="Explore services">
-          <Link href="/services/photography-bahrain"><strong>Commercial photography <Icon name="ne" /></strong>Plan product, food and interior shoots around where your images will appear.</Link>
-          <Link href="/services/event-photography-bahrain"><strong>Event photography <Icon name="ne" /></strong>Capture the people, setting and key moments of your exhibition or launch.</Link>
-          <Link href="/services/social-media-content-bahrain"><strong>Social content <Icon name="ne" /></strong>Build a monthly mix of photography, design and creator content for your channels.</Link>
-        </nav>
-      </details>
     </div>
   );
 }

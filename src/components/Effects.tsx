@@ -4,6 +4,11 @@ import { StudioMotion } from "./StudioMotion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+function assemblyPose(stage: number, read: number) {
+  const frame = Math.round(stage === 0 ? 30 * read : stage === 1 ? 30 + 39 * read : 69 + 10 * Math.min(1, read * 3));
+  return `${(frame % 10) * 100 / 9}% ${Math.floor(frame / 10) * 100 / 7}%`;
+}
+
 export function Effects() {
   const pathname = usePathname();
   const dial = useRef<HTMLDivElement>(null);
@@ -91,7 +96,9 @@ export function Effects() {
     const pin = acts?.querySelector<HTMLElement>(".act-pin");
     const sculpture = pin?.querySelector<HTMLElement>(".act-sculpture");
     const stackedStudio = sculpture && matchMedia("(max-width: 859px)");
-    let lastPose = -1;
+    let lastPose = "";
+    const chapterHeads = Array.from(main.querySelectorAll<HTMLElement>(".chapter-head"));
+    const previous = chapterHeads.map(() => -1);
     const wheel = dial.current?.closest(".camera-dial");
     if (sculpture && "IntersectionObserver" in window) {
       const near = new IntersectionObserver(entries => {
@@ -103,11 +110,6 @@ export function Effects() {
       cleanups.push(() => near.disconnect());
     }
     const panels = Array.from(main.querySelectorAll<HTMLElement>(".act-panel"));
-    const flow = acts?.querySelector<HTMLElement>(".act-flow");
-    const motion = matchMedia("screen and (max-width: 859px) and (prefers-reduced-motion: no-preference)");
-    let slides: { start: number; overflow: number; exit: number }[] = [];
-    let stride = 0, transition = 0, lastShift = -1;
-    let settledAt = -Infinity, settledIndex = 0;
     const titles = pin?.querySelectorAll<HTMLElement>(".act-title");
     const jumps = pin?.querySelectorAll("a");
     const timeline = main.querySelector<HTMLElement>(".timeline");
@@ -122,45 +124,16 @@ export function Effects() {
 
     const measure = (y: number) => {
       vh = window.innerHeight;
-      if (pin) {
-        const sliding = !!sculpture && motion.matches;
-        acts?.classList.toggle("sliding", sliding);
-        pinHeight = pin.offsetHeight;
-        const top = parseFloat(getComputedStyle(pin).top);
-        slides = [];
-        lastShift = -1;
-        settledAt = -Infinity;
-        if (sliding && flow && acts) {
-          // Reserve vertical travel for reading each panel and sliding to its neighbour.
-          // Taller panels reveal their last links before moving sideways.
-          const start = acts.getBoundingClientRect().top + y + acts.clientTop - top;
-          const height = flow.clientHeight;
-          stride = flow.clientWidth + parseFloat(getComputedStyle(flow).columnGap);
-          transition = Math.min(540, Math.max(300, stride * .83));
-          const pause = Math.min(160, height * .24);
-          let cursor = start;
-          slides = panels.map((panel, i) => {
-            const overflow = Math.max(0, panel.offsetHeight - height);
-            const slide = { start: cursor, overflow, exit: cursor + overflow + pause };
-            cursor = slide.exit + (i === panels.length - 1 ? 0 : transition);
-            return slide;
-          });
-          acts.style.setProperty("--travel-y", (cursor - start) + "px");
-          threshold = 0;
-          positions = slides.map((slide, i) => {
-            const entry = i ? slide.start - transition / 2 : start;
-            const end = i === slides.length - 1 ? cursor : slide.exit + transition / 2;
-            return { top: entry, height: end - entry };
-          });
-        } else {
-          threshold = top + (stackedStudio?.matches ? pinHeight + 8 : Math.min(pinHeight, 120) + 12);
-          positions = panels.map(panel => {
-            const box = panel.getBoundingClientRect();
-            return { top: box.top + y, height: box.height };
-          });
-        }
-      }
       limit = Math.max(0, document.documentElement.scrollHeight - vh);
+      if (pin) {
+        const header = stackedStudio?.matches ? chapterHeads[0] : pin;
+        pinHeight = header.offsetHeight;
+        threshold = parseFloat(getComputedStyle(header).top) + (stackedStudio?.matches ? 0 : Math.min(pinHeight, 120) + 12);
+        positions = panels.map(panel => {
+          const box = panel.getBoundingClientRect();
+          return { top: box.top + y, height: box.height };
+        });
+      }
       if (timeline && !reduce) {
         const start = timeline.getBoundingClientRect().top + y - vh * 0.84;
         const length = vh * 0.56 / stages.length;
@@ -185,25 +158,19 @@ export function Effects() {
         // Five teeth per repeating strip, one tooth per 36px scrolled.
         dial.current.style.transform = `translateY(${-(Math.min(limit, y) % 180) * 40 / 180}px)`;
       }
-      if (pin && positions.length && titles && jumps) {
-        if (slides.length && flow) {
-          let shift = 0;
-          slides.forEach(({ start, overflow, exit }, i) => {
-            const t = clamp((y - exit) / transition);
-            if (i < slides.length - 1) shift += t * t * (3 - 2 * t);
-            if (overflow || lastShift === -1) {
-              panels[i].style.setProperty("--slide-y", -Math.min(overflow, Math.max(0, y - start)) + "px");
-            }
-          });
-          // Blend back into scroll tracking after a pause, without moving the page.
-          const blend = clamp(Math.abs(y - settledAt) / 90);
-          shift = settledIndex * (1 - blend) + shift * blend;
-          if (shift !== lastShift) {
-            flow.classList.remove("settling");
-            flow.style.setProperty("--slide-x", -shift * stride + "px");
-            lastShift = shift;
-          }
-        }
+      if (stackedStudio?.matches && positions.length) {
+        // Each mobile heading sticks only within its own article. The browser
+        // handles the handoff, including reverse scrolling and fragment links.
+        const last = positions[positions.length - 1];
+        wheel?.classList.toggle("reading-acts", y + vh / 2 >= positions[0].top && y + vh / 2 < last.top + last.height);
+        chapterHeads.forEach((head, i) => {
+          const rect = positions[i];
+          const read = clamp((y + threshold - rect.top) / Math.max(1, rect.height - pinHeight));
+          if (read === previous[i]) return;
+          previous[i] = read;
+          head.style.setProperty("--read", String(read));
+        });
+      } else if (pin && positions.length && titles && jumps) {
         const at = y + threshold;
         let next = 0;
         while (next + 1 < positions.length && positions[next + 1].top <= at) next++;
@@ -220,15 +187,15 @@ export function Effects() {
         const last = positions[positions.length - 1];
         if (sculpture) {
           wheel?.classList.toggle("reading-acts", !!stackedStudio?.matches &&
-            y + vh / 2 >= positions[0].top - pinHeight && y + vh / 2 < last.top + last.height + (slides.length ? vh : 0));
+            y + vh / 2 >= positions[0].top - pinHeight && y + vh / 2 < last.top + last.height);
         }
-        const length = rect.height - (!slides.length && next === positions.length - 1 ? pinHeight : 0);
+        const length = rect.height - (next === positions.length - 1 ? pinHeight : 0);
         const read = clamp((at - rect.top) / Math.max(1, length));
         if (sculpture && !reduce) {
           // Ten columns by eight rows. Finish early in Growth so the mark holds.
-          const pose = Math.round(next === 0 ? 30 * read : next === 1 ? 30 + 39 * read : 69 + 10 * clamp(read * 3));
+          const pose = assemblyPose(next, read);
           if (pose !== lastPose) {
-            sculpture.style.setProperty("--pose", `${(pose % 10) * 100 / 9}% ${Math.floor(pose / 10) * 100 / 7}%`);
+            sculpture.style.setProperty("--pose", pose);
             lastPose = pose;
           }
         }
@@ -255,64 +222,17 @@ export function Effects() {
     };
     const resize = () => { dirty = true; queue(); };
     acts?.classList.add("enhanced");
-    const alignChapter = () => {
-      if (!stackedStudio?.matches) return;
-      const i = panels.findIndex(panel => location.hash === "#" + panel.id);
-      if (i < 0) return;
-      if (slides[i]) window.scrollTo({ top: slides[i].start, behavior: "instant" });
-      else panels[i].scrollIntoView({ behavior: "instant", block: "start" });
-    };
-    // Wait for the native gesture (including momentum) to finish. Only settle
-    // inside a transition, never while the visitor is reading a tall panel.
-    const settleChapter = () => {
-      if (!motion.matches || dirty) return;
-      const y = window.scrollY;
-      for (let i = 1; i < slides.length; i++) {
-        const left = slides[i - 1].exit;
-        const right = slides[i].start;
-        if (y <= left + 1 || y >= right - 1) continue;
-        settledAt = y;
-        settledIndex = y < (left + right) / 2 ? i - 1 : i;
-        lastShift = settledIndex;
-        flow?.classList.add("settling");
-        flow?.style.setProperty("--slide-x", -lastShift * stride + "px");
-        break;
-      }
-    };
-    const focusLink = (event: FocusEvent) => {
-      const link = event.target;
-      if (!slides.length || !(link instanceof HTMLElement) || !link.matches(":focus-visible")) return;
-      const i = panels.findIndex(panel => panel.contains(link));
-      if (i < 0 || !flow) return;
-      const box = link.getBoundingClientRect();
-      const view = flow.getBoundingClientRect();
-      const slide = slides[i];
-      const offset = box.bottom - panels[i].getBoundingClientRect().top - view.height + 12;
-      if (box.left < view.left || box.right > view.right || box.top < view.top || box.bottom > view.bottom) {
-        window.scrollTo({ top: slide.start + Math.max(0, Math.min(offset, slide.overflow)), behavior: "instant" });
-      }
-    };
     const observer = new ResizeObserver(resize);
     observer.observe(document.body);
     observer.observe(main);
     panels.forEach(panel => observer.observe(panel));
     if (pin) observer.observe(pin);
+    chapterHeads.forEach(head => observer.observe(head));
     if (timeline) observer.observe(timeline);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", resize);
-    motion.addEventListener("change", resize);
-    document.addEventListener("scrollend", settleChapter);
-    window.addEventListener("hashchange", alignChapter);
-    flow?.addEventListener("focusin", focusLink);
     render();
-    const align = requestAnimationFrame(alignChapter);
     cleanups.push(() => {
-      cancelAnimationFrame(align);
-      motion.removeEventListener("change", resize);
-      document.removeEventListener("scrollend", settleChapter);
-      window.removeEventListener("hashchange", alignChapter);
-      flow?.removeEventListener("focusin", focusLink);
-      acts?.classList.remove("sliding");
       observer.disconnect();
       wheel?.classList.remove("reading-acts");
       acts?.classList.remove("enhanced");

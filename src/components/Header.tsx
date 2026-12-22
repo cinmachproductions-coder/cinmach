@@ -11,9 +11,28 @@ const pages = [{ href: "/", label: "Home" }, ...nav];
 
 export function Header() {
   const pathname = usePathname();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const close = () => dialog.current?.close();
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const background = document.querySelectorAll<HTMLElement>(
+      "body > :is(main, footer, .skip-link, .to-top, .cookie-banner):not([inert])"
+    );
+    background.forEach(el => { el.inert = true; });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      background.forEach(el => { el.inert = false; });
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   useEffect(() => { close(); }, [pathname]);
 
@@ -41,33 +60,26 @@ export function Header() {
   );
 
   return (
-    <>
-      <header className="nav" id="nav">
-        <div className="wrap">
-          {logo}
-          <nav className="nav-links" aria-label="Main">{links(false)}</nav>
-          <Link className="nav-cta" href="/contact#brief">
-            Start a project <span><Icon name="ne" /></span>
-          </Link>
-          <button className="menu-btn" aria-expanded={open} aria-haspopup="dialog" aria-controls="mobileMenu"
-            onClick={() => { dialog.current?.showModal(); setOpen(true); }}>
-            Menu <span />
-          </button>
-        </div>
-      </header>
-      <dialog ref={dialog} id="mobileMenu" aria-label="Site menu" onClose={() => setOpen(false)}>
-        <div className="menu-head">
-          {logo}
-          <button className="menu-btn" autoFocus onClick={close}>Close <span /></button>
-        </div>
-        <div className="menu-panel">
-          <nav aria-label="Main">{links(true)}</nav>
-          <Link className="btn btn-primary btn-xl" href="/contact#brief" onClick={close}>
-            Start a project <Icon name="ne" />
-          </Link>
-          <a className="menu-email" href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-      </dialog>
-    </>
+    <header className="nav" id="nav" data-menu-open={open}>
+      <div className="wrap">
+        {logo}
+        <nav className="nav-links" aria-label="Main">{links(false)}</nav>
+        <Link className="nav-cta" href="/contact#brief">
+          Start a project <span><Icon name="ne" /></span>
+        </Link>
+        <button ref={toggle} type="button" className="menu-btn" aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"} aria-controls="mobileMenu"
+          onClick={() => setOpen(value => !value)}>
+          <span aria-hidden="true" />
+        </button>
+      </div>
+      <div className="menu-panel" id="mobileMenu" inert={!open}>
+        <nav aria-label="Main">{links(true)}</nav>
+        <Link className="btn btn-primary btn-xl" href="/contact#brief" onClick={close}>
+          Start a project <Icon name="ne" />
+        </Link>
+        <a className="menu-email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </header>
   );
 }
