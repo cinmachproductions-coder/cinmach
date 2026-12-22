@@ -4,6 +4,7 @@ import "@fontsource-variable/inter-tight";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
+import { CopyrightNotice } from "@/components/CopyrightNotice";
 import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
   themeColor: "#f3f5f3",
   colorScheme: "light",
@@ -64,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <CookieConsent />
+        <CopyrightNotice />
         <Analytics />
         <JsonLd data={jsonLd} />
       </body>

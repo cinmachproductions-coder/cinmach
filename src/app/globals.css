@@ -7,8 +7,8 @@
   --brand-red:#c80406; --brand-red-deep:#85020a; --brand-oxblood:#640107; --brand-ember:#0e0001; --brand-graphite:#1d1d1d;
   --gray-950:#0a0a0a; --gray-600:#515151; --gray-400:#9c9c9c; --gray-300:#cdcdcd; --gray-200:#e6e6e6; --gray-100:#f2f2f2; --gray-50:#fafafa;
   /* semantic (light) */
-  --surface-base:#f3f5f3; --surface-raised:#f3f5f3; --surface-alt:#ecefec; --surface-sunken:#e4e7e4; --surface-inverse:#000000;
-  --ink:#000000; --ink-secondary:#333333; --ink-muted:#6b6b6b; --ink-disabled:#adadad; --ink-inverse:#ffffff;
+  --surface-base:#f3f5f3; --surface-raised:#f3f5f3; --surface-alt:#ecefec; --surface-sunken:#e4e7e4; --surface-inverse:#2e2e2e;
+  --ink:#2e2e2e; --ink-secondary:#333333; --ink-muted:#6b6b6b; --ink-disabled:#adadad; --ink-inverse:#ffffff;
   --on-accent:#ffffff; --accent:#c80406; --accent-hover:#a30305; --accent-pressed:#85020a; --accent-text:#c80406; --accent-subtle:#fdecec; --accent-border:#f4b5b9;
   --line-hairline:#d9dcd9; --line-strong:#c2c6c2; --line-control:#8a8a8a; --focus-ring:#c80406;
   --success:#0f7b45; --danger:#b00020; --live:var(--brand-red);
@@ -39,7 +39,8 @@
 @media(min-width:1024px){:root{--section-y:var(--space-24)}}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* iOS Safari ignores user-scalable=no; pan-only touch blocks pinch and double-tap zoom there */
+html{touch-action:pan-x pan-y;scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,input,select,textarea,label,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
 body{margin:0;background:var(--surface-base);color:var(--ink);font-family:var(--font-text);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv11","ss01";overflow-x:hidden}
@@ -132,12 +133,12 @@ button{font:inherit;color:inherit}
   .menu-btn{display:none}
   .nav-links{display:flex;padding:6px}
   .nav-links a,.nav-cta{display:flex;align-items:center;font-size:14px;text-decoration:none}
-  .nav-links a{padding:0 14px;height:42px;color:var(--brand-graphite);font-weight:400;border-radius:100px;transition:background-color .22s,color .22s}
+  .nav-links a{padding:0 14px;height:42px;color:var(--ink);font-weight:400;border-radius:100px;transition:background-color .22s,color .22s}
   .nav-links a:hover{background:rgba(29,29,29,.06)}
-  .nav-links a:focus-visible{outline:2px solid var(--brand-graphite);outline-offset:2px}
-  .nav-links a[aria-current]{background:var(--brand-graphite);color:white;font-weight:500}
+  .nav-links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .nav-links a[aria-current]{background:var(--ink);color:white;font-weight:500}
   .nav-cta{justify-self:end;font-weight:550;gap:12px;min-height:46px}
-  .nav-cta span{display:grid;place-items:center;background:var(--brand-graphite);color:white;width:38px;height:38px;border-radius:50%;transition:transform .3s var(--ease)}
+  .nav-cta span{display:grid;place-items:center;background:var(--ink);color:white;width:38px;height:38px;border-radius:50%;transition:transform .3s var(--ease)}
   .nav-cta svg{width:24px;height:24px}
   .nav-cta:hover{color:var(--accent)}
   .nav-cta:hover span{transform:rotate(45deg)}
@@ -594,7 +595,7 @@ main:has(.bottle-stage){overflow-x:clip}
 .faq-item summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
 .faq-chevron{display:grid;place-items:center;flex:none;width:40px;height:28px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--ink-secondary);transition:background-color .2s,color .2s}
 .faq-chevron svg{transition:transform var(--duration-base) var(--ease)}
-@media(hover:hover){.faq-item summary:hover .faq-chevron{background:var(--brand-graphite);color:var(--on-accent)}}
+@media(hover:hover){.faq-item summary:hover .faq-chevron{background:var(--ink);color:var(--on-accent)}}
 .faq-item[open] summary .faq-chevron{background:var(--accent);color:var(--on-accent)}
 .faq-item[open] .faq-chevron svg{transform:rotate(180deg)}
 .faq-item p{margin:0;padding:0 var(--faq-pad) var(--faq-pad);color:var(--ink-secondary)}
@@ -829,6 +830,11 @@ img{height:auto}
 .footer ul a:hover{background-size:100% 1px}
 .rv{transition:opacity .42s var(--ease-out),transform .42s var(--ease-out),box-shadow var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease)}
 .rv.pre{transform:translateY(12px)}
+
+/* ---------- Copyright notice on right-click ---------- */
+img{-webkit-touch-callout:none}
+.copyright-notice{position:fixed;z-index:210;inset:auto 0 calc(var(--space-6) + env(safe-area-inset-bottom,0px));margin:0 auto;box-sizing:border-box;width:max-content;max-width:calc(100vw - 2*var(--space-4));display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4) var(--space-5);background:#2e2e2e;color:#cdcdcd;border:0;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);font-size:14px;line-height:22px;animation:fadeUp .3s var(--ease-out) both}
+.copyright-notice span{font-size:13px;line-height:20px}
 
 /* ---------- Cookie consent: a quiet card, not a modal; Decline and Allow carry equal weight ---------- */
 .cookie-banner{position:fixed;z-index:80;left:max(var(--space-4),env(safe-area-inset-left,0px));right:max(var(--space-4),env(safe-area-inset-right,0px));bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5);background:var(--surface-raised);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:fadeUp .5s var(--ease-out) both}
