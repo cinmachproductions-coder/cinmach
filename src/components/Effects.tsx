@@ -4,6 +4,54 @@ import { StudioMotion } from "./StudioMotion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+// Ease only the last fifth of a wheel step. Keep touch and fine trackpad input native.
+function smoothWheel() {
+  const motion = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let frame = 0;
+  let target = 0;
+  let lastY = 0;
+  let start = 0;
+  let tail = 0;
+  function cancel() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function tick(now: number) {
+    frame = 0;
+    if (window.scrollY !== lastY || !motion.matches) return;
+    const remaining = Math.max(0, 1 - (now - start) / 140);
+    window.scrollTo({ top: target - tail * remaining ** 3, behavior: "instant" });
+    lastY = window.scrollY;
+    if (remaining > 0 && Math.abs(target - lastY) > .5) frame = requestAnimationFrame(tick);
+  }
+  function wheel(e: WheelEvent) {
+    const pending = frame && lastY === window.scrollY ? target - lastY : 0;
+    cancel();
+    if (!motion.matches || !e.cancelable || e.defaultPrevented || e.ctrlKey || e.metaKey ||
+        e.shiftKey || e.altKey || e.deltaX || e.deltaMode !== WheelEvent.DOM_DELTA_PIXEL ||
+        Math.abs(e.deltaY) < 40 || document.body.querySelector('[data-menu-open="true"],dialog[open]') ||
+        (e.target instanceof Element && e.target.closest("textarea,select,input,[contenteditable],.cookie-banner,.sent pre"))) return;
+
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    target = Math.min(max, Math.max(0, y + e.deltaY + (pending * e.deltaY > 0 ? pending : 0)));
+    if (target === y) return;
+    e.preventDefault();
+    tail = (target - y) * .2;
+    start = performance.now();
+    tick(start);
+  }
+  window.addEventListener("wheel", wheel, { passive: false });
+  window.addEventListener("pointerdown", cancel);
+  window.addEventListener("keydown", cancel);
+  return () => {
+    cancel();
+    window.removeEventListener("wheel", wheel);
+    window.removeEventListener("pointerdown", cancel);
+    window.removeEventListener("keydown", cancel);
+  };
+}
+
 function assemblyPose(stage: number, read: number) {
   const frame = Math.round(stage === 0 ? 30 * read : stage === 1 ? 30 + 39 * read : 69 + 10 * Math.min(1, read * 3));
   return `${(frame % 10) * 100 / 9}% ${Math.floor(frame / 10) * 100 / 7}%`;
@@ -21,6 +69,7 @@ export function Effects() {
     const main = document.getElementById("main");
     if (!main) return;
     const cleanups: (() => void)[] = [];
+    if (!reduce && matchMedia("(any-pointer: fine)").matches) cleanups.push(smoothWheel());
 
     // Reveal on scroll (only for elements below the fold, so nothing above it flashes)
     if (!reduce && "IntersectionObserver" in window) {

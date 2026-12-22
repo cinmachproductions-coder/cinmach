@@ -144,10 +144,21 @@ html:has(.nav[data-menu-open="true"]){overflow:hidden}
   display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
   background:white;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right));
   padding-block:clamp(12px,4dvh,48px) calc(12px + env(safe-area-inset-bottom,0px));
-  visibility:hidden;opacity:0;clip-path:inset(0 0 100%);
-  transition:clip-path .32s var(--ease-out),opacity .2s,visibility 0s .32s;
+  visibility:hidden;opacity:0;
+  transition:opacity .18s ease,visibility 0s .18s;
 }
-.nav[data-menu-open="true"] .menu-panel{visibility:visible;opacity:1;clip-path:inset(0);transition-delay:0s}
+.nav[data-menu-open="true"] .menu-panel{visibility:visible;opacity:1;transition:opacity .26s var(--ease-out)}
+@media(prefers-reduced-motion:no-preference){
+  .nav[data-menu-open="true"] .menu-panel :is(nav a,.btn,.menu-email){
+    animation:menuEnter .32s var(--ease-out) var(--entry-delay,0ms) backwards;
+  }
+  .menu-panel nav a:nth-child(2){--entry-delay:24ms}
+  .menu-panel nav a:nth-child(3){--entry-delay:48ms}
+  .menu-panel nav a:nth-child(4){--entry-delay:72ms}
+  .menu-panel nav a:nth-child(5){--entry-delay:96ms}
+  .menu-panel :is(.btn,.menu-email){--entry-delay:120ms}
+  @keyframes menuEnter{from{opacity:0;transform:translateY(9px)}}
+}
 @media(min-width:960px){.menu-panel{display:none}}
 .menu-panel nav{margin-bottom:auto;padding-bottom:32px}
 .menu-panel nav a{display:grid;align-items:center;grid-template-columns:36px 1fr auto;padding:clamp(13px,2dvh,24px) 0;border-bottom:1px solid var(--line-hairline);font:600 clamp(32px,9vw,54px)/1.12 var(--font-display);letter-spacing:-.04em;text-decoration:none}
