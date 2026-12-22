@@ -648,6 +648,7 @@ main:has(.bottle-stage){overflow-x:clip}
 /* Charcoal panel: grey copy, ivory headings and hover */
 .footer-main.dark{--surface-base:#181818;--ink:#f3f5f3;--ink-secondary:#a3a3a3;--ink-muted:#8f8f8f;--line-strong:#3d3d3d}
 .footer-main.dark h2{color:var(--ink)}
+.footer-main.dark .copy-btn{border-color:var(--accent)}
 .footer-main.dark .footer-brand img{filter:brightness(0) invert(1)}
 
 /* ---------- Inner pages ---------- */
