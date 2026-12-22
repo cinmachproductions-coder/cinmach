@@ -148,7 +148,6 @@ export function Effects() {
     let lastPose = "";
     const chapterHeads = Array.from(main.querySelectorAll<HTMLElement>(".chapter-head"));
     const previous = chapterHeads.map(() => -1);
-    const wheel = dial.current?.closest(".camera-dial");
     if (sculpture && "IntersectionObserver" in window) {
       const near = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
@@ -206,8 +205,6 @@ export function Effects() {
       if (stackedStudio?.matches && positions.length) {
         // Each mobile heading sticks only within its own article. The browser
         // handles the handoff, including reverse scrolling and fragment links.
-        const last = positions[positions.length - 1];
-        wheel?.classList.toggle("reading-acts", y + vh / 2 >= positions[0].top && y + vh / 2 < last.top + last.height);
         chapterHeads.forEach((head, i) => {
           const rect = positions[i];
           const read = clamp((y + threshold - rect.top) / Math.max(1, rect.height - pinHeight));
@@ -229,11 +226,6 @@ export function Effects() {
           });
         }
         const rect = positions[next];
-        const last = positions[positions.length - 1];
-        if (sculpture) {
-          wheel?.classList.toggle("reading-acts", !!stackedStudio?.matches &&
-            y + vh / 2 >= positions[0].top - pinHeight && y + vh / 2 < last.top + last.height);
-        }
         const length = rect.height - (next === positions.length - 1 ? pinHeight : 0);
         const read = clamp((at - rect.top) / Math.max(1, length));
         if (sculpture && !reduce) {
@@ -279,7 +271,6 @@ export function Effects() {
     render();
     cleanups.push(() => {
       observer.disconnect();
-      wheel?.classList.remove("reading-acts");
       acts?.classList.remove("enhanced");
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", resize);
