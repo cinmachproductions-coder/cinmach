@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -11,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
  */
 export function Reel() {
   const v = useRef<HTMLVideoElement>(null);
-  const [seconds, setSeconds] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -71,7 +69,6 @@ export function Reel() {
           playsInline
           preload="none"
           aria-hidden="true"
-          onTimeUpdate={e => setSeconds(e.currentTarget.currentTime)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
@@ -84,20 +81,6 @@ export function Reel() {
             data-cursor={playing ? "Pause" : "Play"} aria-label={playing ? "Pause film" : "Play film"} />
         )}
       </div>
-      {!failed && (
-        <input className="film-scrub" type="range" aria-label="Studio film position" min={0} max={24} step={0.1}
-          value={seconds} aria-valuetext={`${Math.floor(seconds)} of 24 seconds`}
-          style={{ backgroundSize: `${seconds / 24 * 100}% 2px, 100% 2px` }}
-          onChange={e => {
-            const next = e.currentTarget.valueAsNumber;
-            if (v.current) v.current.currentTime = next;
-            setSeconds(next);
-          }}
-        />
-      )}
-      <figcaption>
-        <Link className="link-arrow" href="/services">Explore all 12 services <span aria-hidden="true">↗</span></Link>
-      </figcaption>
     </figure>
   );
 }
