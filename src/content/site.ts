@@ -457,7 +457,6 @@ export const faq = [
     a: "Yes. See our photography of Benefit’s exhibition stand. Ask separately about event planning, management or video coverage.",
   },
   {
-    homepage: true,
     q: "What do we receive at the end?",
     a: "For a shoot, we agree the number of edited images or cuts and the formats you need. For managed campaigns, we also agree what to measure and when to report it.",
   },
@@ -472,7 +471,6 @@ export const faq = [
     a: "Smaller shoots can move in days; campaigns with strategy, production and rollout take a few weeks. We agree the timeline with you before work starts, and plan backwards from your launch date.",
   },
   {
-    homepage: true,
     q: "Do you work on monthly retainers?",
     a: "Yes. Alongside one-off projects, we run ongoing content and growth retainers for brands that need a steady flow of assets and someone watching performance.",
   },

@@ -1,7 +1,9 @@
 import { ClientMarquee, Cta, Process, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
-import { faq } from "@/content/site";
+import { faq, services } from "@/content/site";
+import Link from "next/link";
+import { Icon } from "@/components/Icon";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -21,10 +23,13 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             eyebrow="What we do"
-            title={<><span className="service-count">12</span>{" "}<span>Services. <em>One team.</em></span></>}
-            link={["/services", "Explore services"]}
+            title={<><span className="service-count">{services.flatMap(g => g.items).length}</span>{" "}<span>Services. <em>One team.</em></span></>}
           />
+          <p className="service-overview">
+            <a href="#strategy">Strategy</a>, <a href="#creative">creative</a> and <a href="#growth">growth</a>. Four services each.
+          </p>
           <ServicesIndex />
+          <Link className="link-arrow all-services" href="/services">Explore services <Icon name="ne" /></Link>
         </div>
       </section>
 

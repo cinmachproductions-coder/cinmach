@@ -156,6 +156,7 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
         <div className="act-stage" aria-hidden="true">
           {services.map(g => (
             <div className="act-title" key={g.g}>
+              {!detailed && <small>{g.items.length} services</small>}
               <strong>{g.g}<em>.</em></strong>
               <span>{g.k}</span>
             </div>
@@ -164,19 +165,19 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
         <nav aria-label="Service sections" className="act-nav">
           {services.map((g, i) => (
             <a key={g.g} href={`#${groupId(g.g)}`} aria-label={g.g} title={g.g}>
-              {String(i + 1).padStart(2, "0")}
+              {detailed ? String(i + 1).padStart(2, "0") : g.g}
             </a>
           ))}
         </nav>
         {!detailed && <div className="act-sculpture" aria-hidden="true" />}
       </div>
       <div className="act-flow">
-        {services.map((g, i) => (
+        {services.map(g => (
           <article className="act-panel" key={g.g} id={groupId(g.g)}>
             <Heading className={detailed ? "act-heading" : "act-heading chapter-head"}>
               {detailed ? g.g : (
                 <span>
-                  <small aria-hidden="true">0{i + 1} / 03</small>
+                  <small>{g.items.length} services</small>
                   {g.g}<em aria-hidden="true">.</em>
                   <span className="chapter-note">{g.k}</span>
                 </span>
@@ -238,9 +239,16 @@ export function Process() {
         <h2>From brief to delivery<em>.</em></h2>
       </header>
       <ol className="timeline" role="list">
-        {steps.map(step => (
+        {steps.map((step, index) => (
           <li key={step.n}>
-            <span className="timeline-rail" aria-hidden="true"><i /></span>
+            <span className="timeline-rail" aria-hidden="true">
+              {index < steps.length - 1 && (
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M 0 0 C 120 33 120 67 0 100" />
+                  <path d="M 0 0 C 120 33 120 67 0 100" />
+                </svg>
+              )}
+            </span>
             <div className="timeline-copy">
               <span className="timeline-label">{step.n}</span>
               <h3>{step.title}</h3>
