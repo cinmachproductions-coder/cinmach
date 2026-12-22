@@ -204,7 +204,7 @@ export function ContactForm({ directDelivery, serviceNames, projects }: {
               <span>{selected}</span>
             </label>
           )}
-          {contactServices.map((s, i) => (
+          {contactServices.filter(s => s !== selected).map((s, i) => (
             <label key={s}>
               <input type="checkbox" id={`f-svc-${i}`} name="svc" value={s} />
               <span>{s}</span>

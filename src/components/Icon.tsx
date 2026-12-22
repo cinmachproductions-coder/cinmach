@@ -5,6 +5,7 @@ const paths: Record<IconName, string> = {
   home: "M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5",
   ne: "M7 17L17 7M8 7h9v9",
   plus: "M12 5v14M5 12h14",
+  cube: "M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10",
   chart: "M4 20h16M7 16v-4M11 16V9M15 16v-6M19 16V5",
   bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 8V6M10 6h4",
   laptop: "M5 6h14v9H5zM3 18h18",

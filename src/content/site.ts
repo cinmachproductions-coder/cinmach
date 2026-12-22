@@ -369,7 +369,7 @@ export const workFilters: { key: "all" | CategoryKey; label: string }[] = [
 
 export type IconName =
   | "arrow" | "home" | "ne" | "plus" | "chart" | "bell" | "laptop" | "trend" | "target" | "globe"
-  | "people" | "calendar" | "spark" | "camera" | "code" | "doc";
+  | "people" | "calendar" | "spark" | "camera" | "cube" | "code" | "doc";
 
 /**
  * Services, grouped by the three acts every project runs through: Strategy, Creative, Growth.
@@ -403,14 +403,14 @@ export const services: ServiceGroup[] = [
   {
     g: "Creative",
     k: "Make people stop and remember",
-    intro: "Photo, film, creators, events and activations that make people stop, remember the brand and want what it sells.",
-    gets: "Ready-to-publish assets in the formats each channel needs.",
-    work: ["ez-burgers", "golf-event-photography", "real-estate-photography"],
+    intro: "We bring products and brands to life through photography, film, 3D modelling, creator campaigns and live events.",
+    gets: "Finished visuals, 3D models or campaign content in the formats agreed in your brief.",
+    work: ["qayrum", "ez-burgers", "golf-event-photography", "real-estate-photography"],
     items: [
       { name: "Photography and Videography", shortName: "Photography & Film", icon: "camera", text: "Product, food, fragrance, fashion and event shoots — from creative direction to retouching." },
+      { name: "3D Product Visualisation", icon: "cube", text: "We model products in Blender, from the shape of a bottle to the finish on its cap. Use the renders in launch campaigns or let customers rotate the model on your website." },
       { name: "Influencer Marketing", icon: "people", text: "Creator selection, briefing and content that stays on-brand and on-message." },
-      { name: "Activations", icon: "spark", text: "On-ground brand moments designed to be experienced, filmed and shared." },
-      { name: "Event Conceptualisation and Management", shortName: "Event Planning", icon: "calendar", text: "Concept, design and run-of-show for launches and exhibitions, with full visual coverage." },
+      { name: "Events & Activations", icon: "calendar", text: "We plan and manage launches, exhibitions and brand activations, from the initial concept to live coordination and photo and video coverage." },
     ],
   },
   {
@@ -488,8 +488,9 @@ export const contactServices = [
   "Strategy",
   "Content & social",
   "Photography & film",
+  "3D Product Visualisation",
   "Performance marketing",
-  "Events & activations",
+  "Events & Activations",
   "Web & app",
   "Consulting",
 ];
