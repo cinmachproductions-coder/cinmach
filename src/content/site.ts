@@ -343,7 +343,7 @@ const caseData: Omit<CaseStudy, "cat">[] = [
     rows: [1, 2],
     ratios: [16 / 9, 1536 / 1024, 1230 / 1278],
     shotCaptions: [
-      "The bottle in 3D. Move across it or drag to turn it.",
+      "The bottle in 3D. Move your cursor across it, or drag it on a phone.",
       "Design sheet: details, parts, dimensions and colours",
       "The bottle from six angles"
     ],

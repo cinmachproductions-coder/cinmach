@@ -60,7 +60,7 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
 
   const shot = (n: number, sizes: string, style?: CSSProperties) => n === 0 && model ? (
     <figure className="rv bottle-stage" key={n}>
-      <Image src={src(n)} alt={alt(n)} fill sizes={sizes} priority />
+      <Image src={src(n)} alt={alt(n)} fill sizes="100vw" priority />
       <Bottle src={model} />
     </figure>
   ) : (

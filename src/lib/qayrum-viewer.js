@@ -70,7 +70,7 @@ export function createBottle(el, url, { background = true, onReady } = {}) {
   const now = { yaw: 0, tilt: 0, cap: 0 }, vel = { yaw: 0, tilt: 0, cap: 0 };
   const sway = { x: 0, vx: 0, z: 0, vz: 0 };
   const tilt = { value: new THREE.Vector2() }, toBottle = { value: new THREE.Matrix4() };
-  let parts = null, visible = true, raf = 0, last = 0, lastInput = -1e9, drag = null;
+  let parts = null, visible = true, raf = 0, last = 0, lastInput = -1e9, drag = null, moved = false, open = false;
 
   new GLTFLoader().load(url, ({ scene: g }) => {
     const get = n => g.getObjectByName(n);
@@ -134,16 +134,20 @@ export function createBottle(el, url, { background = true, onReady } = {}) {
   const move = e => {
     const r = el.getBoundingClientRect();
     if (e.pointerType === 'touch') {
-      if (drag !== null) { aim.x = clamp(aim.x + (e.clientX - drag) / r.width * 2.4, -1, 1); drag = e.clientX; lastInput = last; }
+      if (drag === null || (!moved && Math.abs(e.clientX - drag) < 6)) return;
+      if (!moved) { moved = true; aim.hover = 1; el.dispatchEvent(new CustomEvent('bottle-dragged')); }
+      aim.x = clamp(aim.x + (e.clientX - drag) / r.width * 2.4, -1, 1); drag = e.clientX; lastInput = last;
       return;
     }
     aim.x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
     aim.y = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
     aim.hover = 1; lastInput = last;
   };
-  const leave = () => { drag = null; aim.x = aim.y = 0; aim.hover = 0; lastInput = last; };
-  const down = e => { if (e.pointerType === 'touch') drag = e.clientX; };
-  el.addEventListener('pointermove', move); el.addEventListener('pointerdown', down);
+  const leave = () => { drag = null; aim.x = aim.y = 0; aim.hover = +open; lastInput = last; };
+  // Touch has no hover: the cap lifts during a drag, and a tap opens or closes it
+  const down = e => { if (e.pointerType === 'touch') { drag = e.clientX; moved = false; } };
+  const up = e => { if (e.pointerType === 'touch' && drag !== null && !moved) { open = !open; aim.hover = +open; } };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up);
   for (const n of ['pointerleave', 'pointercancel']) el.addEventListener(n, leave);
 
   const size = new ResizeObserver(() => {
@@ -168,7 +172,7 @@ export function createBottle(el, url, { background = true, onReady } = {}) {
     simulate(x, seconds) { aim.x = x; aim.hover = 1; const out = []; for (let i = 0; i < seconds * 120; i++) { step(1 / 120, i / 120); if (i % 6 === 0) out.push([+(now.yaw * 57.3).toFixed(2), +sway.x.toFixed(3), +now.cap.toFixed(3)]); } return out; },
     dispose() {
       cancelAnimationFrame(raf); visible = false; size.disconnect(); seen.disconnect();
-      el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down);
+      el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down); el.removeEventListener('pointerup', up);
       for (const n of ['pointerleave', 'pointercancel']) el.removeEventListener(n, leave);
       scene.traverse(o => { o.geometry?.dispose(); if (o.material) { for (const v of Object.values(o.material)) if (v?.isTexture) v.dispose(); o.material.dispose(); } });
       scene.environment.dispose(); renderer.dispose(); renderer.domElement.remove();
