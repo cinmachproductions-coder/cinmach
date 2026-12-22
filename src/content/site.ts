@@ -118,6 +118,7 @@ export const categories = {
   fintech: "Finance & fintech",
   realestate: "Real estate",
   sports: "Sports",
+  fragrance: "Beauty & fragrance",
 } as const;
 export type CategoryKey = keyof typeof categories;
 
@@ -141,6 +142,8 @@ export type CaseStudy = {
   results?: { v: string; l: string }[];
   /** Images at /img/work/{slug}-1.jpg … -{shots}.jpg, taken from the company profile */
   shots: number;
+  /** Interactive 3D bottle, shown on the project page in place of image 1, which is its poster. */
+  model?: string;
   /** One alt text per shot, in order. Falls back to `deliverables` when not set. */
   shotAlts?: string[];
   /** Optional visible caption per shot, in order. Only use wording you can stand behind. */
@@ -323,6 +326,34 @@ const caseData: Omit<CaseStudy, "cat">[] = [
       "Black sandals arranged around a piece of driftwood"
     ],
     shots: 3,
+  },
+  {
+    // Add `story` or `results` once the client's brief is confirmed.
+    slug: "qayrum",
+    name: "QAYRUM",
+    filter: "fragrance",
+    short: "A perfume bottle designed in glass and brushed metal, then built as an interactive 3D model.",
+    desc: "We designed the QAYRUM bottle, from the engraved metal wrap to the thick glass base. Then we built it in 3D, so you can turn it and lift the cap.",
+    client: "QAYRUM",
+    services: ["Bottle design", "3D product visualisation"],
+    deliverables: ["Bottle design", "Design sheets", "Interactive 3D bottle"],
+    model: "/img/work/qayrum_bottle.glb",
+    gallery: "justified",
+    // The live bottle on its own, then the two design sheets side by side.
+    rows: [1, 2],
+    ratios: [16 / 9, 1536 / 1024, 1230 / 1278],
+    shotCaptions: [
+      "The bottle in 3D. Move across it or drag to turn it.",
+      "Design sheet: details, parts, dimensions and colours",
+      "The bottle from six angles"
+    ],
+    shotAlts: [
+      "QAYRUM eau de parfum bottle with amber perfume, a brushed metal wrap and a round metal cap, on a warm grey background",
+      "Design sheet for the QAYRUM bottle with close-ups of the engraved pattern and sprayer, labelled parts, a dimension drawing and three colour variants",
+      "Six views of the QAYRUM bottle: front, back, left, right, rear three-quarter and front three-quarter"
+    ],
+    shots: 3,
+    cta: "Want your product designed and shown in 3D? Let’s talk.",
   },
 ];
 

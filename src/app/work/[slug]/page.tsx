@@ -84,6 +84,7 @@ export default async function CasePage({ params }: Props) {
             rows={c.rows}
             ratios={c.ratios}
             captions={c.shotCaptions}
+            model={c.model}
           >
             {c.story && (
               <div className="story">

@@ -38,4 +38,9 @@ export const projects: Record<string, { title: string; heading: string; descript
     heading: "Birkenstock Product and Social Content",
     description: "Explore product visuals, promotional graphics and social media designs in Cinmach’s Birkenstock portfolio.",
   },
+  "qayrum": {
+    title: "QAYRUM Perfume Bottle Design & 3D | Cinmach",
+    heading: "QAYRUM Perfume Bottle Design",
+    description: "See the QAYRUM perfume bottle Cinmach designed: an interactive 3D model, the design sheet, dimensions and views from six angles.",
+  },
 };

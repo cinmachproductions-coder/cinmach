@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { Bottle } from "./Bottle";
 
 type GalleryProps = {
   slug: string;
@@ -18,6 +19,8 @@ type GalleryProps = {
   ratios?: number[];
   /** Optional visible caption per shot. */
   captions?: string[];
+  /** Interactive 3D model in place of the first shot, which is its poster. */
+  model?: string;
   /** Rendered between the lead visual and the rest of the gallery (the project story). */
   children?: ReactNode;
 };
@@ -27,7 +30,7 @@ type GalleryProps = {
  * (the brief and approach) sit under it, then the remaining shots. One native <dialog>
  * lightbox (arrow keys, Esc) spans every shot.
  */
-export function Gallery({ slug, name, alts, count, landscape, layout, rows, ratios, captions, children }: GalleryProps) {
+export function Gallery({ slug, name, alts, count, landscape, layout, rows, ratios, captions, model, children }: GalleryProps) {
   const dlg = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{x: number; y: number} | null>(null);
@@ -55,7 +58,12 @@ export function Gallery({ slug, name, alts, count, landscape, layout, rows, rati
     return () => el.removeEventListener("keydown", key);
   });
 
-  const shot = (n: number, sizes: string, style?: CSSProperties) => (
+  const shot = (n: number, sizes: string, style?: CSSProperties) => n === 0 && model ? (
+    <figure className="rv bottle-stage" key={n}>
+      <Image src={src(n)} alt={alt(n)} fill sizes={sizes} priority />
+      <Bottle src={model} />
+    </figure>
+  ) : (
     <figure className="rv" key={n} style={style}>
       <button type="button" className="shot" onClick={event => open(n, event.currentTarget)} aria-label={`View ${alt(n)} full size`} data-cursor="Zoom">
         <Image src={src(n)} alt={alt(n)} fill sizes={sizes} priority={n === 0} />
