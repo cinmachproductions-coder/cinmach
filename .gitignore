@@ -1,8 +1,10 @@
 node_modules
 .next
 out
-.env*.local
-.env
+.env*
+!.env.example
+*.pem
+*.key
 *.tsbuildinfo
 next-env.d.ts
 .vercel

@@ -182,15 +182,7 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
                 </span>
               )}
             </Heading>
-            <p className="act-intro">
-              {!detailed && g.g === "Creative" ? (
-                <>
-                  We bring brands to life through <Link href="/services/photography-bahrain">commercial photography</Link>,{" "}
-                  <Link href="/services/event-photography-bahrain">event photography</Link>, film and{" "}
-                  <Link href="/services/social-media-content-bahrain">social content</Link>.
-                </>
-              ) : g.intro}
-            </p>
+            {detailed && <p className="act-intro">{g.intro}</p>}
             <ul className="act-list">
               {g.items.map(item => {
                 const id = groupId(item.name);
@@ -206,15 +198,31 @@ export function ServicesIndex({ detailed = false }: { detailed?: boolean }) {
                       </>
                     ) : (
                       <Link href={`/services#${id}`}>
-                        <Icon name={item.icon} /><span>{item.name}</span><Icon name="ne" />
+                        <Icon name={item.icon} /><span>{item.shortName ?? item.name}</span><Icon name="ne" />
                       </Link>
                     )}
                   </li>
                 );
               })}
             </ul>
-            <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
-            <GroupWork slugs={g.work} />
+            {detailed ? (
+              <>
+                <p className="si-gets"><span className="k">You get</span>{g.gets}</p>
+                <GroupWork slugs={g.work} />
+              </>
+            ) : (
+              <details className="act-details">
+                <summary>What you get</summary>
+                <p>{g.gets}</p>
+                {g.g === "Creative" && (
+                  <div className="act-guides">
+                    <Link href="/services/photography-bahrain">Commercial photography</Link>
+                    <Link href="/services/event-photography-bahrain">Event photography</Link>
+                    <Link href="/services/social-media-content-bahrain">Social content</Link>
+                  </div>
+                )}
+              </details>
+            )}
           </article>
         ))}
       </div>

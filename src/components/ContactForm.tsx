@@ -187,11 +187,11 @@ export function ContactForm({ directDelivery, serviceNames, projects }: {
       <div className="row2">
         <div className="field">
           <label htmlFor="f-company">Company / brand</label>
-          <input id="f-company" name="company" autoComplete="organization" placeholder="Brand name" />
+          <input maxLength={200} id="f-company" name="company" autoComplete="organization" placeholder="Brand name" />
         </div>
         <div className="field">
           <label htmlFor="f-phone">Phone / WhatsApp</label>
-          <input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+973 …" />
+          <input maxLength={60} id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+973 …" />
         </div>
       </div>
       <h2 className="brief-heading"><span>02</span>The project</h2>

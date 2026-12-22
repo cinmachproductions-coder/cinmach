@@ -859,7 +859,17 @@ img{height:auto}
 .home-services .service-count{font-size:2.55em;line-height:.8;letter-spacing:-.035em;margin-left:-.04em}
 .home-services .d-sm em{display:block;white-space:nowrap}
 .home-services .section-head .link-arrow{min-height:44px;border-bottom:1px solid var(--line-strong);gap:20px}
-.home-services .act-intro{max-width:44ch}
+.act-details{color:var(--ink-secondary);font-size:15px;line-height:1.55}
+.act-details summary{display:inline-flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-weight:550;color:var(--ink)}
+.act-details summary::-webkit-details-marker{display:none}
+.act-details summary::after{content:"+";font:400 20px var(--font-text);color:var(--accent)}
+.act-details[open] summary::after{content:"−"}
+.act-details p{max-width:46ch;margin:8px 0}
+.act-guides{display:flex;flex-wrap:wrap;gap:0 20px}
+.act-guides a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.acts-studio .act-list li>a:not(.link-arrow){padding-block:clamp(21px,3.4vw,30px);font-weight:500}
+.acts-studio .act-list li:first-child{border-top:0}
+.acts-studio .act-list li>a:not(.link-arrow) svg:first-child{color:var(--accent);width:19px}
 @media(min-width:860px){
   .home-services .act-panel{gap:40px;padding-block:80px 112px}
   .home-services .act-pin{margin-top:80px}
@@ -967,7 +977,6 @@ img{height:auto}
     font:400 clamp(14px,2.2vw,17px)/1.35 var(--font-text);text-wrap:balance;
   }
   .acts-studio .act-list li,.acts-studio .act-panel a:focus-visible{scroll-margin-top:calc(var(--pin) + var(--bar-height) + 12px)}
-  .acts-studio .act-intro{font-size:clamp(18px,3vw,22px);line-height:1.42;color:var(--ink-secondary)}
   .camera-dial.reading-acts{visibility:hidden}
 }
 @media(max-width:859px) and (max-height:580px){
@@ -1053,8 +1062,6 @@ img{height:auto}
 
 /* A native hotspot stays accurate while the viewfinder follows. */
 .film-surface:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-5px;border-radius:inherit}
-.acts-studio .act-intro a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:.16em;text-decoration-thickness:1px}
-.acts-studio .act-intro a:hover{color:var(--accent);text-decoration-color:currentColor}
 .film-surface{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer}
 .focus-cursor{position:fixed;z-index:200;inset:0 auto auto 0;width:0;height:0;pointer-events:none;opacity:0;will-change:transform}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){

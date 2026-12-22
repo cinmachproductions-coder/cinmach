@@ -383,7 +383,7 @@ export type ServiceGroup = {
   intro: string;
   gets: string;
   work: string[];
-  items: { name: string; icon: IconName; text: string }[];
+  items: { name: string; shortName?: string; icon: IconName; text: string }[];
 };
 
 export const services: ServiceGroup[] = [
@@ -394,7 +394,7 @@ export const services: ServiceGroup[] = [
     gets: "A one-page written scope and a clear quote. Nothing starts until you say yes.",
     work: [],
     items: [
-      { name: "Strategy and Content Performance", icon: "doc", text: "Positioning, messaging and content pillars, with reporting on what performs and what to change." },
+      { name: "Strategy and Content Performance", shortName: "Content Strategy", icon: "doc", text: "Positioning, messaging and content pillars, with reporting on what performs and what to change." },
       { name: "Brand Localisation", icon: "globe", text: "Adapting brands for local audiences — language, culture and tone that feel native, not translated." },
       { name: "Tech Consulting", icon: "laptop", text: "Choosing and connecting the tools behind your marketing — CMS, analytics, CRM and automation." },
       { name: "Hospitality Consulting", icon: "bell", text: "Concept, presentation and launch support for restaurants, cafés and hotels." },
@@ -407,10 +407,10 @@ export const services: ServiceGroup[] = [
     gets: "Ready-to-publish assets in the formats each channel needs.",
     work: ["ez-burgers", "golf-event-photography", "real-estate-photography"],
     items: [
-      { name: "Photography and Videography", icon: "camera", text: "Product, food, fragrance, fashion and event shoots — from creative direction to retouching." },
+      { name: "Photography and Videography", shortName: "Photography & Film", icon: "camera", text: "Product, food, fragrance, fashion and event shoots — from creative direction to retouching." },
       { name: "Influencer Marketing", icon: "people", text: "Creator selection, briefing and content that stays on-brand and on-message." },
       { name: "Activations", icon: "spark", text: "On-ground brand moments designed to be experienced, filmed and shared." },
-      { name: "Event Conceptualisation and Management", icon: "calendar", text: "Concept, design and run-of-show for launches and exhibitions, with full visual coverage." },
+      { name: "Event Conceptualisation and Management", shortName: "Event Planning", icon: "calendar", text: "Concept, design and run-of-show for launches and exhibitions, with full visual coverage." },
     ],
   },
   {
@@ -423,7 +423,7 @@ export const services: ServiceGroup[] = [
       { name: "Digital Marketing", icon: "chart", text: "Channel plans, content calendars and always-on campaigns across social, search and display." },
       { name: "Performance Marketing", icon: "target", text: "Paid campaigns built around measurable outcomes — leads, bookings and sales — tuned as the data comes in." },
       { name: "Growth Hacking", icon: "trend", text: "Fast experiments across funnel, offer and creative to find what actually moves the numbers." },
-      { name: "Web and App Development", icon: "code", text: "Websites and apps that carry the brand and convert the attention your campaigns create." },
+      { name: "Web and App Development", shortName: "Websites & Apps", icon: "code", text: "Websites and apps that carry the brand and convert the attention your campaigns create." },
     ],
   },
 ];
