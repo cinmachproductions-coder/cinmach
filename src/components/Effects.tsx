@@ -163,7 +163,6 @@ export function Effects() {
     const jumps = pin?.querySelectorAll("a");
     const timeline = main.querySelector<HTMLElement>(".timeline");
     const stages = Array.from(main.querySelectorAll<HTMLElement>(".timeline-rail"));
-    const vertical = matchMedia("(max-width: 759px)");
     const prevFill: number[] = [];
     let current = -1, lastRead = -1, frame = 0;
     let vh = 0, limit = 0, threshold = 0, pinHeight = 0;
@@ -184,10 +183,7 @@ export function Effects() {
         });
       }
       if (timeline && !reduce) {
-        const start = timeline.getBoundingClientRect().top + y - vh * 0.84;
-        const length = vh * 0.56 / stages.length;
-        ranges = stages.map((rail, i) => {
-          if (!vertical.matches) return { start: start + length * i, length };
+        ranges = stages.map(rail => {
           const box = rail.getBoundingClientRect();
           return { start: box.top + y - vh * 0.56, length: Math.max(1, box.height) };
         });

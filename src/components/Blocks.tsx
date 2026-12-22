@@ -234,7 +234,7 @@ export function Process() {
           <li key={step.n}>
             <span className="timeline-rail" aria-hidden="true"><i /></span>
             <div className="timeline-copy">
-              <span className="timeline-label"><b>{step.n}</b>{step.tag}</span>
+              <span className="timeline-label">{step.n}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </div>

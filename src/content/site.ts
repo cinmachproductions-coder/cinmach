@@ -429,9 +429,9 @@ export const services: ServiceGroup[] = [
 ];
 
 export const steps = [
-  { n: "01", tag: "Scope", title: "Define the brief.", text: "Share your goals, budget and dates. We agree on the work, the cost and who signs off." },
-  { n: "02", tag: "Production", title: "Shape the work.", text: "We create the first cut or design. You review it with your team and we refine the details." },
-  { n: "03", tag: "Delivery", title: "Go live.", text: "You get the final files for each channel. For campaigns we manage, we review the results together." },
+  { n: "01", title: "Scope", text: "We agree on goals, budget and timing." },
+  { n: "02", title: "Production", text: "We refine the work with your feedback." },
+  { n: "03", title: "Delivery", text: "You get files ready to publish." },
 ];
 
 /** Sectors we have real client work in (see clients and cases) */
