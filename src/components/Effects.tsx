@@ -162,6 +162,8 @@ export function Effects() {
     const jumps = pin?.querySelectorAll("a");
     const timeline = main.querySelector<HTMLElement>(".timeline");
     const stages = Array.from(main.querySelectorAll<HTMLElement>(".timeline-rail"));
+    const darkSections = document.querySelectorAll<HTMLElement>("main section.dark, .footer-main.dark");
+    let darkRanges: { start: number; end: number; footer: boolean }[] = [];
     const prevFill: number[] = [];
     let current = -1, lastRead = -1, frame = 0;
     let vh = 0, limit = 0, threshold = 0, pinHeight = 0;
@@ -172,6 +174,14 @@ export function Effects() {
     const measure = (y: number) => {
       vh = window.innerHeight;
       limit = Math.max(0, document.documentElement.scrollHeight - vh);
+      const navEdge = nav ? nav.offsetTop + nav.offsetHeight : 0;
+      darkRanges = Array.from(darkSections, section => {
+        const box = section.getBoundingClientRect();
+        const footer = section.classList.contains("footer-main");
+        const start = box.top + y - navEdge;
+        // A short footer may never reach the fixed header on tall screens.
+        return { start: footer ? Math.min(start, limit - 48) : start, end: box.bottom + y - navEdge, footer };
+      });
       if (pin) {
         const header = stackedStudio?.matches ? chapterHeads[0] : pin;
         pinHeight = header.offsetHeight;
@@ -196,6 +206,9 @@ export function Effects() {
       const y = Math.max(0, window.scrollY);
       if (dirty) measure(y);
       nav?.classList.toggle("scrolled", y > 24);
+      const dark = darkRanges.find(range => y >= range.start && y < range.end);
+      nav?.classList.toggle("dark", !!dark);
+      nav?.classList.toggle("over-footer", !!dark?.footer);
       toTop.current?.classList.toggle("on", y > vh);
       if (progress.current) progress.current.style.transform = `scaleX(${limit ? clamp(y / limit) : 0})`;
       if (dial.current && !reduce) {
@@ -262,6 +275,7 @@ export function Effects() {
     const observer = new ResizeObserver(resize);
     observer.observe(document.body);
     observer.observe(main);
+    darkSections.forEach(section => observer.observe(section));
     panels.forEach(panel => observer.observe(panel));
     if (pin) observer.observe(pin);
     chapterHeads.forEach(head => observer.observe(head));
