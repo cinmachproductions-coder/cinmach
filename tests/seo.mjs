@@ -26,7 +26,9 @@ test("sitemap pages have distinct metadata, valid headings and structured data",
     assert.equal(levels.filter(n => n === 1).length, 1, path);
     levels.forEach((n, i) => assert.ok(n <= (levels[i - 1] || 0) + 1, path));
     const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g), m => JSON.parse(m[1]));
-    assert.equal(data.flatMap(d => d["@graph"] || [d]).filter(d => d["@type"] === "LocalBusiness").length, 1);
+    const businesses = data.flatMap(d => d["@graph"] || [d]).filter(d => d["@type"] === "LocalBusiness");
+    assert.equal(businesses.length, 1, path);
+    assert.match(businesses[0].telephone, /^\+973\d{8}$/, path);
     if (path.startsWith("/work/")) {
       assert.match(html, /<dialog/);
       assert.doesNotMatch(html, /<dialog[^>]*>[^<]*<img/);
