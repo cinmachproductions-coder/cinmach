@@ -26,7 +26,7 @@ test("sitemap pages have distinct metadata, valid headings and structured data",
     assert.equal(levels.filter(n => n === 1).length, 1, path);
     levels.forEach((n, i) => assert.ok(n <= (levels[i - 1] || 0) + 1, path));
     const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g), m => JSON.parse(m[1]));
-    assert.equal(data.flatMap(d => d["@graph"] || [d]).filter(d => d["@type"] === "ProfessionalService").length, 1);
+    assert.equal(data.flatMap(d => d["@graph"] || [d]).filter(d => d["@type"] === "LocalBusiness").length, 1);
     if (path.startsWith("/work/")) {
       assert.match(html, /<dialog/);
       assert.doesNotMatch(html, /<dialog[^>]*>[^<]*<img/);
@@ -58,4 +58,24 @@ test("the homepage prioritises the film poster and leaves the video on demand", 
     link.includes(`href="${poster}"`) && /fetchpriority="high"/i.test(link)));
   assert.match(html, /<video[^>]*preload="none"/);
   assert.ok(readFileSync("public" + poster).length < 50000);
+});
+
+test("homepage describes visible FAQs and services", () => {
+  const html = read("index.html");
+  const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g), m => JSON.parse(m[1]));
+  const faq = data.find(d => d["@type"] === "FAQPage");
+  assert.ok(faq.mainEntity.length > 0);
+  assert.equal(faq.mainEntity.length, (html.match(/class="faq-item"/g) || []).length);
+  const services = data.find(d => d["@type"] === "ItemList").itemListElement;
+  assert.ok(services.length && services.every(s => s.item["@type"] === "Service"));
+});
+
+test("agent discovery files and revision dates", () => {
+  assert.match(read("robots.txt.body"), /^Content-Signal: search=yes, ai-train=no$/m);
+  const sitemap = read("sitemap.xml.body");
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, urls.length);
+  const card = JSON.parse(read(".well-known/mcp/server-card.json.body"));
+  assert.equal(new URL(card.endpoint).pathname, "/mcp");
+  assert.ok(card.capabilities.tools && card.serverInfo.version);
+  assert.equal(read("index.md.body"), read("llms.txt.body"));
 });

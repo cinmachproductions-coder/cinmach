@@ -1,3 +1,4 @@
+import { WebTools } from "@/components/WebTools";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
 };
 
 const organization = {
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        <WebTools />
         <Effects />
         <Header />
         <main id="main">{children}</main>

@@ -1,3 +1,5 @@
+import { servicesLd } from "@/lib/services-schema";
+import { JsonLd } from "@/components/JsonLd";
 import { ClientMarquee, Cta, Process, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
@@ -13,9 +15,19 @@ export const metadata = pageMeta(
   "Creative marketing, photography and video production for brands in Bahrain. Explore Cinmach’s work and tell us about your next project.",
 );
 
+const homeFaq = faq.filter(item => item.homepage);
+
 export default function Home() {
   return (
     <div className="view">
+      <JsonLd data={servicesLd} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: homeFaq.map(({ q, a }) => ({
+          "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      }} />
       <Showcase />
       <ClientMarquee label="Trusted by brands across industries" />
 
@@ -36,7 +48,7 @@ export default function Home() {
       <Testimonial />
       <section className="section"><div className="wrap"><Process /></div></section>
       <section className="section bg-alt" id="faq">
-        <div className="wrap"><Faq items={faq.filter(item => item.homepage)} /></div>
+        <div className="wrap"><Faq items={homeFaq} /></div>
       </section>
       <Cta />
     </div>

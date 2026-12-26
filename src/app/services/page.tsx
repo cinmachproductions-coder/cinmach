@@ -1,9 +1,10 @@
+import { servicesLd } from "@/lib/services-schema";
 import Link from "next/link";
 import { Cta, ServicesIndex, InlineCta, PageHead, Photo, Process, groupId } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { landings } from "@/content/landing";
-import { services, site } from "@/content/site";
+import { services } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -11,16 +12,6 @@ export const metadata = pageMeta(
   "Creative & Marketing Services Bahrain | Cinmach",
   "Explore Cinmach’s strategy, photography, video, social content and growth services in Bahrain, with a clear scope from brief to delivery.",
 );
-
-const servicesLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: services.flatMap((g) => g.items).map((s, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: { "@type": "Service", name: s.name, description: s.text, provider: { "@id": `${site.url}/#organization` }, areaServed: ["Bahrain", "GCC"] },
-  })),
-};
 
 export default function ServicesPage() {
   return (
