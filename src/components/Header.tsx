@@ -55,7 +55,7 @@ export function Header() {
 
   const logo = (
     <Link className="nav-logo" href="/" aria-label="Cinmach Productions — home" onClick={close}>
-      <Image src="/img/cinmach-logo-v2.png" alt="Cinmach Productions" width={758} height={178} priority sizes="172px" />
+      <Image src="/img/cinmach-logo-v2.png" alt="Cinmach Productions" width={758} height={178} loading="eager" sizes="(min-width: 960px) 172px, 137px" />
     </Link>
   );
 

@@ -39,7 +39,7 @@ export function Footer() {
                 <ul>
                   {cases.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/work/${c.slug}`}>{c.name}</Link>
+                      <Link prefetch={false} href={`/work/${c.slug}`}>{c.name}</Link>
                     </li>
                   ))}
                 </ul>

@@ -74,8 +74,8 @@ export function Effects() {
     // Reveal on scroll (only for elements below the fold, so nothing above it flashes)
     if (!reduce && "IntersectionObserver" in window) {
       const vh = window.innerHeight;
-      main.querySelectorAll<HTMLElement>(".stat, .svc-row, .faq-item, .cw").forEach((el) => el.classList.add("rv"));
-      const els = Array.from(main.querySelectorAll<HTMLElement>(".rv, .mask"));
+      const reveals = main.querySelectorAll<HTMLElement>(".stat, .svc-row, .faq-item, .cw");
+      const els = Array.from(main.querySelectorAll<HTMLElement>(".rv, .mask, .stat, .svc-row, .faq-item, .cw"));
       const timers: number[] = [];
       const io = new IntersectionObserver(
         (entries) => {
@@ -91,6 +91,8 @@ export function Effects() {
         { rootMargin: "0px 0px -8% 0px" },
       );
       const below = els.filter(el => el.getBoundingClientRect().top > vh * 0.95);
+      // Finish reading geometry before changing reveal styles.
+      reveals.forEach(el => el.classList.add("rv"));
       below.forEach((el) => {
         const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("rv") || c.classList.contains("mask")) : [];
         const i = sibs.indexOf(el);

@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Keep the logo close to its rendered width on standard and high-density screens.
+    imageSizes: [32, 48, 64, 96, 128, 176, 256, 288, 384],
   },
   async redirects() {
     const film = process.env.NEXT_PUBLIC_VIDEO_APPROVED === "true";

@@ -54,7 +54,7 @@ export function createBottle(el, url, { background = true, onReady } = {}) {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   el.appendChild(renderer.domElement);
-  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y';
+  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom';
   renderer.domElement.addEventListener('webglcontextlost', () => el.dispatchEvent(new CustomEvent('bottle-failed')));
 
   const scene = new THREE.Scene();

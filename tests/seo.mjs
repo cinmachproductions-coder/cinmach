@@ -18,6 +18,7 @@ test("sitemap pages have distinct metadata, valid headings and structured data",
     assert.ok(head.includes(`rel="canonical" href="${url.href}"`) ||
       (path === "/" && head.includes(`rel="canonical" href="${url.origin}"`)), path);
     assert.doesNotMatch(head, /noindex/);
+    assert.doesNotMatch(head, /user-scalable=no|maximum-scale=1\b/, path);
     assert.match(head, /property="og:image"/);
     titles.add(head.match(/<title>(.+?)<\/title>/)[1]);
     descriptions.add(head.match(/name="description" content="([^"]+)"/)[1]);
@@ -46,4 +47,15 @@ test("legacy redirects point directly to available pages", () => {
     assert.equal(rule.destination, path === "/estimate" ? "/contact" : video ? "/services/video-production-bahrain" : "/services");
     assert.equal(rule.statusCode, 308);
   }
+});
+
+test("the homepage prioritises the film poster and leaves the video on demand", () => {
+  const html = read("index.html");
+  const poster = html.match(/<video[^>]*poster="([^"]+)"/)?.[1];
+  assert.ok(poster && poster.startsWith("/video/"));
+  const links = html.split("</head>")[0].match(/<link [^>]+>/g) ?? [];
+  assert.ok(links.some(link => link.includes('rel="preload"') && link.includes('as="image"') &&
+    link.includes(`href="${poster}"`) && /fetchpriority="high"/i.test(link)));
+  assert.match(html, /<video[^>]*preload="none"/);
+  assert.ok(readFileSync("public" + poster).length < 50000);
 });

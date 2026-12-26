@@ -27,7 +27,7 @@ export function Showcase() {
           </div>
           <small className="scope-note">Tell us your goal, deliverables and dates. We’ll help shape the scope.</small>
         </div>
-        <Reel />
+        <Reel eager />
       </section>
       <section id="projects" aria-labelledby="work-heading">
         <div className="index-head">

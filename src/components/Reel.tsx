@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
+
+const poster = "/video/audience-poster.webp";
 
 /**
  * Studio film. Always muted. Plays automatically only when the visitor allows motion;
@@ -8,7 +11,8 @@ import { useEffect, useRef, useState } from "react";
  * (WCAG 2.2.2) follows the video's real state, and if the file can't load the poster stays
  * and the control is removed.
  */
-export function Reel() {
+export function Reel({ eager = false }: { eager?: boolean }) {
+  if (eager) preload(poster, { as: "image", fetchPriority: "high" });
   const v = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -63,7 +67,7 @@ export function Reel() {
         <video
           ref={v}
           className="aperture-video"
-          poster="/video/audience-poster.jpg"
+          poster={poster}
           muted
           loop
           playsInline
