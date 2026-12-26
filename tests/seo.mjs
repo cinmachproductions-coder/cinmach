@@ -54,15 +54,16 @@ test("legacy redirects point directly to available pages", () => {
 test("the homepage prioritises the film poster and leaves the video on demand", () => {
   const html = read("index.html");
   const poster = html.match(/<video[^>]*poster="([^"]+)"/)?.[1];
-  assert.ok(poster && poster.startsWith("/video/"));
+  assert.ok(poster && poster.startsWith("/video/") && poster.endsWith(".avif"));
   const links = html.split("</head>")[0].match(/<link [^>]+>/g) ?? [];
   assert.ok(links.some(link => link.includes('rel="preload"') && link.includes('as="image"') &&
     link.includes(`href="${poster}"`) && /fetchpriority="high"/i.test(link)));
   assert.match(html, /<video[^>]*preload="none"/);
-  assert.ok(readFileSync("public" + poster).length < 50000);
+  assert.ok(readFileSync("public" + poster).length < 20000);
   const fonts = links.filter(link => link.includes('as="font"') && link.includes('rel="preload"'));
   assert.equal(fonts.length, 2);
   const sources = Array.from(html.matchAll(/<source [^>]*src="(.*?)"/g), match => match[1]);
+  assert.match(html, /<source [^>]*max-resolution: 1dppx[^>]*audience-720-av1/);
   for (const width of [720, 1080]) {
     const fallback = `/video/v1/audience-${width}.mp4`;
     const av1 = fallback.replace(".mp4", "-av1.mp4");

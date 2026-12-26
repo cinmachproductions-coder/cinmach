@@ -32,10 +32,10 @@ export function Showcase() {
       <section id="projects" aria-labelledby="work-heading">
         <div className="index-head">
           <h2 id="work-heading">Selected work<em>.</em></h2>
-          <Link className="link-arrow" href="/work">All projects <Icon name="ne" /></Link>
+          <Link prefetch={false} className="link-arrow" href="/work">All projects <Icon name="ne" /></Link>
         </div>
         {feature && (
-          <Link href={`/work/${feature.slug}`} className="cover-story" data-cursor="View">
+          <Link prefetch={false} href={`/work/${feature.slug}`} className="cover-story" data-cursor="View">
             <div className="cover-photo mask">
               <Image src="/img/work/benefit-1.jpg" width={1350} height={1080} sizes="(min-width: 860px) 54vw, 100vw" alt="Benefit’s red arches at the exhibition" />
             </div>

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 
-const poster = "/video/v1/audience-poster.webp";
+const poster = "/video/v1/audience-poster.avif";
+const fallback = "/video/v1/audience-poster.webp";
 
 /**
  * Studio film. Always muted. Plays automatically only when the visitor allows motion;
@@ -12,7 +13,9 @@ const poster = "/video/v1/audience-poster.webp";
  * and the control is removed.
  */
 export function Reel({ eager = false }: { eager?: boolean }) {
-  if (eager) preload(poster, { as: "image", fetchPriority: "high" });
+  if (eager) preload(poster, { as: "image", type: "image/avif", fetchPriority: "high" });
+  // The two-column intro never exceeds 600 CSS pixels per film.
+  const compact = eager ? "(max-width: 767px), (min-width: 900px) and (max-resolution: 1dppx)" : "(max-width: 767px)";
   const v = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -22,6 +25,10 @@ export function Reel({ eager = false }: { eager?: boolean }) {
   useEffect(() => {
     const el = v.current;
     if (!el) return;
+    // Reuse the cached poster request. Keep a still on older browsers without AVIF.
+    const preview = new Image();
+    preview.onerror = () => { el.poster = fallback; };
+    preview.src = poster;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     wantsPlay.current = !motion.matches && !dataSaver;
@@ -46,6 +53,7 @@ export function Reel({ eager = false }: { eager?: boolean }) {
     motion.addEventListener("change", motionChanged);
     sync();
     return () => {
+      preview.onerror = null;
       observer?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", motionChanged);
@@ -77,8 +85,8 @@ export function Reel({ eager = false }: { eager?: boolean }) {
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
         >
-          <source media="(max-width: 767px)" src="/video/v1/audience-720-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
-          <source media="(max-width: 767px)" src="/video/v1/audience-720.mp4" type="video/mp4" />
+          <source media={compact} src="/video/v1/audience-720-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
+          <source media={compact} src="/video/v1/audience-720.mp4" type="video/mp4" />
           <source src="/video/v1/audience-1080-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
           <source src="/video/v1/audience-1080.mp4" type="video/mp4" />
         </video>
