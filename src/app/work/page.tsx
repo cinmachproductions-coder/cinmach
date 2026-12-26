@@ -1,3 +1,4 @@
+import "./work.css";
 import { ClientMarquee, Cta, PageHead } from "@/components/Blocks";
 import { WorkList } from "@/components/WorkList";
 import { pageMeta } from "@/lib/seo";

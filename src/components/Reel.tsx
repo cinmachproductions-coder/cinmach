@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 
-const poster = "/video/audience-poster.webp";
+const poster = "/video/v1/audience-poster.webp";
 
 /**
  * Studio film. Always muted. Plays automatically only when the visitor allows motion;
@@ -77,8 +77,10 @@ export function Reel({ eager = false }: { eager?: boolean }) {
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
         >
-          <source media="(max-width: 767px)" src="/video/audience-720.mp4" type="video/mp4" />
-          <source src="/video/audience-1080.mp4" type="video/mp4" />
+          <source media="(max-width: 767px)" src="/video/v1/audience-720-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
+          <source media="(max-width: 767px)" src="/video/v1/audience-720.mp4" type="video/mp4" />
+          <source src="/video/v1/audience-1080-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
+          <source src="/video/v1/audience-1080.mp4" type="video/mp4" />
         </video>
         {!failed && (
           <button type="button" className="film-surface" onClick={toggle}

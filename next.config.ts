@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
     // Keep the logo close to its rendered width on standard and high-density screens.
     imageSizes: [32, 48, 64, 96, 128, 176, 256, 288, 384],
   },
+  async rewrites() {
+    // Keep earlier HTML and shared media links working after moving assets to v1.
+    return ["audience-720.mp4", "audience-1080.mp4", "audience-poster.webp"].map(file => ({
+      source: `/video/${file}`, destination: `/video/v1/${file}`,
+    }));
+  },
   async redirects() {
     const film = process.env.NEXT_PUBLIC_VIDEO_APPROVED === "true";
     return [
@@ -41,6 +47,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Publish changed films under a new version directory, never overwrite v1.
+      {
+        source: "/video/v1/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/img/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

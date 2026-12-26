@@ -60,6 +60,15 @@ test("the homepage prioritises the film poster and leaves the video on demand", 
     link.includes(`href="${poster}"`) && /fetchpriority="high"/i.test(link)));
   assert.match(html, /<video[^>]*preload="none"/);
   assert.ok(readFileSync("public" + poster).length < 50000);
+  const fonts = links.filter(link => link.includes('as="font"') && link.includes('rel="preload"'));
+  assert.equal(fonts.length, 2);
+  const sources = Array.from(html.matchAll(/<source [^>]*src="(.*?)"/g), match => match[1]);
+  for (const width of [720, 1080]) {
+    const fallback = `/video/v1/audience-${width}.mp4`;
+    const av1 = fallback.replace(".mp4", "-av1.mp4");
+    assert.ok(sources.includes(av1) && sources.indexOf(av1) < sources.indexOf(fallback));
+    assert.ok(readFileSync("public" + av1).length < readFileSync("public" + fallback).length);
+  }
 });
 
 test("homepage describes visible FAQs and services", () => {

@@ -1,3 +1,4 @@
+import "../work.css";
 import { pageMeta, projects } from "@/lib/seo";
 import { landings } from "@/content/landing";
 import type { Metadata } from "next";

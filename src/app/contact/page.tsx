@@ -1,3 +1,4 @@
+import "./contact.css";
 import { PageHead } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
