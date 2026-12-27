@@ -1,0 +1,37 @@
+.wa{--edge:max(16px,env(safe-area-inset-right));--base:calc(20px + env(safe-area-inset-bottom));font-family:var(--font-text)}
+.wa-launch,.wa-fallback{position:fixed;bottom:var(--base);right:var(--edge);z-index:41;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid #ffffff60;padding:0;background:#087958;color:white;box-shadow:0 4px 18px #0002,0 1px 4px #0001;cursor:pointer}
+.wa-launch:hover,.wa-fallback:hover{background:#075c47}
+.wa button:focus-visible,.wa a:focus-visible{outline:3px solid #c80406;outline-offset:-3px}
+.wa-launch,#wa-panel{display:none}
+body:has(.wa) .to-top{bottom:calc(88px + env(safe-area-inset-bottom))}
+@supports selector(:popover-open){
+  .wa-fallback{display:none}
+  .wa-launch{display:grid}
+  #wa-panel:popover-open{display:flex;flex-direction:column}
+  body:has(#wa-panel:popover-open) .to-top{visibility:hidden}
+}
+#wa-panel{position:fixed;inset:auto var(--edge) calc(var(--base) + 68px) auto;margin:0;width:min(360px,calc(100% - var(--edge) - max(16px,env(safe-area-inset-left))));max-height:calc(100dvh - var(--base) - 84px - env(safe-area-inset-top));padding:0;border:0;border-radius:20px;box-shadow:0 16px 64px #0003,0 0 0 1px #0001;background:#f0f3ef;color:#1d1d1d;overflow:hidden}
+.wa-head{background:#133f37;color:#fff;padding:14px 12px 14px 20px;display:flex;align-items:center;gap:12px;line-height:1.3}
+.wa-head strong{font-size:16px;letter-spacing:-.03em}
+.wa-head small{display:block;color:#dcebe5;font-size:13px;margin-top:2px}
+.wa-head button{display:grid;place-items:center;margin-left:auto;background:none;color:inherit;border:0;width:44px;height:44px;cursor:pointer}
+.wa-head button svg{width:24px;transform:rotate(45deg)}
+.wa-body{overflow-y:auto;overscroll-behavior:contain;padding:16px;font-size:15px;line-height:1.4}
+.wa-body p{background:white;padding:12px 14px;margin:0 0 12px;border-radius:2px 14px 14px;font-weight:600}
+.wa-body p span{display:block;font-size:14px;font-weight:400;color:#48514e;margin-top:3px}
+.wa-body ul{padding:0;margin:12px 0;list-style:none;border-radius:14px;background:white;overflow:hidden}
+.wa-body li+li{border-top:1px solid #ebeeec}
+.wa-body a{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:46px;color:#183e34;font-weight:500;text-decoration:none}
+.wa-body a:hover{background:#e1ede7}
+.wa-body a svg{width:20px;flex:none}
+.wa-body a svg:last-child{margin-left:auto;width:16px}
+.wa-body .wa-team{background:#087958;color:#fff;border-radius:12px;font-weight:600;min-height:48px}
+.wa-body .wa-team:hover{background:#075c47}
+.wa-body small{display:block;text-align:center;font-size:12px;color:#4d5c55}
+@media(max-width:639px){
+  body:has(.cookie-banner) .wa{display:none}
+}
+@media(max-height:480px){
+  body:has(.wa) .to-top{right:auto;left:max(16px,env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media print{.wa{display:none}}

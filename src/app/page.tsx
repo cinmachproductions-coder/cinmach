@@ -1,3 +1,4 @@
+import { WhatsAppMenu } from "@/components/WhatsAppMenu";
 import { servicesLd } from "@/lib/services-schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ClientMarquee, Cta, Process, SectionHead, ServicesIndex, Testimonial } from "@/components/Blocks";
@@ -51,6 +52,7 @@ export default function Home() {
         <div className="wrap"><Faq items={homeFaq} /></div>
       </section>
       <Cta />
+      <WhatsAppMenu />
     </div>
   );
 }
