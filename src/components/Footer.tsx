@@ -51,7 +51,7 @@ export function Footer() {
                     <a href={`mailto:${site.email}`}>{site.email}</a>
                     <CopyButton text={site.email} />
                   </li>
-                  <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                  <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
                   {site.instagram && (
                     <li>
                       <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

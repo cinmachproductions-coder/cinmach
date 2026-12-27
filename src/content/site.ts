@@ -13,8 +13,8 @@ export const site = {
   heroLead:
     "We bring strategy, photography, film and campaigns together for brands in Bahrain. Start with a single shoot or plan a season of content.",
   email: "info@cinmachproductions.com",
-  phone: "+973 3800 1600",
-  phoneE164: "+97338001600",
+  phone: "+973 3347 9500",
+  phoneE164: "+97333479500",
   whatsapp: "https://wa.me/97333479500",
   /** Registered company that operates the site (as on its commercial documents). */
   address: { street: "Office 2211, Building 2004, Road 1527, Hidd 0115", locality: "Hidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
