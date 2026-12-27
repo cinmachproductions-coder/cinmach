@@ -32,19 +32,36 @@ export function Reel({ eager = false }: { eager?: boolean }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     wantsPlay.current = !motion.matches && !dataSaver;
+    const phone = window.matchMedia("(max-width: 767px)");
     let inView = !("IntersectionObserver" in window);
+    let visible = inView ? 1 : 0;
+    let disposed = false;
+    // On phones, finish the headline before starting the first automatic download.
+    // A direct Play tap bypasses the wait, including on a partly visible film.
+    const entrances = eager && phone.matches && wantsPlay.current
+      ? el.closest(".intro")?.querySelector("h1")?.getAnimations?.({ subtree: true }) ?? []
+      : [];
+    let ready = entrances.length === 0;
     const sync = () => {
       if (inView && !document.hidden && wantsPlay.current) {
+        if (eager && phone.matches && !el.currentTime && (!ready || visible < 0.5)) return;
         void el.play().catch(() => { /* The play control remains available. */ });
       } else {
         el.pause();
       }
     };
     const observer = inView ? null : new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio;
       inView = entry.isIntersecting;
       sync();
-    });
+    }, { threshold: eager ? [0, 0.5] : 0 });
     observer?.observe(el);
+    if (!ready) {
+      void Promise.allSettled(entrances.map(animation => animation.finished)).then(() => {
+        ready = true;
+        if (!disposed) sync();
+      });
+    }
     document.addEventListener("visibilitychange", sync);
     const motionChanged = () => {
       if (motion.matches) wantsPlay.current = false;
@@ -53,13 +70,14 @@ export function Reel({ eager = false }: { eager?: boolean }) {
     motion.addEventListener("change", motionChanged);
     sync();
     return () => {
+      disposed = true;
       preview.onerror = null;
       observer?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", motionChanged);
       el.pause();
     };
-  }, []);
+  }, [eager]);
 
   const toggle = () => {
     const el = v.current;
