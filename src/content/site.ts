@@ -15,7 +15,7 @@ export const site = {
   email: "info@cinmachproductions.com",
   phone: "+973 3800 1600",
   phoneE164: "+97338001600",
-  whatsapp: "https://wa.me/97338001600",
+  whatsapp: "https://wa.me/97333479500",
   /** Registered company that operates the site (as on its commercial documents). */
   address: { street: "Office 2211, Building 2004, Road 1527, Hidd 0115", locality: "Hidd", region: "Muharraq Governorate", country: "Bahrain", countryCode: "BH" },
   /** Short form for sentences ("Based in …"). */

@@ -25,7 +25,7 @@ export function Showcase() {
             <Link className="btn btn-primary" href="/contact">Discuss your project <Icon name="arrow" /></Link>
             <a className="link-arrow" href="#projects">Explore our work <Icon name="arrow" /></a>
           </div>
-          <small className="scope-note">Tell us your goal, deliverables and dates. We’ll help shape the scope.</small>
+          <small className="scope-note">Tell us your goal, deliverables and dates. Or <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>chat on WhatsApp</a>.</small>
         </div>
         <Reel eager />
       </section>

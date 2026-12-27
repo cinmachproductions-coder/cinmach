@@ -35,6 +35,7 @@ export default function ContactPage() {
             <aside className="card feature dark side-card rv">
               <div><span className="card-rule" /><h2 className="h3">Bahrain studio</h2></div>
               <dl>
+                <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></dd></div>
                 <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
                 <div><dt>Address</dt><dd>{site.addressFull}</dd></div>
               </dl>
