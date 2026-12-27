@@ -866,9 +866,6 @@ img{-webkit-touch-callout:none}
   .acts-studio .chapter-note{display:none}
   .acts-studio .chapter-head{font-size:34px;padding-block:8px}
 }
-@media(min-width:1024px) and (min-height:640px){
-  .contact-grid .side-card{position:sticky;top:calc(var(--nav-h) + 48px);align-self:start}
-}
 @media(max-width:859px){
   .enhanced .act-panel+.act-panel{border-top:0}
   .enhanced .act-panel+.act-panel::before{content:"";height:1px;background:var(--line-hairline);margin-top:-32px}
@@ -1025,7 +1022,7 @@ img{-webkit-touch-callout:none}
 .contact-table{border:0;border-block:1px solid var(--line-strong);border-radius:0;box-shadow:none;background:none}
 .contact-table .ct-row{padding-inline:0}
 @media(max-width:640px){
-  .contact-grid,.contact-grid>div,.form,.row2{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .form,.row2{min-width:0;grid-template-columns:minmax(0,1fr)}
   .ct-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}
   .ct-row .k{grid-column:1/-1}
   .footer-big{font-size:clamp(32px,8.5vw,48px)}

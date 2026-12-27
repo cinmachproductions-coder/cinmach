@@ -1,4 +1,5 @@
 import "./contact.css";
+import { Icon } from "@/components/Icon";
 import { PageHead } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
@@ -10,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/contact",
   "Request a Project Quote | Cinmach Productions Bahrain",
-  "Tell Cinmach about your goals, deliverables and dates. Send a project brief or contact the team by email.",
+  "Tell Cinmach about your goals, deliverables and dates. Send a project brief or contact the team by email or WhatsApp.",
 );
 
 export default function ContactPage() {
@@ -22,30 +23,38 @@ export default function ContactPage() {
         lead="Tell us your goal, deliverables and dates. If you’re still deciding on the scope, a rough idea is enough."
         crumbs={[{ label: "Contact" }]}
       />
-      <section className="section tight-top">
-        <div className="wrap">
-          <div className="contact-grid">
+      <div className="wrap">
+        <section className="direct-contact dark" aria-label="Contact the studio directly">
+          <dl>
             <div>
-              <ContactForm
-                directDelivery={Boolean(process.env.RESEND_API_KEY)}
-                serviceNames={[...services.flatMap(group => group.items.map(item => item.name)), ...landings.map(page => page.metaTitle)]}
-                projects={cases.map(({ slug, name }) => ({ slug, name }))}
-              />
-            </div>
-            <aside className="card feature dark side-card rv">
-              <div><span className="card-rule" /><h2 className="h3">Bahrain studio</h2></div>
-              <dl>
-                <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{site.phone} ↗</a></dd></div>
-                <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-                <div><dt>Address</dt><dd>{site.addressFull}</dd></div>
-              </dl>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
                 <CopyButton text={site.email} label="Copy email" />
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
+              </dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                  {site.phone} <Icon name="arrow" />
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Bahrain studio</dt>
+              <dd>{site.addressFull}</dd>
+            </div>
+          </dl>
+        </section>
+        <section className="section tight-top project-enquiry" aria-label="Project enquiry">
+          <ContactForm
+            directDelivery={Boolean(process.env.RESEND_API_KEY)}
+            serviceNames={[...services.flatMap(group => group.items.map(item => item.name)), ...landings.map(page => page.metaTitle)]}
+            projects={cases.map(({ slug, name }) => ({ slug, name }))}
+          />
+        </section>
+      </div>
       <section className="section bg-alt"><div className="wrap"><Faq /></div></section>
     </div>
   );
